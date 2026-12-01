@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/home/Hero.astro';
+import Morph from '../../components/home/Morph.astro';
+import Apps from '../../components/home/Apps.astro';
+import Web from '../../components/home/Web.astro';
+import Automation from '../../components/home/Automation.astro';
+import More from '../../components/home/More.astro';
+import Work from '../../components/home/Work.astro';
+import About from '../../components/home/About.astro';
+import Faq from '../../components/home/Faq.astro';
+import Contact from '../../components/home/Contact.astro';
+import { LOCALES, type Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { personLd, businessLd, websiteLd, faqLd } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const { d, f } = createI18n(lang);
+---
+
+<Base
+  lang={lang}
+  pageKey="home"
+  title={f(d.meta.home.title)}
+  description={f(d.meta.home.description)}
+  jsonLd={[personLd(lang), businessLd(lang), websiteLd(lang), faqLd(lang)]}
+>
+  <Hero lang={lang} />
+  <Morph lang={lang} />
+  <Apps lang={lang} />
+  <Web lang={lang} />
+  <Automation lang={lang} />
+  <More lang={lang} />
+  <Work lang={lang} />
+  <About lang={lang} />
+  <Faq lang={lang} />
+  <Contact lang={lang} />
+</Base>

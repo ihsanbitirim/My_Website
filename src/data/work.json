@@ -1,0 +1,151 @@
+{
+  "portfolio": [
+    {
+      "id": "praxis-lindenhof",
+      "client": "Physiotherapie Lindenhof",
+      "image": "/images/work/praxis-lindenhof.svg",
+      "tier": "business",
+      "url": "#",
+      "i18n": {
+        "de": { "summary": "Ruhige, zweisprachige Praxis-Website mit Online-Terminanfrage." },
+        "en": { "summary": "A calm, bilingual practice website with online appointment requests." },
+        "tr": { "summary": "Online randevu talebi alan, sakin ve iki dilli bir muayenehane sitesi." }
+      }
+    },
+    {
+      "id": "holzwerk-enz",
+      "client": "Schreinerei Holzwerk Enz",
+      "image": "/images/work/holzwerk-enz.svg",
+      "tier": "starter",
+      "url": "#",
+      "i18n": {
+        "de": { "summary": "Referenzgalerie und Anfrageformular mit Maßangaben für eine Schreinerei im Enztal." },
+        "en": { "summary": "A reference gallery and an enquiry form with measurements for a joinery in the Enz valley." },
+        "tr": { "summary": "Enz vadisindeki bir marangoz atölyesi için referans galerisi ve ölçü girilebilen talep formu." }
+      }
+    },
+    {
+      "id": "kanzlei-demir",
+      "client": "Kanzlei Demir & Partner",
+      "image": "/images/work/kanzlei-demir.svg",
+      "tier": "custom",
+      "url": "#",
+      "i18n": {
+        "de": { "summary": "Dreisprachiger Auftritt für eine Kanzlei mit deutsch-türkischer Mandantschaft." },
+        "en": { "summary": "A trilingual site for a law firm with German and Turkish clients." },
+        "tr": { "summary": "Almanca ve Türkçe konuşan müvekkilleri olan bir hukuk bürosu için üç dilli site." }
+      }
+    },
+    {
+      "id": "cafe-nordstadt",
+      "client": "Café Nordstadt",
+      "image": "/images/work/cafe-nordstadt.svg",
+      "tier": "business",
+      "url": "#",
+      "i18n": {
+        "de": { "summary": "Speisekarte, die das Team selbst pflegt, und Tischreservierung ohne Drittanbieter-Cookies." },
+        "en": { "summary": "A menu the team updates itself, plus table booking without third-party cookies." },
+        "tr": { "summary": "Ekibin kendisinin güncellediği menü ve üçüncü taraf çerezi olmadan masa rezervasyonu." }
+      }
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "angebote-handwerk",
+      "category": "automation",
+      "metrics": [
+        { "value": -0.7, "style": "percent" },
+        { "value": 38, "style": "decimal" },
+        { "value": 0, "style": "decimal" }
+      ],
+      "i18n": {
+        "de": {
+          "title": "Angebote in 9 statt 30 Minuten",
+          "sector": "Handwerksbetrieb · 12 Mitarbeitende",
+          "problem": "Jedes Angebot wurde in Word aus alten Vorlagen zusammengebaut. Preise kamen per Copy-and-paste aus Excel, Tippfehler waren an der Tagesordnung.",
+          "solution": "Ein Webformular für Aufmaß und Leistungen erzeugt einen Angebotsentwurf mit aktuellen Preisen. Der Meister prüft, passt an und versendet mit einem Klick.",
+          "metrics": ["Zeit pro Angebot", "Angebote pro Monat", "Preisfehler seit dem Start"]
+        },
+        "en": {
+          "title": "Quotes in 9 minutes instead of 30",
+          "sector": "Trades business · 12 employees",
+          "problem": "Every quote was pieced together in Word from old templates. Prices were copied over from Excel, and typos were part of everyday life.",
+          "solution": "A web form for measurements and services generates a draft quote with current prices. The master craftsman reviews, adjusts and sends it with one click.",
+          "metrics": ["Time per quote", "Quotes per month", "Pricing errors since launch"]
+        },
+        "tr": {
+          "title": "Teklifler 30 yerine 9 dakikada",
+          "sector": "Zanaat işletmesi · 12 çalışan",
+          "problem": "Her teklif Word'de eski şablonlardan bir araya getiriliyordu. Fiyatlar Excel'den kopyalanıyor, yazım hataları her gün yaşanıyordu.",
+          "solution": "Ölçü ve hizmetler için bir web formu, güncel fiyatlarla bir teklif taslağı oluşturuyor. Usta kontrol edip düzenliyor ve tek tıkla gönderiyor.",
+          "metrics": ["Teklif başına süre", "Aylık teklif sayısı", "Başlangıçtan beri fiyat hatası"]
+        }
+      }
+    },
+    {
+      "id": "praxis-website",
+      "category": "web",
+      "metrics": [
+        { "value": 2, "style": "multiplier" },
+        { "value": 0.8, "style": "unit", "unit": "second", "decimals": 1 },
+        { "value": 100, "style": "decimal" }
+      ],
+      "i18n": {
+        "de": {
+          "title": "Doppelt so viele Online-Anfragen",
+          "sector": "Physiotherapie-Praxis · 6 Mitarbeitende",
+          "problem": "Die alte Website war auf dem Smartphone kaum nutzbar. Termine gab es nur per Telefon – und das klingelte mitten in den Behandlungen.",
+          "solution": "Eine neue Business-Website mit Online-Terminanfrage, zweisprachig, lokal optimiert und mit einer Ladezeit von unter einer Sekunde.",
+          "metrics": ["Online-Anfragen", "Ladezeit (LCP)", "Lighthouse-Score SEO"]
+        },
+        "en": {
+          "title": "Twice as many online enquiries",
+          "sector": "Physiotherapy practice · 6 employees",
+          "problem": "The old website was barely usable on a smartphone. Appointments could only be booked by phone – which rang in the middle of treatments.",
+          "solution": "A new Business website with online appointment requests, bilingual, optimised for local search and loading in under one second.",
+          "metrics": ["Online enquiries", "Load time (LCP)", "Lighthouse SEO score"]
+        },
+        "tr": {
+          "title": "İki kat fazla online talep",
+          "sector": "Fizyoterapi muayenehanesi · 6 çalışan",
+          "problem": "Eski web sitesi akıllı telefonda neredeyse kullanılamıyordu. Randevu yalnızca telefonla alınabiliyor, telefon da tedavilerin ortasında çalıyordu.",
+          "solution": "Online randevu talebi alan, iki dilli, yerel arama için optimize edilmiş ve bir saniyenin altında açılan yeni bir Business web sitesi.",
+          "metrics": ["Online talepler", "Açılış süresi (LCP)", "Lighthouse SEO puanı"]
+        }
+      }
+    },
+    {
+      "id": "belegeingang-steuerbuero",
+      "category": "automation",
+      "metrics": [
+        { "value": 6, "style": "unit", "unit": "hour" },
+        { "value": 0.94, "style": "percent" },
+        { "value": 3, "style": "decimal" }
+      ],
+      "i18n": {
+        "de": {
+          "title": "Sechs Stunden pro Woche zurück",
+          "sector": "Steuerbüro · 5 Mitarbeitende",
+          "problem": "Mandanten schickten Belege per E-Mail, Messenger und Post. Das Sortieren und Zuordnen kostete jede Woche fast einen ganzen Arbeitstag.",
+          "solution": "Ein zentrales Upload-Postfach, automatische Erkennung von Mandant, Belegart und Zeitraum und die Übergabe an DATEV – mit einer Prüfliste für unklare Fälle.",
+          "metrics": ["Ersparnis pro Woche", "automatisch richtig zugeordnet", "Wochen bis zum Live-Betrieb"]
+        },
+        "en": {
+          "title": "Six hours a week, won back",
+          "sector": "Tax office · 5 employees",
+          "problem": "Clients sent receipts by email, messenger and post. Sorting and assigning them took almost a full working day every week.",
+          "solution": "A central upload inbox, automatic detection of client, document type and period, and hand-off to DATEV – with a review list for unclear cases.",
+          "metrics": ["Saved per week", "correctly assigned automatically", "Weeks until go-live"]
+        },
+        "tr": {
+          "title": "Haftada altı saat geri kazanıldı",
+          "sector": "Mali müşavirlik bürosu · 5 çalışan",
+          "problem": "Müvekkiller belgeleri e-posta, mesajlaşma uygulaması ve postayla gönderiyordu. Bunları ayıklayıp eşleştirmek her hafta neredeyse tam bir iş günü alıyordu.",
+          "solution": "Merkezi bir yükleme kutusu; müvekkil, belge türü ve dönemin otomatik tanınması ve DATEV'e aktarım — belirsiz durumlar için bir kontrol listesiyle.",
+          "metrics": ["Haftalık kazanç", "otomatik olarak doğru eşleştirildi", "Canlıya geçişe kadar geçen hafta"]
+        }
+      }
+    }
+  ],
+  "tools": ["n8n", "Make", "Power Automate", "Microsoft 365", "Google Workspace", "DATEV", "lexoffice", "sevDesk", "HubSpot", "Shopify", "Excel", "Airtable"]
+}

@@ -1,0 +1,470 @@
+{
+  "meta": {
+    "home": {
+      "title": "{name} · Uygulamalar, web siteleri ve otomasyon — {owner}",
+      "description": "Pforzheim'da ADAS mühendisi olarak çalışan {owner}; reklamsız uygulamalar, işletmeler için hızlı web siteleri ve KOBİ'lere yönelik süreç otomasyonu geliştiriyor."
+    },
+    "catalog": {
+      "title": "Tüm uygulamalar ve hizmetler · {name}",
+      "description": "{owner} tarafından geliştirilen uygulamalar, web siteleri, otomasyon, yapay zekâ asistanları, atölyeler ve dijital ürünler — kategoriye ve duruma göre filtrelenebilir."
+    },
+    "imprint": {
+      "title": "Künye (Impressum) · {name}",
+      "description": "Alman Dijital Hizmetler Yasası (DDG) § 5 uyarınca hizmet sağlayıcı bilgileri ve iletişim."
+    },
+    "privacy": {
+      "title": "Gizlilik politikası · {name}",
+      "description": "{name} verilerinizi nasıl işler: takip yok, çerez yok, iletişim formu Formspree üzerinden."
+    },
+    "thanks": {
+      "title": "Talebiniz için teşekkürler · {name}",
+      "description": "Talebiniz bana ulaştı. 24 saat içinde dönüş yapacağım."
+    },
+    "app": {
+      "title": "{product} — {owner} uygulaması · {name}",
+      "description": "{product}: {tagline}"
+    },
+    "service": {
+      "title": "{product} · {name}",
+      "description": "{product}: {tagline}"
+    }
+  },
+  "a11y": {
+    "skip": "İçeriğe geç",
+    "menuOpen": "Menüyü aç",
+    "menuClose": "Menüyü kapat",
+    "menu": "Menü",
+    "langLabel": "Dil seçin",
+    "mainNav": "Ana menü",
+    "footerNav": "Alt bilgi menüsü",
+    "breadcrumb": "Sayfa yolu",
+    "home": "Ana sayfa",
+    "newTab": "(yeni sekmede açılır)",
+    "logo": "{name} — ana sayfaya dön"
+  },
+  "nav": {
+    "apps": "Uygulamalar",
+    "web": "Web siteleri",
+    "automation": "Otomasyon",
+    "catalog": "Katalog",
+    "about": "Hakkımda",
+    "contact": "İletişim",
+    "cta": "Proje başlat"
+  },
+  "lang": {
+    "suggest": "Bu sayfanın Türkçesi de var.",
+    "switch": "Türkçe oku",
+    "dismiss": "Bildirimi kapat"
+  },
+  "hero": {
+    "eyebrow": "ADAS geliştirme mühendisi · Pforzheim",
+    "title": [
+      "Uygulamalar, web siteleri",
+      "ve otomasyon —",
+      "mühendis titizliğiyle."
+    ],
+    "lead": "Gündüzleri sürücü destek sistemleri geliştiriyorum. Bunun yanında yapay zekâyla günlük hayat için uygulamalar, serbest çalışanlar ve şirketler için web siteleri, KOBİ'ler için otomasyonlar kuruyorum — hepsini aynı standartla: net gereksinimler, temiz mimari ve sağlam çalışana kadar test.",
+    "routesLabel": "Nereden başlayalım?",
+    "routes": {
+      "apps": {
+        "title": "Uygulamaları keşfet",
+        "audience": "Senin için",
+        "desc": "Günlük hayat için reklamsız, küçük araçlar."
+      },
+      "web": {
+        "title": "Web sitesi yaptır",
+        "audience": "Serbest çalışanlar ve işletmeler için",
+        "desc": "Hızlı, net ve Google'da kolayca bulunur."
+      },
+      "automation": {
+        "title": "İşimi otomatikleştir",
+        "audience": "KOBİ'ler için",
+        "desc": "Rutin işlere giden saatleri geri kazanın."
+      }
+    },
+    "statusLabel": "Durum",
+    "status": "Ocak 2027'den itibaren yeni projelere açığım",
+    "locationLabel": "Konum",
+    "timeLabel": "Yerel saat",
+    "scroll": "Kaydırmaya devam et",
+    "coords": "{lat}° K, {lng}° D"
+  },
+  "morph": {
+    "kicker": "Sinyal yolu",
+    "title": "Üç disiplin. Tek yöntem.",
+    "intro": "Uygulama, web sitesi ya da otomasyon fark etmez: Araç yazılımı geliştirir gibi çalışıyorum — önce ölç, sonra inşa et, sonra doğrula.",
+    "steps": [
+      {
+        "label": "App",
+        "title": "Açmak isteyeceğin araçlar.",
+        "text": "Tek bir sorunu çözen ama onu iyi çözen uygulamalar. Hızlı, çevrimdışı çalışabilen ve gereksiz veri toplamayan.",
+        "link": "Uygulamalara git",
+        "dim": "71,5 mm"
+      },
+      {
+        "label": "Web",
+        "title": "Müşteri kazandıran web siteleri.",
+        "text": "Hızlı açılan, net kurgulanmış, Google'da bulunabilen ve içeriğini kendiniz güncelleyebileceğiniz siteler.",
+        "link": "Web sitelerine git",
+        "dim": "1440 px"
+      },
+      {
+        "label": "Flow",
+        "title": "Kendi kendine işleyen süreçler.",
+        "text": "Tekrarlayan ofis işleri — faturalar, e-postalar, raporlar — otomatik yürür. Siz yalnızca sonucu kontrol edersiniz.",
+        "link": "Otomasyona git",
+        "dim": "−5 sa/hafta"
+      }
+    ]
+  },
+  "apps": {
+    "kicker": "Uygulamalar",
+    "title": "Günlük hayatın için uygulamalar.",
+    "intro": "Önce beni rahatsız eden sorunlar için uygulama yapıyorum; günlük kullanımda kendini kanıtlayınca yayınlıyorum.",
+    "promises": [
+      "Reklam yok",
+      "Takip yok",
+      "Verilerin mümkün olduğunca kendi cihazında kalır"
+    ],
+    "filterLabel": "Platforma göre filtrele",
+    "all": "Tümü",
+    "count": "{count} uygulama",
+    "countOne": "1 uygulama",
+    "empty": "Bu platform için şu anda bir uygulama yok."
+  },
+  "web": {
+    "kicker": "Web siteleri",
+    "title": "Web siteniz. Hızlı, net, bulunabilir.",
+    "intro": "Teknikle uğraşmadan internette güçlü bir izlenim bırakmak isteyen serbest çalışanlar, bağımsız profesyoneller ve işletmeler için. Başlangıç için sabit fiyatlı paketler, ötesi için size özel çözümler.",
+    "packagesTitle": "Paket karşılaştırması",
+    "packagesCaption": "Web sitesi paketleri: kapsam, teslim süresi ve fiyat karşılaştırması",
+    "specs": {
+      "idealFor": "Kimler için",
+      "pages": "Kapsam",
+      "languages": "Diller",
+      "cms": "İçeriği kendiniz yönetin",
+      "seo": "SEO ve hız",
+      "extras": "Ekstralar",
+      "delivery": "Teslim süresi",
+      "price": "Fiyat"
+    },
+    "includedTitle": "Her pakette dahil",
+    "included": [
+      "Telefon, tablet ve masaüstü için duyarlı tasarım",
+      "Künye ve gizlilik politikası hazır",
+      "Hosting, alan adı ve SSL kurulumu",
+      "Birebir anlatımla teslim"
+    ],
+    "priceNote": "Fiyatlara KDV dahil değildir. Proje başlamadan önce bağlayıcı, sabit fiyatlı bir teklif alırsınız.",
+    "portfolioTitle": "Seçilmiş çalışmalar",
+    "portfolioIntro": "İyi bir web sitesinin ne kadar farklı görünebileceğini gösteren konsept çalışmaları.",
+    "concept": "Konsept çalışması",
+    "visit": "Projeyi incele",
+    "recommended": "Önerilen"
+  },
+  "auto": {
+    "kicker": "Otomasyon",
+    "title": "Daha az tıklama. İşinize daha çok zaman.",
+    "intro": "Küçük ve orta ölçekli işletmeler için: Her hafta saatlerinizi alan işleri tespit ediyor, mevcut yazılımlarınıza uyan araçlarla otomatikleştiriyorum. DSGVO/GDPR uyumlu, belgelenmiş ve bana bağımlı kalmadan.",
+    "protocolTitle": "Önce / sonra",
+    "protocolIntro": "Tipik KOBİ süreçlerinden referans değerler. Sizin rakamlarınızı ücretsiz süreç analizinde birlikte belirliyoruz.",
+    "before": "Önce",
+    "after": "Sonra",
+    "saving": "Kazanç",
+    "hours": "Haftada {value} sa",
+    "savingValue": "Haftada −{value} sa",
+    "servicesTitle": "Neleri otomatikleştiriyorum",
+    "processTitle": "Bir proje nasıl ilerler",
+    "processIntro": "Otomotiv mühendisliğindeki V-modelinden esinlendi: Her adım, doğrulanabilir bir sonuçla biter.",
+    "process": [
+      {
+        "title": "Süreç analizi",
+        "text": "Tipik bir iş gününüzü birlikte gözden geçiriyor, tekrar eden her işi işaretliyoruz.",
+        "duration": "45 dk · ücretsiz"
+      },
+      {
+        "title": "Ölç ve önceliklendir",
+        "text": "Her iş için kazanılacak zamanı ve gereken emeği tahmin ediyorum. Sabit fiyatlı, net bir liste alırsınız.",
+        "duration": "2–3 gün"
+      },
+      {
+        "title": "Prototip",
+        "text": "En değerli otomasyon, gerçek verilerle önce test modunda çalışır — mevcut yönteminizle paralel.",
+        "duration": "1–2 hafta"
+      },
+      {
+        "title": "Entegrasyon ve test",
+        "text": "Sistemlerinize bağlantı, hata senaryoları, bildirimler. Her şey sorunsuz çalıştığında geçiş yapılır.",
+        "duration": "1–3 hafta"
+      },
+      {
+        "title": "İşletim ve teslim",
+        "text": "Dokümantasyon, ekibinize eğitim ve izleme. İsterseniz sabit aylık ücretle bakım.",
+        "duration": "sürekli"
+      }
+    ],
+    "toolsTitle": "Zaten kullandığınız araçlarla çalışıyorum, örneğin:"
+  },
+  "more": {
+    "kicker": "Diğer hizmetler",
+    "title": "Asistanlar, atölyeler, şablonlar.",
+    "intro": "Her sorun bir proje gerektirmez. Bazen iyi kurulmuş bir asistan, yarım günlük bir atölye ya da hazır bir şablon yeter."
+  },
+  "work": {
+    "kicker": "Vaka çalışmaları",
+    "title": "İddia değil, ölçüm.",
+    "intro": "Tipik başlangıç noktalarını ve ölçülebilir sonuçları gösteren örnek projeler.",
+    "problem": "Başlangıç durumu",
+    "solution": "Çözüm",
+    "result": "Sonuç",
+    "example": "Örnek proje"
+  },
+  "about": {
+    "kicker": "Hakkımda",
+    "title": "Önce mühendis.",
+    "text": [
+      "Ben {owner}; Pforzheim'da yaşayan, sürücü destek sistemleri (ADAS) alanında çalışan bir geliştirme mühendisiyim. İşimde, araç içi yazılımın sensör verileri gürültülü olsa bile doğru karar vermesini sağlıyorum. Orada „çoğu zaman çalışıyor“ diye bir seçenek yok.",
+      "Bu çalışma biçimini her projeye taşıyorum: Kod yazmadan önce gereksinimleri netleştirmek. Sezgi yerine ölçülebilir hedefler. Ve anlayabileceğiniz, kendi başınıza işletebileceğiniz çözümler.",
+      "Yapay zekâyı bir bahane olarak değil, bir araç olarak kullanıyorum. Beni hızlandırıyor — kalitenin sorumluluğu ise bende kalıyor."
+    ],
+    "principlesTitle": "İlkeler",
+    "principles": [
+      {
+        "title": "Önce gereksinim, sonra kod",
+        "text": "Önce neye ihtiyaç olduğunu anla. Sonra inşa et."
+      },
+      {
+        "title": "Sağlam olana kadar test",
+        "text": "Her çözüm gerçek verilerle ve hata senaryolarıyla sınanır."
+      },
+      {
+        "title": "Bağımlılık yok",
+        "text": "Belgelenmiş, devredilebilir ve standart araçlar üzerine kurulu."
+      }
+    ],
+    "factsTitle": "Kısa profil",
+    "facts": [
+      {
+        "label": "Meslek",
+        "value": "ADAS geliştirme mühendisi"
+      },
+      {
+        "label": "Uzmanlık",
+        "value": "Sürücü destek sistemlerinde seri geliştirme"
+      },
+      {
+        "label": "Konum",
+        "value": "Pforzheim, Baden-Württemberg"
+      },
+      {
+        "label": "Diller",
+        "value": "Almanca, İngilizce, Türkçe"
+      },
+      {
+        "label": "Çalışma şekli",
+        "value": "Uzaktan ya da Karlsruhe–Stuttgart arasında yerinde"
+      }
+    ],
+    "portraitAlt": "{owner} portresi"
+  },
+  "faq": {
+    "kicker": "SSS",
+    "title": "Sık sorulan sorular",
+    "items": [
+      {
+        "q": "Bir web sitesi ne kadar tutar?",
+        "a": "Starter paketi 1.490 €'dan, Business paketi 3.900 €'dan başlar (KDV hariç). Özel projeleri kapsama göre fiyatlandırıyorum; her zaman önceden bağlayıcı, sabit fiyatlı bir teklif alırsınız."
+      },
+      {
+        "q": "Bir proje ne kadar sürer?",
+        "a": "Starter web sitesi genellikle iki hafta içinde yayında olur, Business sitesi dört ila altı haftada. İlk otomasyon çoğunlukla iki üç hafta sonra test modunda çalışır."
+      },
+      {
+        "q": "Tam zamanlı mühendis olarak çalışıyorsunuz — bu ne kadar güvenilir?",
+        "a": "Bilinçli olarak aynı anda yalnızca birkaç proje alıyor ve bunlar için sabit zaman dilimleri ayırıyorum. Taleplere iş günlerinde 24 saat içinde yanıt veriyorum; akşam saatlerinde görüşme de mümkün."
+      },
+      {
+        "q": "DSGVO/GDPR'a uygun mu?",
+        "a": "Evet. Sunucuları AB'de bulunan hizmet sağlayıcıları tercih ediyor, veri işleme sözleşmeleri yapıyor ve hangi verinin nereye aktığını belgeliyorum."
+      },
+      {
+        "q": "Otomasyon için hangi araçları kullanıyorsunuz?",
+        "a": "Duruma göre n8n (istenirse kendi sunucunuzda), Make, Microsoft Power Automate ya da özel kod. Belirleyici olan benim tercihim değil, mevcut yazılımlarınıza neyin uyduğu."
+      },
+      {
+        "q": "Web sitemi sonradan kendim düzenleyebilir miyim?",
+        "a": "Evet. Business paketinden itibaren basit bir içerik yönetim sistemi dahildir. Metinleri, görselleri ve tarihleri kod bilgisi olmadan kendiniz değiştirirsiniz."
+      },
+      {
+        "q": "Yayına aldıktan sonra ne oluyor?",
+        "a": "Dokümantasyon ve birebir anlatım alırsınız. Güncellemeler, güvenlik ve küçük değişiklikler için sabit aylık ücretle bakım sunuyorum — isteğe bağlı ve aylık olarak iptal edilebilir."
+      },
+      {
+        "q": "Uygulamalar ücretsiz mi?",
+        "a": "Uygulamaların çoğu ücretsiz kullanılabiliyor, bazılarının isteğe bağlı bir Pro sürümü var. Hiçbirinde reklam ya da takip aracı yok."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "İletişim",
+    "title": "Projenizi anlatın.",
+    "intro": "Kısa bir açıklama yeterli. İş günlerinde 24 saat içinde ilk değerlendirmemle dönüş yapıyorum — ücretsiz ve bağlayıcı değil.",
+    "directTitle": "Doğrudan konuşmayı mı tercih edersiniz?",
+    "book": "20 dakikalık görüşme ayarla",
+    "bookNote": "Ücretsiz, görüntülü ya da telefonla",
+    "emailLabel": "E-posta",
+    "responseLabel": "Yanıt süresi",
+    "response": "iş günlerinde 24 saatten kısa"
+  },
+  "form": {
+    "legend": "Konu nedir?",
+    "types": {
+      "app": "Uygulama",
+      "website": "Web sitesi",
+      "automation": "Otomasyon",
+      "other": "Diğer"
+    },
+    "name": "Ad soyad",
+    "email": "E-posta",
+    "company": "Şirket",
+    "optional": "isteğe bağlı",
+    "budget": "Bütçe",
+    "budgetOptions": {
+      "none": "Lütfen seçin",
+      "lt2k": "2.000 €'nun altında",
+      "2to5k": "2.000–5.000 €",
+      "5to15k": "5.000–15.000 €",
+      "gt15k": "15.000 €'nun üzerinde",
+      "open": "henüz belli değil"
+    },
+    "message": "Mesajınız",
+    "messagePlaceholder": "Neyin çözülmesi gerekiyor? Bir son tarih var mı?",
+    "consent": "{link} okudum; bilgilerimin talebimi yanıtlamak amacıyla işlenmesini kabul ediyorum.",
+    "consentLink": "Gizlilik politikasını",
+    "submit": "Talebi gönder",
+    "sending": "Gönderiliyor …",
+    "required": "Zorunlu",
+    "errors": {
+      "summaryOne": "Lütfen 1 alanı kontrol edin.",
+      "summary": "Lütfen {count} alanı kontrol edin.",
+      "type": "Lütfen talebinizin konusunu seçin.",
+      "name": "Lütfen adınızı girin.",
+      "email": "Lütfen e-posta adresinizi girin.",
+      "emailInvalid": "Lütfen geçerli bir e-posta adresi girin, ör. ad@sirket.com.",
+      "message": "Lütfen talebinizi kısaca anlatın.",
+      "messageShort": "Lütfen talebinizi en az 20 karakterle anlatın.",
+      "consent": "Lütfen gizlilik bilgilendirmesini onaylayın."
+    },
+    "success": "Teşekkürler! Talebiniz bana ulaştı. 24 saat içinde dönüş yapacağım.",
+    "failure": "Maalesef gönderilemedi. Lütfen tekrar deneyin ya da doğrudan {email} adresine yazın."
+  },
+  "footer": {
+    "titleBlock": "Antet",
+    "project": "Proje",
+    "owner": "Sorumlu",
+    "location": "Konum",
+    "scale": "Ölçek",
+    "revision": "Revizyon",
+    "language": "Dil",
+    "tagline": "Pforzheim'da yapıldı — takip yok, çerez yok.",
+    "rights": "Tüm hakları saklıdır.",
+    "navTitle": "Sayfalar",
+    "legalTitle": "Yasal",
+    "connectTitle": "İletişim",
+    "backToTop": "Başa dön"
+  },
+  "catalog": {
+    "kicker": "Katalog",
+    "title": "Tüm uygulamalar ve hizmetler.",
+    "intro": "Hepsi tek bakışta — kategoriye ve duruma göre filtrelenebilir.",
+    "filterCategory": "Kategori",
+    "filterStatus": "Durum",
+    "all": "Tümü",
+    "count": "{count} öğe",
+    "countOne": "1 öğe",
+    "empty": "Bu kombinasyon için henüz bir öğe yok.",
+    "reset": "Filtreleri sıfırla"
+  },
+  "detail": {
+    "back": "Kataloğa dön",
+    "platforms": "Platformlar",
+    "featuresApp": "Uygulama neler yapıyor",
+    "featuresService": "Kapsam",
+    "audience": "Kimin için?",
+    "price": "Fiyat",
+    "status": "Durum",
+    "category": "Kategori",
+    "screens": "Ekran görüntüleri",
+    "related": "Bunlar da ilgini çekebilir",
+    "effect": "Tipik etki",
+    "getApp": "Uygulamayı edin",
+    "storeGoogle": "Google Play'de",
+    "storeApple": "App Store'da",
+    "storeWeb": "Tarayıcıda aç",
+    "appQuestions": "{product} hakkında geri bildirim ya da soru mu var?",
+    "appQuestionsText": "Bana yaz — her mesaj bir destek sistemine değil, doğrudan bana ulaşır.",
+    "serviceQuestions": "{product} projenize uygun mu?",
+    "serviceQuestionsText": "Durumunuzu kısaca anlatın. 24 saat içinde dürüst bir değerlendirmeyle dönüş yapacağım.",
+    "soonNote": "{product} geliştirme aşamasında. Kaydol, yayına çıktığında haber vereyim.",
+    "betaNote": "{product} beta aşamasında. Geri bildirimlerin çok değerli.",
+    "iconAlt": "{product} uygulama simgesi",
+    "screenAlt": "{product} ekran görüntüsü"
+  },
+  "category": {
+    "apps": "Uygulamalar",
+    "web": "Web siteleri",
+    "automation": "Otomasyon",
+    "ai": "Yapay zekâ asistanları",
+    "training": "Atölye ve danışmanlık",
+    "digital": "Dijital ürünler"
+  },
+  "status": {
+    "live": "Aktif",
+    "beta": "Beta",
+    "soon": "Yakında"
+  },
+  "cta": {
+    "details": "Detaylar",
+    "detailsLabel": "{product} detayları",
+    "download": "İndir",
+    "open": "Uygulamayı aç",
+    "beta": "Beta sürümüne katıl",
+    "notify": "Haber ver",
+    "quote": "Teklif al",
+    "book": "Tarih iste",
+    "buy": "Hemen edin",
+    "contact": "İletişime geç"
+  },
+  "price": {
+    "from": "{price}'dan başlayan",
+    "fixed": "{price}",
+    "quote": "Teklif üzerine",
+    "free": "Ücretsiz",
+    "freemium": "Ücretsiz · Pro {price}",
+    "perMonth": "{price} / ay"
+  },
+  "platform": {
+    "android": "Android",
+    "ios": "iOS",
+    "web": "Web"
+  },
+  "legal": {
+    "imprintTitle": "Künye (Impressum)",
+    "privacyTitle": "Gizlilik politikası",
+    "bindingNote": "Bu Türkçe metin bilgilendirme amaçlıdır. Yalnızca Almanca sürüm hukuken bağlayıcıdır.",
+    "updated": "Son güncelleme: {date}"
+  },
+  "thanks": {
+    "title": "Teşekkürler — talebiniz ulaştı.",
+    "text": "İş günlerinde 24 saat içinde ilk değerlendirmemle dönüş yapacağım.",
+    "back": "Ana sayfaya dön"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "text": "Bu adres hiçbir yere çıkmıyor. Ana sayfaya dönmek yardımcı olabilir.",
+    "back": "Ana sayfaya dön"
+  },
+  "root": {
+    "choose": "Dil seçin"
+  }
+}

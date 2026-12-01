@@ -1,0 +1,467 @@
+---
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { byCategory, productPath } from '../../lib/products';
+import { formatPrice } from '../../lib/format';
+import { resolveCta } from '../../lib/cta';
+import work from '../../data/work.json';
+import SectionHead from '../ui/SectionHead.astro';
+import Arrow from '../ui/Arrow.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const { d, f } = createI18n(lang);
+const w = d.web;
+const packages = byCategory('web').filter((p) => p.tier);
+const specKeys = ['idealFor', 'pages', 'languages', 'cms', 'seo', 'extras', 'delivery'] as const;
+const tierName = (tier: string) => packages.find((p) => p.tier === tier)?.i18n[lang].name ?? tier;
+---
+
+<section class="section web" id="websites" data-field="grid" aria-labelledby="web-title">
+  <div class="wrap">
+    <SectionHead index="03" kicker={w.kicker} title={w.title} lead={w.intro} headingId="web-title" />
+
+    <div class="pk-head">
+      <h3 class="sub-title">{w.packagesTitle}</h3>
+      <p class="mono muted">{w.priceNote}</p>
+    </div>
+
+    <!-- Desktop: data sheet table -->
+    <div class="spec-scroll">
+      <table class="spec" data-spec>
+        <caption class="sr-only">{w.packagesCaption}</caption>
+        <thead>
+          <tr>
+            <td class="spec-corner"></td>
+            {
+              packages.map((p) => (
+                <th scope="col" class:list={{ 'is-rec': p.featured }}>
+                  {p.featured && <span class="rec mono">{w.recommended}</span>}
+                  <a class="pk-name" href={productPath(lang, p)}>
+                    {p.i18n[lang].name}
+                  </a>
+                  <span class="pk-tag">{p.i18n[lang].tagline}</span>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            specKeys.map((k) => (
+              <tr>
+                <th scope="row" class="mono">
+                  {w.specs[k]}
+                </th>
+                {packages.map((p) => (
+                  <td class:list={{ 'is-rec': p.featured }}>{p.i18n[lang].specs?.[k]}</td>
+                ))}
+              </tr>
+            ))
+          }
+          <tr class="price-row">
+            <th scope="row" class="mono">{w.specs.price}</th>
+            {packages.map((p) => <td class:list={{ 'is-rec': p.featured }}>{formatPrice(p, lang)}</td>)}
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            {
+              packages.map((p) => {
+                const cta = resolveCta(p, lang);
+                return (
+                  <td class:list={{ 'is-rec': p.featured }}>
+                    <a class:list={['btn btn--sm', { 'btn--signal': p.featured }]} href={cta.href} data-magnetic={p.featured ? '' : undefined}>
+                      {cta.label}
+                      <Arrow size={13} />
+                    </a>
+                    <a class="link pk-details" href={productPath(lang, p)} aria-label={f(d.cta.detailsLabel, { product: p.i18n[lang].name })}>
+                      {d.cta.details}
+                      <Arrow size={13} />
+                    </a>
+                  </td>
+                );
+              })
+            }
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- Mobile: stacked spec blocks -->
+    <div class="spec-stack">
+      {
+        packages.map((p) => {
+          const cta = resolveCta(p, lang);
+          return (
+            <article class:list={['spec-card', { 'is-rec': p.featured }]}>
+              {p.featured && <span class="rec mono">{w.recommended}</span>}
+              <h4 class="pk-name">{p.i18n[lang].name}</h4>
+              <p class="pk-tag">{p.i18n[lang].tagline}</p>
+              <dl>
+                {specKeys.map((k) => (
+                  <div>
+                    <dt class="mono">{w.specs[k]}</dt>
+                    <dd>{p.i18n[lang].specs?.[k]}</dd>
+                  </div>
+                ))}
+                <div class="price-row">
+                  <dt class="mono">{w.specs.price}</dt>
+                  <dd>{formatPrice(p, lang)}</dd>
+                </div>
+              </dl>
+              <div class="spec-card-actions">
+                <a class:list={['btn btn--sm', { 'btn--signal': p.featured }]} href={cta.href}>
+                  {cta.label}
+                  <Arrow size={13} />
+                </a>
+                <a class="link" href={productPath(lang, p)} aria-label={f(d.cta.detailsLabel, { product: p.i18n[lang].name })}>
+                  {d.cta.details}
+                  <Arrow size={13} />
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div class="included">
+      <h3 class="mono">{w.includedTitle}</h3>
+      <ul role="list">
+        {
+          w.included.map((item) => (
+            <li>
+              <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                <path d="M1.5 6.5 4.5 9.5 10.5 2.5" stroke="currentColor" stroke-width="1.5" fill="none" />
+              </svg>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="portfolio">
+      <div class="pf-head">
+        <h3 class="sub-title">{w.portfolioTitle}</h3>
+        <p class="muted">{w.portfolioIntro}</p>
+      </div>
+      <ul class="pf-grid" role="list">
+        {
+          work.portfolio.map((item, i) => (
+            <li class:list={['pf-item', `pf-${i + 1}`]}>
+              <figure>
+                <div class="pf-frame" data-parallax-frame>
+                  <div class="pf-bar" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <div class="pf-shot">
+                    <img
+                      src={item.image}
+                      alt={`${item.client} – ${item.i18n[lang].summary}`}
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                      data-parallax
+                    />
+                  </div>
+                </div>
+                <figcaption>
+                  <div class="pf-meta mono">
+                    <span class="tag">{w.concept}</span>
+                    <span>{tierName(item.tier)}</span>
+                  </div>
+                  <p class="pf-client">{item.client}</p>
+                  <p class="pf-sum">{item.i18n[lang].summary}</p>
+                  {item.url && item.url !== '#' && (
+                    <a class="link" href={item.url}>
+                      {w.visit}
+                      <Arrow size={13} />
+                    </a>
+                  )}
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pk-head,
+  .pf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin-bottom: 20px;
+  }
+  .sub-title {
+    font-size: var(--fs-h3);
+    font-stretch: 108%;
+  }
+  .spec-scroll {
+    overflow-x: auto;
+  }
+  .spec {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: var(--c-paper);
+  }
+  .spec th,
+  .spec td {
+    text-align: left;
+    vertical-align: top;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .spec thead th,
+  .spec .spec-corner {
+    border-bottom: 1px solid var(--c-ink);
+    border-top: 1px solid var(--c-ink);
+    vertical-align: bottom;
+    padding-block: 22px 18px;
+  }
+  .spec-corner {
+    width: 22%;
+  }
+  .spec tbody th {
+    color: var(--c-graphite);
+    font-weight: 400;
+  }
+  .spec .is-rec {
+    background: var(--c-paper-deep);
+  }
+  .spec thead .is-rec {
+    position: relative;
+    box-shadow: inset 0 3px 0 var(--c-signal);
+  }
+  .rec {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 2px 6px;
+    background: var(--c-ink);
+    color: var(--c-paper);
+  }
+  .pk-name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.7rem);
+    font-weight: 650;
+    font-stretch: 108%;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    line-height: 1.1;
+  }
+  a.pk-name:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--c-signal);
+  }
+  .pk-tag {
+    display: block;
+    margin-top: 8px;
+    font-weight: 400;
+    color: var(--c-graphite);
+    font-size: var(--fs-small);
+    line-height: 1.4;
+  }
+  .price-row td,
+  .price-row dd {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 1.05rem;
+  }
+  .spec tfoot td {
+    border-bottom: 1px solid var(--c-ink);
+    padding-block: 20px;
+  }
+  .spec tfoot td > * + * {
+    margin-top: 6px;
+  }
+  .pk-details {
+    display: flex;
+    width: fit-content;
+  }
+  .spec-stack {
+    display: none;
+  }
+  .included {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 16px var(--gap);
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--c-line);
+  }
+  .included h3 {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    font-size: var(--fs-mono);
+    color: var(--c-graphite);
+  }
+  .included ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px var(--gap);
+    margin: 0;
+    padding: 0;
+  }
+  .included li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .included svg {
+    flex: none;
+    color: var(--c-live);
+    transform: translateY(2px);
+  }
+
+  /* ── Portfolio: staggered editorial grid ── */
+  .portfolio {
+    margin-top: clamp(80px, 10vw, 160px);
+  }
+  .pf-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(40px, 6vw, 96px) var(--gap);
+    margin: 32px 0 0;
+    padding: 0;
+  }
+  .pf-1 {
+    grid-column: 1 / span 7;
+  }
+  .pf-2 {
+    grid-column: 9 / span 4;
+    margin-top: clamp(40px, 12vw, 200px);
+  }
+  .pf-3 {
+    grid-column: 2 / span 4;
+  }
+  .pf-4 {
+    grid-column: 7 / span 6;
+    margin-top: clamp(-120px, -6vw, -40px);
+  }
+  .pf-frame {
+    border: 1px solid var(--c-ink);
+    background: var(--c-paper);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+  }
+  .pf-item:hover .pf-frame {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 -1px var(--c-signal);
+  }
+  .pf-bar {
+    display: flex;
+    gap: 6px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--c-ink);
+  }
+  .pf-bar span {
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--c-ink);
+    border-radius: 50%;
+  }
+  .pf-shot {
+    aspect-ratio: 1200 / 840;
+    overflow: hidden;
+  }
+  .pf-shot img {
+    width: 100%;
+    height: auto;
+    will-change: transform;
+  }
+  figcaption {
+    padding-top: 16px;
+    display: grid;
+    gap: 6px;
+  }
+  .pf-meta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--c-graphite);
+  }
+  .pf-client {
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-stretch: 106%;
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+  .pf-sum {
+    color: var(--c-graphite);
+    max-width: 44ch;
+  }
+
+  @media (max-width: 899px) {
+    .spec-scroll {
+      display: none;
+    }
+    .spec-stack {
+      display: grid;
+      gap: 16px;
+    }
+    .spec-card {
+      position: relative;
+      border: 1px solid var(--c-ink);
+      padding: 22px 18px;
+      background: var(--c-paper);
+    }
+    .spec-card.is-rec {
+      box-shadow: inset 0 3px 0 var(--c-signal);
+      background: var(--c-paper-deep);
+    }
+    .spec-card dl {
+      margin: 18px 0;
+      display: grid;
+    }
+    .spec-card dl > div {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--c-line);
+    }
+    .spec-card dt {
+      color: var(--c-graphite);
+    }
+    .spec-card dd {
+      margin: 0;
+    }
+    .spec-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      align-items: center;
+    }
+    .included {
+      grid-template-columns: 1fr;
+    }
+    .included ul {
+      grid-template-columns: 1fr;
+    }
+    .pf-grid {
+      grid-template-columns: 1fr;
+    }
+    .pf-item {
+      grid-column: 1 / -1 !important;
+      margin-top: 0 !important;
+    }
+  }
+</style>

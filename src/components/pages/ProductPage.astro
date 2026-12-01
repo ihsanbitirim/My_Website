@@ -1,0 +1,488 @@
+---
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { pagePath, sectionPath } from '../../i18n/routes';
+import { related, type Product } from '../../lib/products';
+import { formatPrice, formatHours } from '../../lib/format';
+import { resolveCta, FORM_TYPE } from '../../lib/cta';
+import StatusTag from '../ui/StatusTag.astro';
+import CategoryGlyph from '../ui/CategoryGlyph.astro';
+import Arrow from '../ui/Arrow.astro';
+import ProductCard from '../ProductCard.astro';
+
+interface Props {
+  lang: Locale;
+  product: Product;
+}
+const { lang, product: p } = Astro.props;
+const { d, f } = createI18n(lang);
+const t = p.i18n[lang];
+const isApp = p.category === 'apps';
+const cta = resolveCta(p, lang);
+const contactHref = sectionPath(lang, 'contact', { type: FORM_TYPE[p.category], ref: p.id });
+const fieldMode = { apps: 'radial', web: 'grid', automation: 'flow', ai: 'flow', training: 'grid', digital: 'noise' }[p.category];
+const stores = [
+  { key: 'googlePlay', label: d.detail.storeGoogle, href: p.links.googlePlay, sub: 'Google Play' },
+  { key: 'appStore', label: d.detail.storeApple, href: p.links.appStore, sub: 'App Store' },
+  { key: 'web', label: d.detail.storeWeb, href: p.links.web, sub: 'Web' },
+].filter((s) => s.href);
+const specKeys = ['idealFor', 'pages', 'languages', 'cms', 'seo', 'extras', 'delivery'] as const;
+const rel = related(p, 3);
+---
+
+<article class="detail" data-field={fieldMode} aria-labelledby="page-title">
+  <div class="wrap">
+    <nav class="crumbs mono" aria-label={d.a11y.breadcrumb}>
+      <ol role="list">
+        <li><a href={pagePath(lang, 'home')}>{d.a11y.home}</a></li>
+        <li><a href={pagePath(lang, 'catalog')}>{d.nav.catalog}</a></li>
+        <li><span aria-current="page">{t.name}</span></li>
+      </ol>
+    </nav>
+
+    <header class="d-head">
+      <div class="d-intro">
+        <p class="d-kicker mono">
+          <span class="d-cat"><CategoryGlyph category={p.category} size={18} />{d.category[p.category]}</span>
+          <StatusTag status={p.status} lang={lang} />
+        </p>
+        <h1 class="d-title" id="page-title">{t.name}</h1>
+        <p class="lead d-tagline">{t.tagline}</p>
+        <dl class="d-facts">
+          <div>
+            <dt class="mono">{d.detail.price}</dt>
+            <dd class="mono-num">{formatPrice(p, lang)}</dd>
+          </div>
+          {
+            isApp && (
+              <div>
+                <dt class="mono">{d.detail.platforms}</dt>
+                <dd>{p.platforms.map((pl) => d.platform[pl]).join(' · ')}</dd>
+              </div>
+            )
+          }
+        </dl>
+        <div class="d-actions">
+          <a class="btn btn--signal" href={cta.href} data-magnetic {...(cta.external ? { target: '_blank', rel: 'noopener' } : {})}>
+            {cta.label}
+            {cta.external && <span class="sr-only"> {d.a11y.newTab}</span>}
+            <Arrow size={14} dir={cta.external ? 'up-right' : 'right'} />
+          </a>
+          <a class="link" href={pagePath(lang, 'catalog')}>
+            <Arrow size={14} dir="left" />
+            {d.detail.back}
+          </a>
+        </div>
+      </div>
+
+      {
+        isApp && p.media ? (
+          <div class="d-visual d-visual--app" aria-hidden="true">
+            <img class="d-icon" src={p.media.icon} alt="" width="96" height="96" />
+            {p.media.screens.map((s, i) => (
+              <img class:list={['d-screen', `d-screen-${i + 1}`]} src={s} alt="" width="360" height="640" />
+            ))}
+          </div>
+        ) : (
+          <div class="d-visual d-visual--service" aria-hidden="true">
+            <CategoryGlyph category={p.category} size={160} />
+            <span class="d-visual-label mono">{d.category[p.category]}</span>
+          </div>
+        )
+      }
+    </header>
+
+    <div class="d-body">
+      <div class="d-desc">
+        <p class="d-text">{t.description}</p>
+        {p.status === 'beta' && <p class="d-note">{f(d.detail.betaNote, { product: t.name })}</p>}
+        {p.status === 'soon' && <p class="d-note">{f(d.detail.soonNote, { product: t.name })}</p>}
+
+        {
+          isApp && p.media && p.media.screens.length > 0 && (
+            <figure class="d-screens">
+              <figcaption class="mono">{d.detail.screens}</figcaption>
+              <div class="d-screens-row">
+                {p.media.screens.map((s, i) => (
+                  <img src={s} alt={`${f(d.detail.screenAlt, { product: t.name })} (${i + 1}/${p.media!.screens.length})`} width="360" height="640" loading="lazy" decoding="async" />
+                ))}
+              </div>
+            </figure>
+          )
+        }
+      </div>
+
+      <aside class="d-side">
+        <section class="d-block" aria-labelledby="h-features">
+          <h2 class="d-block-title mono" id="h-features">{isApp ? d.detail.featuresApp : d.detail.featuresService}</h2>
+          <ul role="list" class="d-features">
+            {t.features.map((x) => <li>{x}</li>)}
+          </ul>
+        </section>
+
+        <section class="d-block" aria-labelledby="h-audience">
+          <h2 class="d-block-title mono" id="h-audience">{d.detail.audience}</h2>
+          <p>{t.audience}</p>
+        </section>
+
+        {
+          t.specs && (
+            <section class="d-block" aria-labelledby="h-specs">
+              <h2 class="d-block-title mono" id="h-specs">{d.web.packagesTitle}</h2>
+              <dl class="d-specs">
+                {specKeys.map((k) => (
+                  <div>
+                    <dt class="mono">{d.web.specs[k]}</dt>
+                    <dd>{t.specs![k]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+
+        {
+          p.effect && t.effect && (
+            <section class="d-block" aria-labelledby="h-effect">
+              <h2 class="d-block-title mono" id="h-effect">{d.detail.effect}</h2>
+              <dl class="d-specs">
+                <div>
+                  <dt class="mono">{d.auto.before}</dt>
+                  <dd>
+                    {t.effect.before} — <strong class="mono-num">{f(d.auto.hours, { value: formatHours(p.effect.beforeHours, lang) })}</strong>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="mono">{d.auto.after}</dt>
+                  <dd>
+                    {t.effect.after} — <strong class="mono-num">{f(d.auto.hours, { value: formatHours(p.effect.afterHours, lang) })}</strong>
+                  </dd>
+                </div>
+              </dl>
+            </section>
+          )
+        }
+
+        {
+          isApp && stores.length > 0 && p.status !== 'soon' && (
+            <section class="d-block" aria-labelledby="h-get">
+              <h2 class="d-block-title mono" id="h-get">{d.detail.getApp}</h2>
+              <ul role="list" class="stores">
+                {stores.map((s) => (
+                  <li>
+                    <a class="store" href={s.href} data-store={s.key}>
+                      <span class="mono store-sub">{s.sub}</span>
+                      <span class="store-label">{s.label}</span>
+                      <Arrow size={14} dir="up-right" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </aside>
+    </div>
+
+    <section class="d-ask" aria-labelledby="h-ask">
+      <h2 id="h-ask" class="d-ask-title">{f(isApp ? d.detail.appQuestions : d.detail.serviceQuestions, { product: t.name })}</h2>
+      <p class="muted">{isApp ? d.detail.appQuestionsText : d.detail.serviceQuestionsText}</p>
+      <a class="btn" href={contactHref} data-magnetic>
+        {d.cta.contact}
+        <Arrow size={14} />
+      </a>
+    </section>
+
+    <section class="d-related" aria-labelledby="h-related">
+      <h2 id="h-related" class="d-related-title">{d.detail.related}</h2>
+      <div class="d-related-grid">
+        {rel.map((r) => <ProductCard product={r} lang={lang} />)}
+      </div>
+    </section>
+  </div>
+</article>
+
+<style>
+  .detail {
+    position: relative;
+    padding: clamp(24px, 3vw, 40px) 0 var(--space-section);
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 0 0 clamp(32px, 5vw, 72px);
+    padding: 0;
+    color: var(--c-graphite);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 10px;
+    color: var(--c-mute);
+  }
+  .crumbs a {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+  }
+  .crumbs [aria-current] {
+    color: var(--c-ink);
+  }
+  .d-head {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 40px var(--gap);
+    align-items: center;
+    padding-bottom: clamp(40px, 5vw, 80px);
+    border-bottom: 1px solid var(--c-ink);
+  }
+  .d-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+    color: var(--c-graphite);
+    margin-bottom: 20px;
+  }
+  .d-cat {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .d-title {
+    font-size: var(--fs-h1);
+    font-stretch: 114%;
+    letter-spacing: -0.035em;
+  }
+  .d-tagline {
+    margin-top: 18px;
+  }
+  .d-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin: 28px 0;
+  }
+  .d-facts dt {
+    color: var(--c-graphite);
+    margin-bottom: 4px;
+  }
+  .d-facts dd {
+    margin: 0;
+    font-weight: 500;
+  }
+  .d-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+  }
+  .d-visual {
+    position: relative;
+    aspect-ratio: 1;
+    border: 1px solid var(--c-line);
+    background:
+      linear-gradient(var(--c-line) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, var(--c-line) 1px, transparent 1px) 0 0 / 32px 32px,
+      var(--c-paper-deep);
+    overflow: hidden;
+  }
+  .d-visual--app .d-screen {
+    position: absolute;
+    width: 42%;
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px var(--c-ink), 0 30px 50px -30px rgba(18, 18, 17, 0.5);
+  }
+  .d-screen-1 {
+    left: 12%;
+    top: 12%;
+    rotate: -4deg;
+  }
+  .d-screen-2 {
+    right: 10%;
+    top: 22%;
+    rotate: 3deg;
+  }
+  .d-icon {
+    position: absolute;
+    left: 6%;
+    bottom: 6%;
+    width: 22%;
+    z-index: 2;
+    border-radius: 22%;
+    box-shadow: 0 0 0 1px var(--c-ink);
+  }
+  .d-visual--service {
+    display: grid;
+    place-items: center;
+    color: var(--c-ink);
+  }
+  .d-visual--service :global(.glyph) {
+    width: 46%;
+    height: auto;
+    stroke-width: 0.6;
+  }
+  .d-visual-label {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    color: var(--c-signal-ink);
+  }
+  .d-body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px var(--gap);
+    padding-top: clamp(40px, 5vw, 80px);
+  }
+  .d-text {
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    max-width: 36em;
+  }
+  .d-note {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--c-signal);
+    background: var(--c-paper-deep);
+    max-width: 36em;
+  }
+  .d-screens {
+    margin-top: 40px;
+  }
+  .d-screens figcaption {
+    color: var(--c-graphite);
+    margin-bottom: 14px;
+  }
+  .d-screens-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .d-screens-row img {
+    width: min(220px, 42%);
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--c-ink);
+  }
+  .d-side {
+    display: grid;
+    gap: 32px;
+    align-content: start;
+  }
+  .d-block-title {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: var(--fs-mono);
+    letter-spacing: 0.06em;
+    color: var(--c-graphite);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--c-ink);
+    margin-bottom: 12px;
+  }
+  .d-features {
+    margin: 0;
+    padding: 0;
+  }
+  .d-features li {
+    position: relative;
+    padding: 10px 0 10px 22px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .d-features li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 1.05em;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--c-signal);
+  }
+  .d-specs {
+    margin: 0;
+  }
+  .d-specs > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .d-specs dt {
+    color: var(--c-graphite);
+  }
+  .d-specs dd {
+    margin: 0;
+  }
+  .stores {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+  .store {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'sub arrow' 'label arrow';
+    align-items: center;
+    gap: 2px 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--c-ink);
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .store:hover {
+    background: var(--c-ink);
+    color: var(--c-paper);
+  }
+  .store-sub {
+    grid-area: sub;
+    color: inherit;
+    opacity: 0.75;
+  }
+  .store-label {
+    grid-area: label;
+    font-weight: 600;
+  }
+  .store :global(.arrow) {
+    grid-area: arrow;
+  }
+  .d-ask {
+    margin-top: clamp(64px, 8vw, 120px);
+    padding: clamp(24px, 4vw, 56px);
+    border: 1px solid var(--c-ink);
+    background: var(--c-paper);
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .d-ask-title {
+    font-size: var(--fs-h3);
+    font-stretch: 108%;
+    max-width: 30ch;
+  }
+  .d-related {
+    margin-top: clamp(64px, 8vw, 120px);
+  }
+  .d-related-title {
+    font-size: var(--fs-h3);
+    font-stretch: 108%;
+    margin-bottom: 24px;
+  }
+  .d-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+  }
+  @media (max-width: 899px) {
+    .d-head,
+    .d-body {
+      grid-template-columns: 1fr;
+    }
+    .d-visual {
+      max-width: 520px;
+    }
+    .d-related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

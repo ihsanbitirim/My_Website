@@ -1,0 +1,208 @@
+---
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { sectionPath } from '../../i18n/routes';
+import { SHAPES, DIMS } from '../../lib/shapes';
+import SectionHead from '../ui/SectionHead.astro';
+import Arrow from '../ui/Arrow.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const { d } = createI18n(lang);
+const m = d.morph;
+const targets = [sectionPath(lang, 'apps'), sectionPath(lang, 'web'), sectionPath(lang, 'automation')];
+---
+
+<section class="section morph" id="signal" data-field="noise" aria-labelledby="morph-title" data-morph-section>
+  <div class="wrap">
+    <SectionHead index="01" kicker={m.kicker} title={m.title} lead={m.intro} headingId="morph-title" />
+
+    <div class="morph-grid">
+      <div class="morph-stage" aria-hidden="true">
+        <div class="morph-sticky">
+          <svg class="morph-svg" viewBox="0 0 400 400" data-morph-svg data-dims={JSON.stringify(m.steps.map((s) => s.dim))}>
+            <g class="morph-lines" data-morph-lines>
+              {SHAPES[0].map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} />)}
+            </g>
+            {
+              DIMS.map((dim, i) => (
+                <g class="morph-dim" data-dim={i} style={i === 0 ? undefined : 'opacity:0'}>
+                  {dim.lines.map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} />)}
+                  <text x={dim.label.x} y={dim.label.y} text-anchor="middle">{m.steps[i].dim}</text>
+                </g>
+              ))
+            }
+          </svg>
+          <div class="morph-readout mono">
+            <span data-morph-index>01 / 03</span>
+            <span class="morph-progress"><span data-morph-progress></span></span>
+            <span data-morph-label>{m.steps[0].label}</span>
+          </div>
+        </div>
+      </div>
+
+      <ol class="morph-steps" role="list">
+        {
+          m.steps.map((s, i) => (
+            <li class="mstep" data-step={i}>
+              <svg class="mstep-svg" viewBox="0 0 400 400" aria-hidden="true">
+                {SHAPES[i].map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} />)}
+              </svg>
+              <p class="mstep-idx mono">
+                0{i + 1} / {s.label}
+              </p>
+              <h3 class="mstep-title">{s.title}</h3>
+              <p class="mstep-text">{s.text}</p>
+              <a class="link" href={targets[i]}>
+                {s.link}
+                <Arrow size={14} />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .morph-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: clamp(24px, 6vw, 120px);
+  }
+  .morph-sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 4vh);
+    height: calc(100vh - var(--header-h) - 8vh);
+    max-height: 680px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+  .morph-svg {
+    width: 100%;
+    max-height: calc(100% - 40px);
+    aspect-ratio: 1;
+    background:
+      linear-gradient(var(--c-line) 1px, transparent 1px) 0 0 / 25% 25%,
+      linear-gradient(90deg, var(--c-line) 1px, transparent 1px) 0 0 / 25% 25%,
+      var(--c-paper);
+    outline: 1px solid var(--c-line);
+    overflow: visible;
+  }
+  .morph-svg line {
+    stroke: var(--c-ink);
+    stroke-width: 1.6;
+    stroke-linecap: square;
+    vector-effect: non-scaling-stroke;
+  }
+  .morph-svg .morph-dim line {
+    stroke: var(--c-signal);
+    stroke-width: 1;
+  }
+  .morph-svg text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    fill: var(--c-signal-ink);
+    paint-order: stroke;
+    stroke: var(--c-paper);
+    stroke-width: 6px;
+  }
+  .morph-readout {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    color: var(--c-graphite);
+  }
+  .morph-progress {
+    height: 1px;
+    background: var(--c-line);
+    position: relative;
+  }
+  .morph-progress span {
+    position: absolute;
+    inset: 0;
+    background: var(--c-signal);
+    transform-origin: left;
+    transform: scaleX(0.04);
+  }
+  .morph-steps {
+    margin: 0;
+    padding: 0;
+  }
+  .mstep {
+    min-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding-block: 48px;
+    border-top: 1px solid var(--c-line);
+    transition: opacity 0.5s var(--ease-settle);
+  }
+  .mstep:first-child {
+    border-top: 0;
+  }
+  :global(html.motion-ready) .mstep:not(.is-active) {
+    opacity: 0.32;
+  }
+  .mstep-idx {
+    color: var(--c-signal-ink);
+    font-weight: 500;
+  }
+  .mstep-title {
+    font-size: clamp(1.7rem, 1.1rem + 2.2vw, 3.2rem);
+    font-stretch: 108%;
+    max-width: 14ch;
+  }
+  .mstep-text {
+    color: var(--c-graphite);
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    max-width: 30ch;
+  }
+  .mstep .link {
+    align-self: flex-start;
+  }
+  .mstep-svg {
+    display: none;
+  }
+
+  @media (max-width: 899px) {
+    .morph-grid {
+      grid-template-columns: 1fr;
+    }
+    .morph-stage {
+      display: none;
+    }
+    .mstep {
+      min-height: 0;
+      padding-block: 40px;
+    }
+    :global(html.motion-ready) .mstep:not(.is-active) {
+      opacity: 1;
+    }
+    .mstep-svg {
+      display: block;
+      width: min(220px, 60vw);
+      height: auto;
+      margin-bottom: 8px;
+      background:
+        linear-gradient(var(--c-line) 1px, transparent 1px) 0 0 / 25% 25%,
+        linear-gradient(90deg, var(--c-line) 1px, transparent 1px) 0 0 / 25% 25%,
+        var(--c-paper);
+      outline: 1px solid var(--c-line);
+    }
+    .mstep-svg line {
+      stroke: var(--c-ink);
+      stroke-width: 1.4;
+      vector-effect: non-scaling-stroke;
+    }
+  }
+</style>

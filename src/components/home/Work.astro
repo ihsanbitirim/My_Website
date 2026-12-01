@@ -1,0 +1,198 @@
+---
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { formatMetric, metricOptions, type Metric } from '../../lib/format';
+import { localeInfo } from '../../i18n';
+import work from '../../data/work.json';
+import SectionHead from '../ui/SectionHead.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const { d } = createI18n(lang);
+const w = d.work;
+const intl = localeInfo(lang).intl;
+---
+
+<section class="section work" id="work" data-field="flow" aria-labelledby="work-title">
+  <div class="wrap">
+    <SectionHead index="06" kicker={w.kicker} title={w.title} lead={w.intro} headingId="work-title" />
+
+    <ol class="cases" role="list">
+      {
+        work.caseStudies.map((c, i) => {
+          const t = c.i18n[lang];
+          return (
+            <li class="case">
+              <article aria-labelledby={`case-${c.id}`}>
+                <div class="case-head mono">
+                  <span class="case-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{t.sector}</span>
+                  <span class="tag">{w.example}</span>
+                </div>
+                <h3 class="case-title" id={`case-${c.id}`}>
+                  {t.title}
+                </h3>
+                <div class="case-body">
+                  <div>
+                    <h4 class="mono case-label">{w.problem}</h4>
+                    <p>{t.problem}</p>
+                  </div>
+                  <div>
+                    <h4 class="mono case-label">{w.solution}</h4>
+                    <p>{t.solution}</p>
+                  </div>
+                </div>
+                <h4 class="sr-only">{w.result}</h4>
+                <dl class="metrics">
+                  {(c.metrics as Metric[]).map((m, j) => (
+                    <div class="metric">
+                      <dt class="mono">{t.metrics[j]}</dt>
+                      <dd
+                        class="metric-val"
+                        data-metric={JSON.stringify({ v: m.value, o: metricOptions(m), x: m.style === 'multiplier', l: intl })}
+                      >
+                        {formatMetric(m, lang)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cases {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(56px, 7vw, 112px);
+  }
+  .case article {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 18px;
+    padding-top: 22px;
+    border-top: 1px solid var(--c-ink);
+  }
+  .case-head {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    align-items: center;
+    color: var(--c-graphite);
+  }
+  .case-n {
+    color: var(--c-signal-ink);
+    font-weight: 500;
+  }
+  .case-title {
+    grid-column: 1 / span 7;
+    font-size: clamp(1.7rem, 1rem + 2.6vw, 3.4rem);
+    font-stretch: 110%;
+  }
+  .case-body {
+    grid-column: 1 / span 7;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px var(--gap);
+  }
+  .case-label {
+    color: var(--c-graphite);
+    margin-bottom: 8px;
+    font-weight: 400;
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+  }
+  .case-body p {
+    color: var(--c-graphite);
+  }
+  .metrics {
+    grid-column: 9 / -1;
+    grid-row: 2 / span 2;
+    display: grid;
+    align-content: start;
+    margin: 0;
+    border-left: 1px solid var(--c-line);
+  }
+  .metric {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+    padding: 14px 0 14px 22px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .metric:last-child {
+    border-bottom: 0;
+  }
+  .metric dt {
+    color: var(--c-graphite);
+  }
+  .metric-val {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-stretch: 115%;
+    font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.8rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .case:nth-child(2) .case-title,
+  .case:nth-child(2) .case-body {
+    grid-column: 6 / -1;
+  }
+  .case:nth-child(2) .metrics {
+    grid-column: 1 / span 4;
+    grid-row: 2 / span 2;
+    border-left: 0;
+    border-right: 1px solid var(--c-line);
+  }
+  .case:nth-child(2) .metric {
+    padding: 14px 22px 14px 0;
+  }
+  @media (max-width: 899px) {
+    .case-title,
+    .case-body,
+    .metrics,
+    .case:nth-child(2) .case-title,
+    .case:nth-child(2) .case-body,
+    .case:nth-child(2) .metrics {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .metrics,
+    .case:nth-child(2) .metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 0;
+      border-top: 1px solid var(--c-line);
+    }
+    .metric,
+    .case:nth-child(2) .metric {
+      padding: 14px 12px 0 0;
+      border-bottom: 0;
+    }
+    .case-body {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .metrics,
+    .case:nth-child(2) .metrics {
+      grid-template-columns: 1fr;
+    }
+    .metric,
+    .case:nth-child(2) .metric {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--c-line);
+    }
+  }
+</style>

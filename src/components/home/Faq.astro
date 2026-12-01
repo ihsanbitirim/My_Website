@@ -1,0 +1,135 @@
+---
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import SectionHead from '../ui/SectionHead.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const { d } = createI18n(lang);
+---
+
+<section class="section faq" id="faq" data-field="noise" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-head">
+      <SectionHead index="08" kicker={d.faq.kicker} title={d.faq.title} headingId="faq-title" />
+    </div>
+    <div class="faq-list">
+      {
+        d.faq.items.map((item, i) => (
+          <details class="qa" name="faq">
+            <summary>
+              <span class="mono q-n">Q{String(i + 1).padStart(2, '0')}</span>
+              <span class="q">{item.q}</span>
+              <span class="plus" aria-hidden="true" />
+            </summary>
+            <div class="a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .faq-head {
+    grid-column: 1 / span 4;
+  }
+  .faq-head :global(.sec-head) {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+  .faq-list {
+    grid-column: 6 / -1;
+    border-top: 1px solid var(--c-ink);
+  }
+  .qa {
+    border-bottom: 1px solid var(--c-line);
+  }
+  summary {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 24px;
+    gap: 12px;
+    align-items: center;
+    min-height: 64px;
+    padding: 16px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .q-n {
+    color: var(--c-signal-ink);
+  }
+  .q {
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-stretch: 102%;
+  }
+  summary:hover .q {
+    text-decoration: underline;
+    text-decoration-color: var(--c-signal);
+    text-decoration-thickness: 2px;
+  }
+  .plus {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    justify-self: end;
+  }
+  .plus::before,
+  .plus::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.35s var(--ease-settle);
+  }
+  .plus::after {
+    transform: rotate(90deg);
+  }
+  .qa[open] .plus::after {
+    transform: rotate(0deg);
+  }
+  .a {
+    padding: 0 36px 24px 64px;
+    color: var(--c-graphite);
+    max-width: 62ch;
+  }
+  .qa[open] .a {
+    animation: qa-open 0.45s var(--ease-out);
+  }
+  @keyframes qa-open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  @media (max-width: 899px) {
+    .faq-head,
+    .faq-list {
+      grid-column: 1 / -1;
+    }
+    .faq-head :global(.sec-head) {
+      position: static;
+    }
+    summary {
+      grid-template-columns: 40px minmax(0, 1fr) 20px;
+    }
+    .a {
+      padding: 0 0 22px 52px;
+    }
+  }
+</style>

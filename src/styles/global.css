@@ -1,0 +1,516 @@
+/*
+ * Global styles. Colour + font values come from src/config/site.config.ts and are injected
+ * as --c-* / --font-* custom properties by src/layouts/Base.astro. Do not hard-code colours here.
+ */
+
+/* ── Scale & rhythm ─────────────────────────────────────────────────────────── */
+:root {
+  --gutter: clamp(16px, 4vw, 56px);
+  --gap: clamp(12px, 1.6vw, 24px);
+  --maxw: 1440px;
+  --header-h: 64px;
+
+  --fs-mega: clamp(2.45rem, 0.9rem + 6.6vw, 7.6rem);
+  --fs-h1: clamp(2.1rem, 1.1rem + 4.2vw, 5.2rem);
+  --fs-h2: clamp(1.95rem, 1.05rem + 3.6vw, 4.6rem);
+  --fs-h3: clamp(1.25rem, 1.02rem + 0.85vw, 1.8rem);
+  --fs-lead: clamp(1.1rem, 1rem + 0.45vw, 1.42rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-mono: 0.78rem;
+
+  --space-section: clamp(88px, 7rem + 6vw, 220px);
+  --ease-settle: cubic-bezier(0.2, 0.7, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 2px;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  font-stretch: 100%;
+  font-weight: 400;
+  font-kerning: normal;
+  font-feature-settings: 'kern', 'liga';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  cursor: pointer;
+}
+:where(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+p {
+  text-wrap: pretty;
+}
+::selection {
+  background: var(--c-signal);
+  color: var(--c-ink);
+}
+
+/* ── Focus: always visible, high contrast, never removed ───────────────────── */
+:focus-visible {
+  outline: 3px solid var(--c-signal-ink);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+.on-ink :focus-visible,
+.on-ink:focus-visible {
+  outline-color: var(--c-signal);
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.keep-case {
+  text-transform: none;
+}
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--c-graphite);
+  max-width: 38em;
+}
+.muted {
+  color: var(--c-mute);
+}
+.section {
+  position: relative;
+  padding-block: var(--space-section) 0;
+}
+.section:last-of-type {
+  padding-bottom: var(--space-section);
+}
+
+/* Section head: a ruler line with index + kicker, like a drawing's title strip. */
+.sec-head {
+  position: relative;
+  margin-bottom: clamp(40px, 5vw, 88px);
+}
+.sec-rule {
+  position: relative;
+  height: 14px;
+  border-top: 1px solid var(--c-ink);
+  background-image: repeating-linear-gradient(
+      90deg,
+      var(--c-ink) 0 1px,
+      transparent 1px 48px
+    ),
+    repeating-linear-gradient(90deg, var(--c-line) 0 1px, transparent 1px 8px);
+  background-size: 100% 9px, 100% 5px;
+  background-repeat: no-repeat;
+  transform-origin: left center;
+}
+.on-ink .sec-rule {
+  border-top-color: var(--c-paper);
+  background-image: repeating-linear-gradient(90deg, var(--c-paper) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgba(238, 235, 227, 0.25) 0 1px, transparent 1px 8px);
+}
+.sec-meta {
+  display: flex;
+  gap: 1.25rem;
+  align-items: baseline;
+  padding-top: 14px;
+  margin-bottom: clamp(20px, 2.4vw, 36px);
+}
+.sec-index {
+  color: var(--c-signal-ink);
+  font-weight: 500;
+}
+.on-ink .sec-index {
+  color: var(--c-signal-on-ink);
+}
+.sec-title {
+  font-size: var(--fs-h2);
+  font-stretch: 112%;
+  max-width: 16ch;
+}
+.sec-head .lead {
+  margin-top: clamp(18px, 2vw, 32px);
+}
+
+/* Dark "instrument panel" surfaces */
+.on-ink {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+.on-ink .lead,
+.on-ink .muted {
+  color: #b9b6ad;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+.btn {
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-paper);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 48px;
+  padding: 0.8em 1.25em;
+  border: 1px solid var(--btn-bg);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 1rem;
+  font-stretch: 105%;
+  line-height: 1.15;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: background-color 0.25s var(--ease-settle), color 0.25s var(--ease-settle),
+    border-color 0.25s var(--ease-settle), transform 0.4s var(--ease-out);
+  will-change: transform;
+}
+.btn:hover {
+  --btn-bg: var(--c-signal);
+  --btn-fg: var(--c-ink);
+}
+.btn--signal {
+  --btn-bg: var(--c-signal);
+  --btn-fg: var(--c-ink);
+}
+.btn--signal:hover {
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-paper);
+}
+.on-ink .btn--signal:hover {
+  --btn-bg: var(--c-paper);
+  --btn-fg: var(--c-ink);
+}
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--c-ink);
+  border-color: var(--c-ink);
+}
+.btn--ghost:hover {
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-paper);
+}
+.on-ink .btn--ghost {
+  --btn-fg: var(--c-paper);
+  border-color: var(--c-paper);
+}
+.on-ink .btn--ghost:hover {
+  --btn-bg: var(--c-paper);
+  --btn-fg: var(--c-ink);
+}
+.btn--sm {
+  min-height: 40px;
+  padding: 0.55em 0.95em;
+  font-size: 0.9375rem;
+}
+.btn .arrow {
+  transition: transform 0.35s var(--ease-out);
+}
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* Text link with an animated measuring underline */
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-weight: 600;
+  text-decoration: none;
+  padding-block: 0.35em;
+  min-height: 44px;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.35em;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-settle);
+}
+.link:hover::after {
+  transform: scaleX(0.35);
+}
+.link .arrow {
+  transition: transform 0.35s var(--ease-out);
+}
+.link:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ── Status tag (LED + label) ──────────────────────────────────────────────── */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  white-space: nowrap;
+}
+.status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.status--live {
+  color: var(--c-live);
+}
+.status--live::before {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-live) 18%, transparent);
+}
+.status--beta {
+  color: var(--c-beta);
+}
+.status--soon {
+  color: var(--c-mute);
+}
+.status--soon::before {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+.on-ink .status--live {
+  color: #6fd3a0;
+}
+.on-ink .status--beta {
+  color: #f0b44c;
+}
+.on-ink .status--soon {
+  color: #b9b6ad;
+}
+
+.on-ink .pcard {
+  color: var(--c-ink);
+}
+.on-ink .pcard .status--live {
+  color: var(--c-live);
+}
+.on-ink .pcard .status--beta {
+  color: var(--c-beta);
+}
+.on-ink .pcard .status--soon {
+  color: var(--c-mute);
+}
+.on-ink .pcard :focus-visible {
+  outline-color: var(--c-signal-ink);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--c-line);
+  padding: 0.25em 0.55em;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+/* ── Motion gates ──────────────────────────────────────────────────────────── */
+/* Elements are only hidden for an entrance animation once JS has confirmed the motion
+   layer is running (html.motion-ready). Without JS or with reduced motion, all
+   content is simply visible. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Page transitions (cross-document View Transitions, progressive enhancement) ── */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: vt-out 0.28s var(--ease-settle) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.55s var(--ease-out) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes vt-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Lenis smooth scroll helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ── Filter chips (radio based → works without JS via :has()) ─────────────── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.chip {
+  position: relative;
+  display: inline-flex;
+}
+.chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.chip label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--c-ink);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.chip label:hover {
+  background: var(--c-paper-deep);
+}
+.chip input:checked + label {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+.chip input:focus-visible + label {
+  outline: 3px solid var(--c-signal-ink);
+  outline-offset: 2px;
+}
+.chip-count {
+  opacity: 0.7;
+}

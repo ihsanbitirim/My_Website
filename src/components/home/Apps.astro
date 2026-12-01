@@ -1,0 +1,147 @@
+---
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { byCategory, PLATFORMS } from '../../lib/products';
+import SectionHead from '../ui/SectionHead.astro';
+import ProductCard from '../ProductCard.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const { d, f } = createI18n(lang);
+const a = d.apps;
+const apps = byCategory('apps');
+const options = [{ value: 'all', label: a.all }, ...PLATFORMS.map((p) => ({ value: p, label: d.platform[p] }))];
+const countText = (n: number) => (n === 1 ? a.countOne : f(a.count, { count: n }));
+---
+
+<section class="section apps" id="apps" data-field="radial" aria-labelledby="apps-title" data-filter-scope="apps">
+  <div class="wrap">
+    <SectionHead index="02" kicker={a.kicker} title={a.title} lead={a.intro} headingId="apps-title">
+      <ul class="promises mono" role="list">
+        {
+          a.promises.map((p) => (
+            <li>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                <path d="M1.5 6.5 4.5 9.5 10.5 2.5" stroke="currentColor" stroke-width="1.5" fill="none" />
+              </svg>
+              {p}
+            </li>
+          ))
+        }
+      </ul>
+    </SectionHead>
+
+    <div class="toolbar">
+      <fieldset class="chips" data-filter-group="platform">
+        <legend class="sr-only">{a.filterLabel}</legend>
+        {
+          options.map((o, i) => (
+            <span class="chip">
+              <input type="radio" name="platform" id={`pf-${o.value}`} value={o.value} checked={i === 0} />
+              <label for={`pf-${o.value}`}>
+                <span class="keep-case">{o.label}</span>
+              </label>
+            </span>
+          ))
+        }
+      </fieldset>
+      <p
+        class="count mono"
+        aria-live="polite"
+        data-filter-count
+        data-one={a.countOne}
+        data-many={a.count}
+      >
+        {countText(apps.length)}
+      </p>
+    </div>
+
+    <div class="apps-grid">
+      {apps.map((p, i) => <ProductCard product={p} lang={lang} variant="app" featured={i === 0 && p.featured} />)}
+    </div>
+    <p class="empty" hidden data-filter-empty>{a.empty}</p>
+  </div>
+</section>
+
+<style>
+  .promises {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin: 28px 0 0;
+    padding: 0;
+    color: var(--c-graphite);
+  }
+  .promises li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .promises svg {
+    color: var(--c-live);
+  }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .count {
+    color: var(--c-graphite);
+  }
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+  }
+  .apps-grid :global(.pcard--featured) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .apps-grid :global(.pcard--featured .pcard-media) {
+    border-bottom: 0;
+    border-right: 1px solid var(--c-line);
+    aspect-ratio: auto;
+    min-height: 380px;
+  }
+  .apps-grid :global(.pcard--featured .pcard-body) {
+    justify-content: center;
+    padding: clamp(24px, 3vw, 48px);
+  }
+
+  /* CSS-only filtering (works without JS). JS only syncs the URL and the counter. */
+  .apps:has(#pf-android:checked) :global(.pcard:not([data-platforms~='android'])),
+  .apps:has(#pf-ios:checked) :global(.pcard:not([data-platforms~='ios'])),
+  .apps:has(#pf-web:checked) :global(.pcard:not([data-platforms~='web'])) {
+    display: none;
+  }
+  .empty {
+    padding: 32px 0;
+    color: var(--c-graphite);
+  }
+  @media (max-width: 1099px) {
+    .apps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 760px) {
+    .apps-grid {
+      grid-template-columns: 1fr;
+    }
+    .apps-grid :global(.pcard--featured) {
+      display: flex;
+      flex-direction: column;
+    }
+    .apps-grid :global(.pcard--featured .pcard-media) {
+      border-right: 0;
+      border-bottom: 1px solid var(--c-line);
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+    }
+  }
+</style>

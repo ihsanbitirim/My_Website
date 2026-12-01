@@ -1,0 +1,87 @@
+---
+/** One static 404 for all languages (the host serves /404.html for unknown paths). */
+import Base from '../layouts/Base.astro';
+import { LOCALES, DEFAULT_LOCALE } from '../config/site.config';
+import { getDict, localeInfo, createI18n } from '../i18n';
+import { pagePath } from '../i18n/routes';
+import Arrow from '../components/ui/Arrow.astro';
+
+const { d, f } = createI18n(DEFAULT_LOCALE);
+---
+
+<Base lang={DEFAULT_LOCALE} pageKey="home" title={`404 · ${f('{name}')}`} description={d.notFound.text} notFound>
+  <section class="nf" data-field="noise" aria-labelledby="nf-title">
+    <div class="wrap">
+      <p class="code" aria-hidden="true">404</p>
+      <h1 id="nf-title" class="nf-title">{d.notFound.title}</h1>
+      <ul role="list" class="nf-list">
+        {
+          LOCALES.map((l) => {
+            const t = getDict(l).notFound;
+            return (
+              <li lang={localeInfo(l).hreflang} data-nf-lang={l}>
+                <span class="mono nf-lang">{localeInfo(l).short}</span>
+                <div>
+                  {l !== DEFAULT_LOCALE && <p class="nf-alt-title">{t.title}</p>}
+                  <p class="muted">{t.text}</p>
+                </div>
+                <a class="btn btn--sm" href={pagePath(l, 'home')}>
+                  {t.back}
+                  <Arrow size={13} />
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-block: clamp(48px, 8vw, 140px);
+  }
+  .code {
+    font-family: var(--font-display);
+    font-weight: 760;
+    font-stretch: 125%;
+    font-size: clamp(6rem, 3rem + 14vw, 16rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: var(--c-ink);
+  }
+  .nf-title {
+    font-size: var(--fs-h2);
+    font-stretch: 110%;
+    margin: 24px 0 40px;
+  }
+  .nf-list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--c-ink);
+  }
+  .nf-list li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 16px var(--gap);
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .nf-lang {
+    color: var(--c-signal-ink);
+  }
+  .nf-alt-title {
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    .nf-list li {
+      grid-template-columns: 40px minmax(0, 1fr);
+    }
+    .nf-list .btn {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+</style>

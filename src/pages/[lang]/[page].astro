@@ -1,0 +1,67 @@
+---
+/**
+ * Single-segment pages with localised slugs: catalogue, imprint, privacy, thank-you.
+ * Slugs come from src/i18n/routes.ts.
+ */
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CatalogPage from '../../components/pages/CatalogPage.astro';
+import LegalPage from '../../components/pages/LegalPage.astro';
+import ThanksPage from '../../components/pages/ThanksPage.astro';
+import { LOCALES, type Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { ROUTES, pagePath } from '../../i18n/routes';
+import { breadcrumbLd, websiteLd } from '../../lib/schema';
+
+type Key = 'catalog' | 'imprint' | 'privacy' | 'thanks';
+
+export function getStaticPaths() {
+  const keys = ['catalog', 'imprint', 'privacy', 'thanks'] as const;
+  return LOCALES.flatMap((lang) => keys.map((key) => ({ params: { lang, page: ROUTES[key][lang] }, props: { key } })));
+}
+
+const lang = Astro.params.lang as Locale;
+const { key } = Astro.props as { key: Key };
+const { d, f } = createI18n(lang);
+
+const meta = {
+  catalog: d.meta.catalog,
+  imprint: d.meta.imprint,
+  privacy: d.meta.privacy,
+  thanks: d.meta.thanks,
+}[key];
+
+const legalEntry = key === 'imprint' || key === 'privacy' ? await getEntry('legal', `${lang}/${key}`) : undefined;
+if ((key === 'imprint' || key === 'privacy') && !legalEntry) {
+  throw new Error(`Missing legal content: src/content/legal/${lang}/${key}.md`);
+}
+const Content = legalEntry ? (await render(legalEntry)).Content : null;
+const crumbs = breadcrumbLd([
+  { name: d.a11y.home, path: pagePath(lang, 'home') },
+  { name: key === 'catalog' ? d.nav.catalog : key === 'imprint' ? d.legal.imprintTitle : key === 'privacy' ? d.legal.privacyTitle : d.thanks.title, path: pagePath(lang, key) },
+]);
+---
+
+<Base
+  lang={lang}
+  pageKey={key}
+  title={f(meta.title)}
+  description={f(meta.description)}
+  noindex={key === 'thanks'}
+  jsonLd={key === 'thanks' ? [] : [websiteLd(lang), crumbs]}
+>
+  {key === 'catalog' && <CatalogPage lang={lang} />}
+  {
+    legalEntry && Content && (
+      <LegalPage
+        lang={lang}
+        title={key === 'imprint' ? d.legal.imprintTitle : d.legal.privacyTitle}
+        updated={legalEntry.data.updated}
+        index={key === 'imprint' ? 'I' : 'D'}
+      >
+        <Content />
+      </LegalPage>
+    )
+  }
+  {key === 'thanks' && <ThanksPage lang={lang} />}
+</Base>

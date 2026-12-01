@@ -1,0 +1,142 @@
+---
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { products, CATEGORIES, STATUSES } from '../../lib/products';
+import SectionHead from '../ui/SectionHead.astro';
+import ProductCard from '../ProductCard.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const { d, f } = createI18n(lang);
+const c = d.catalog;
+const count = (n: number) => (n === 1 ? c.countOne : f(c.count, { count: n }));
+
+// CSS-only filtering: one rule per option. JS adds URL sync, counter and empty state.
+const css = [
+  ...CATEGORIES.map((cat) => `.catalog:has(#cat-${cat}:checked) .pcard:not([data-cat='${cat}'])`),
+  ...STATUSES.map((st) => `.catalog:has(#st-${st}:checked) .pcard:not([data-status='${st}'])`),
+].join(',\n') + '{display:none}';
+---
+
+<section class="section catalog" data-field="grid" data-filter-scope="catalog" aria-labelledby="page-title">
+  <div class="wrap">
+    <SectionHead level="h1" index="K" kicker={c.kicker} title={c.title} lead={c.intro} headingId="page-title" />
+
+    <div class="toolbar">
+      <fieldset class="chips" data-filter-group="cat">
+        <legend class="mono legend">{c.filterCategory}</legend>
+        <span class="chip">
+          <input type="radio" name="cat" id="cat-all" value="all" checked />
+          <label for="cat-all">{c.all} <span class="chip-count">{products.length}</span></label>
+        </span>
+        {
+          CATEGORIES.map((cat) => (
+            <span class="chip">
+              <input type="radio" name="cat" id={`cat-${cat}`} value={cat} />
+              <label for={`cat-${cat}`}>
+                {d.category[cat]} <span class="chip-count">{products.filter((p) => p.category === cat).length}</span>
+              </label>
+            </span>
+          ))
+        }
+      </fieldset>
+      <fieldset class="chips" data-filter-group="status">
+        <legend class="mono legend">{c.filterStatus}</legend>
+        <span class="chip">
+          <input type="radio" name="status" id="st-all" value="all" checked />
+          <label for="st-all">{c.all}</label>
+        </span>
+        {
+          STATUSES.map((st) => (
+            <span class="chip">
+              <input type="radio" name="status" id={`st-${st}`} value={st} />
+              <label for={`st-${st}`}>
+                <span class:list={['status', `status--${st}`]} />
+                {d.status[st]}
+              </label>
+            </span>
+          ))
+        }
+      </fieldset>
+      <p class="count mono" aria-live="polite" data-filter-count data-one={c.countOne} data-many={c.count}>
+        {count(products.length)}
+      </p>
+    </div>
+
+    <div class="cat-grid">
+      {products.map((p) => <ProductCard product={p} lang={lang} headingLevel="h2" />)}
+    </div>
+
+    <div class="empty" hidden data-filter-empty>
+      <p>{c.empty}</p>
+      <button type="button" class="btn btn--ghost btn--sm" data-filter-reset>{c.reset}</button>
+    </div>
+  </div>
+</section>
+
+<style is:inline set:html={css}></style>
+
+<style>
+  .catalog {
+    padding-top: clamp(40px, 6vw, 96px);
+  }
+  .catalog :global(.sec-title) {
+    font-size: var(--fs-h1);
+  }
+  .toolbar {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .toolbar .chips {
+    align-items: center;
+  }
+  .legend {
+    float: left;
+    width: 110px;
+    padding: 0;
+    margin-right: 8px;
+    color: var(--c-graphite);
+    line-height: 40px;
+  }
+  .chips .status {
+    gap: 0;
+  }
+  .count {
+    color: var(--c-graphite);
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+  }
+  .empty {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    padding: 32px 0;
+  }
+  .empty[hidden] {
+    display: none;
+  }
+  @media (max-width: 1099px) {
+    .cat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .cat-grid {
+      grid-template-columns: 1fr;
+    }
+    .legend {
+      float: none;
+      width: 100%;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+  }
+</style>

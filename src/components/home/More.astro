@@ -1,0 +1,166 @@
+---
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { byCategory, productPath, type Category } from '../../lib/products';
+import { formatPrice } from '../../lib/format';
+import { resolveCta } from '../../lib/cta';
+import SectionHead from '../ui/SectionHead.astro';
+import StatusTag from '../ui/StatusTag.astro';
+import CategoryGlyph from '../ui/CategoryGlyph.astro';
+import Arrow from '../ui/Arrow.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const { d, f } = createI18n(lang);
+const groups: Category[] = ['ai', 'training', 'digital'];
+---
+
+<section class="section more" id="more" data-field="noise" aria-labelledby="more-title">
+  <div class="wrap">
+    <SectionHead index="05" kicker={d.more.kicker} title={d.more.title} lead={d.more.intro} headingId="more-title" />
+
+    {
+      groups.map((cat, gi) => (
+        <div class="group">
+          <h3 class="group-title">
+            <CategoryGlyph category={cat} size={22} />
+            {d.category[cat]}
+          </h3>
+          <ul class="index" role="list">
+            {byCategory(cat).map((p, i) => {
+              const cta = resolveCta(p, lang);
+              const t = p.i18n[lang];
+              return (
+                <li class="row" data-row>
+                  <span class="row-idx mono">
+                    05.{gi + 1}.{i + 1}
+                  </span>
+                  <div class="row-main">
+                    <h4 class="row-title">
+                      <a href={productPath(lang, p)}>{t.name}</a>
+                    </h4>
+                    <p class="row-tag">{t.tagline}</p>
+                  </div>
+                  <div class="row-meta mono">
+                    <StatusTag status={p.status} lang={lang} />
+                    <span class="row-price">{formatPrice(p, lang)}</span>
+                  </div>
+                  <div class="row-actions">
+                    <a class="btn btn--sm btn--ghost" href={cta.href} {...(cta.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                      {cta.label}
+                      <Arrow size={13} />
+                    </a>
+                    <a class="link" href={productPath(lang, p)} aria-label={f(d.cta.detailsLabel, { product: t.name })}>
+                      {d.cta.details}
+                      <Arrow size={13} />
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .group + .group {
+    margin-top: clamp(48px, 6vw, 88px);
+  }
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--fs-h3);
+    font-stretch: 108%;
+    margin-bottom: 18px;
+  }
+  .group-title :global(.glyph) {
+    color: var(--c-signal-ink);
+  }
+  .index {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--c-ink);
+  }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 88px minmax(0, 6fr) minmax(0, 2.5fr) minmax(0, 3.5fr);
+    gap: 12px var(--gap);
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--c-line);
+    background: linear-gradient(90deg, var(--c-paper-deep), var(--c-paper-deep)) no-repeat left / 0% 100%;
+    transition: background-size 0.6s var(--ease-settle);
+  }
+  .row:hover {
+    background-size: 100% 100%;
+  }
+  .row-idx {
+    color: var(--c-signal-ink);
+    padding-left: 4px;
+  }
+  .row-title {
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+    font-weight: 630;
+    font-stretch: 106%;
+    letter-spacing: -0.015em;
+  }
+  .row-title a {
+    text-decoration: none;
+  }
+  .row-title a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--c-signal);
+    text-decoration-thickness: 2px;
+  }
+  .row-tag {
+    margin-top: 6px;
+    color: var(--c-graphite);
+  }
+  .row-meta {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+  }
+  .row-price {
+    color: var(--c-ink);
+    font-weight: 500;
+  }
+  .row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px 18px;
+    padding-right: 4px;
+  }
+  @media (max-width: 1099px) {
+    .row {
+      grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .row-actions {
+      grid-column: 2 / -1;
+      justify-content: flex-start;
+    }
+  }
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .row-actions {
+      grid-column: auto;
+    }
+    .row-meta {
+      grid-auto-flow: column;
+      justify-content: start;
+      gap: 16px;
+    }
+  }
+</style>

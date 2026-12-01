@@ -1,0 +1,736 @@
+[
+  {
+    "id": "quittr",
+    "category": "apps",
+    "status": "live",
+    "order": 10,
+    "featured": true,
+    "cta": "download",
+    "platforms": ["android", "ios"],
+    "links": { "googlePlay": "#", "appStore": "#" },
+    "media": {
+      "icon": "/images/apps/quittr-icon.svg",
+      "screens": ["/images/apps/quittr-screen-1.svg", "/images/apps/quittr-screen-2.svg"]
+    },
+    "price": { "type": "freemium", "amount": 2.99 },
+    "i18n": {
+      "de": {
+        "name": "Quittr",
+        "tagline": "Belege fotografieren, Steuer entspannt erledigen.",
+        "description": "Quittr liest Kassenbons und Rechnungen per Kamera aus, erkennt Betrag, Datum und Mehrwertsteuer und sortiert alles nach Kategorien. Am Jahresende exportierst du eine saubere Liste für die Steuererklärung – statt einen Schuhkarton voller Zettel zu durchsuchen.",
+        "features": ["Texterkennung direkt auf dem Gerät – auch offline", "Automatische Kategorien für Arbeitsmittel, Fahrtkosten & Co.", "Export als CSV oder PDF für die Steuererklärung", "Erinnerung, wenn ein Beleg fehlt"],
+        "audience": "Für Angestellte, Studierende und Selbstständige, die Belege nicht mehr suchen wollen."
+      },
+      "en": {
+        "name": "Quittr",
+        "tagline": "Snap your receipts, do your taxes calmly.",
+        "description": "Quittr reads receipts and invoices with your camera, detects amount, date and VAT, and sorts everything into categories. At year-end you export a clean list for your tax return – instead of digging through a shoebox full of paper.",
+        "features": ["On-device text recognition – works offline", "Automatic categories for work equipment, travel costs and more", "CSV or PDF export for your tax return", "A reminder when a receipt is missing"],
+        "audience": "For employees, students and freelancers who are done hunting for receipts."
+      },
+      "tr": {
+        "name": "Quittr",
+        "tagline": "Fişin fotoğrafını çek, vergi işini dert etme.",
+        "description": "Quittr fişleri ve faturaları kamerayla okur; tutarı, tarihi ve KDV'yi tanır, her şeyi kategorilere ayırır. Yıl sonunda bir ayakkabı kutusu dolusu kâğıdı karıştırmak yerine vergi beyannamen için temiz bir liste dışa aktarırsın.",
+        "features": ["Cihaz üzerinde metin tanıma — çevrimdışı da çalışır", "İş malzemeleri, yol masrafları ve daha fazlası için otomatik kategoriler", "Vergi beyannamesi için CSV ya da PDF dışa aktarma", "Eksik fiş olduğunda hatırlatma"],
+        "audience": "Fiş aramaktan bıkmış çalışanlar, öğrenciler ve serbest çalışanlar için."
+      }
+    }
+  },
+  {
+    "id": "vokabo",
+    "category": "apps",
+    "status": "beta",
+    "order": 20,
+    "cta": "beta",
+    "platforms": ["ios", "android", "web"],
+    "links": { "googlePlay": "#", "appStore": "#", "web": "#" },
+    "media": {
+      "icon": "/images/apps/vokabo-icon.svg",
+      "screens": ["/images/apps/vokabo-screen-1.svg", "/images/apps/vokabo-screen-2.svg"]
+    },
+    "price": { "type": "free" },
+    "i18n": {
+      "de": {
+        "name": "Vokabo",
+        "tagline": "Lerne die Wörter, die du wirklich liest.",
+        "description": "Markiere unbekannte Wörter in Artikeln, E-Mails oder Büchern – Vokabo macht daraus Karteikarten mit einem Beispielsatz aus genau deinem Text. Ideal für Deutsch, Englisch und Türkisch. Wiederholt wird nach einem Lernplan, der sich deinem Tempo anpasst.",
+        "features": ["Wörter aus jedem Text per Teilen-Menü übernehmen", "Beispielsätze aus deinem eigenen Lesestoff", "Lernplan mit verteilter Wiederholung", "Deutsch, Englisch und Türkisch in alle Richtungen"],
+        "audience": "Für alle, die eine Sprache im echten Leben lernen – nicht nur im Lehrbuch."
+      },
+      "en": {
+        "name": "Vokabo",
+        "tagline": "Learn the words you actually read.",
+        "description": "Highlight unfamiliar words in articles, emails or books – Vokabo turns them into flashcards with an example sentence from your own text. Ideal for German, English and Turkish. Reviews follow a schedule that adapts to your pace.",
+        "features": ["Grab words from any text via the share menu", "Example sentences from your own reading", "Spaced-repetition study plan", "German, English and Turkish in every direction"],
+        "audience": "For anyone learning a language in real life – not just from a textbook."
+      },
+      "tr": {
+        "name": "Vokabo",
+        "tagline": "Gerçekten okuduğun kelimeleri öğren.",
+        "description": "Makalelerde, e-postalarda ya da kitaplarda bilmediğin kelimeleri işaretle — Vokabo bunları, kendi metninden alınmış örnek cümlelerle bilgi kartlarına dönüştürür. Almanca, İngilizce ve Türkçe için ideal. Tekrarlar, senin hızına uyum sağlayan bir plana göre yapılır.",
+        "features": ["Paylaş menüsüyle her metinden kelime ekle", "Kendi okuduklarından örnek cümleler", "Aralıklı tekrara dayalı çalışma planı", "Almanca, İngilizce ve Türkçe arasında her yönde"],
+        "audience": "Dili ders kitabından değil, gerçek hayattan öğrenen herkes için."
+      }
+    }
+  },
+  {
+    "id": "tagwerk",
+    "category": "apps",
+    "status": "live",
+    "order": 30,
+    "cta": "open",
+    "platforms": ["web"],
+    "links": { "web": "#" },
+    "media": {
+      "icon": "/images/apps/tagwerk-icon.svg",
+      "screens": ["/images/apps/tagwerk-screen-1.svg", "/images/apps/tagwerk-screen-2.svg"]
+    },
+    "price": { "type": "free" },
+    "i18n": {
+      "de": {
+        "name": "Tagwerk",
+        "tagline": "Aus Gedankenchaos wird ein machbarer Tag.",
+        "description": "Schreib alles auf, was dir im Kopf herumgeht. Tagwerk sortiert die Aufgaben, schätzt den Zeitbedarf und plant sie realistisch in deinen Kalender – mit Puffern, damit der Plan auch hält, wenn etwas dazwischenkommt.",
+        "features": ["Freitext rein, strukturierte Aufgaben raus", "Realistische Zeitschätzung mit Puffern", "Abgleich mit deinem Kalender (iCal)", "Läuft im Browser, ganz ohne Konto"],
+        "audience": "Für Menschen mit vollen Tagen und zu vielen offenen Tabs – im Browser und im Kopf."
+      },
+      "en": {
+        "name": "Tagwerk",
+        "tagline": "Turns mental clutter into a doable day.",
+        "description": "Write down everything on your mind. Tagwerk sorts the tasks, estimates how long they take and schedules them realistically in your calendar – with buffers, so the plan holds even when something comes up.",
+        "features": ["Free text in, structured tasks out", "Realistic time estimates with buffers", "Syncs with your calendar (iCal)", "Runs in the browser, no account needed"],
+        "audience": "For people with full days and too many open tabs – in the browser and in their head."
+      },
+      "tr": {
+        "name": "Tagwerk",
+        "tagline": "Kafa karmaşasını yapılabilir bir güne dönüştürür.",
+        "description": "Aklındaki her şeyi yaz. Tagwerk görevleri sıralar, ne kadar süreceklerini tahmin eder ve araya bir şey girse bile plan bozulmasın diye tamponlarla takvimine gerçekçi biçimde yerleştirir.",
+        "features": ["Serbest metin gir, düzenli görevler al", "Tamponlu, gerçekçi süre tahmini", "Takviminle eşitleme (iCal)", "Tarayıcıda çalışır, hesap gerekmez"],
+        "audience": "Günleri dolu, hem tarayıcısında hem kafasında çok fazla sekme açık olanlar için."
+      }
+    }
+  },
+  {
+    "id": "voltlog",
+    "category": "apps",
+    "status": "soon",
+    "order": 40,
+    "cta": "notify",
+    "platforms": ["android", "ios"],
+    "links": {},
+    "media": {
+      "icon": "/images/apps/voltlog-icon.svg",
+      "screens": ["/images/apps/voltlog-screen-1.svg", "/images/apps/voltlog-screen-2.svg"]
+    },
+    "price": { "type": "free" },
+    "i18n": {
+      "de": {
+        "name": "Voltlog",
+        "tagline": "Wissen, was dein E-Auto wirklich kostet.",
+        "description": "Voltlog erfasst jede Ladung – zu Hause, beim Arbeitgeber oder unterwegs – und rechnet die echten Kosten pro 100 Kilometer aus. Inklusive Nachweis für die Erstattung, falls du einen Dienstwagen zu Hause lädst.",
+        "features": ["Ladevorgänge manuell oder per Foto der Ladesäule erfassen", "Kosten pro 100 km und Vergleich mit einem Verbrenner", "Nachweis für die Ladestrom-Erstattung beim Dienstwagen", "Export für Fahrtenbuch und Steuer"],
+        "audience": "Für alle, die elektrisch fahren und ihre Kosten im Griff haben wollen."
+      },
+      "en": {
+        "name": "Voltlog",
+        "tagline": "Know what your EV really costs.",
+        "description": "Voltlog logs every charge – at home, at work or on the road – and calculates the real cost per 100 kilometres. Including evidence for reimbursement if you charge a company car at home.",
+        "features": ["Log charging sessions manually or from a photo of the charger", "Cost per 100 km and comparison with a combustion car", "Evidence for company-car charging reimbursement", "Export for mileage logs and taxes"],
+        "audience": "For anyone who drives electric and wants their costs under control."
+      },
+      "tr": {
+        "name": "Voltlog",
+        "tagline": "Elektrikli aracının gerçek maliyetini bil.",
+        "description": "Voltlog her şarjı — evde, işte ya da yolda — kaydeder ve 100 kilometre başına gerçek maliyeti hesaplar. Şirket aracını evde şarj ediyorsan geri ödeme için gereken belgeyi de hazırlar.",
+        "features": ["Şarjları elle ya da şarj istasyonunun fotoğrafıyla kaydet", "100 km başına maliyet ve benzinli araçla karşılaştırma", "Şirket aracı şarj masrafının geri ödenmesi için belge", "Yol defteri ve vergi için dışa aktarma"],
+        "audience": "Elektrikli araç kullanan ve masraflarını kontrol altında tutmak isteyen herkes için."
+      }
+    }
+  },
+  {
+    "id": "website-starter",
+    "category": "web",
+    "status": "live",
+    "order": 10,
+    "cta": "quote",
+    "tier": "starter",
+    "price": { "type": "from", "amount": 1490 },
+    "i18n": {
+      "de": {
+        "name": "Website Starter",
+        "tagline": "Ein professioneller Auftritt in zwei Wochen.",
+        "description": "Für Selbstständige und Freelancer, die schnell und ohne Umwege online sichtbar sein wollen: eine klar gegliederte Website mit bis zu drei Seiten, Kontaktformular und allem, was rechtlich nötig ist.",
+        "features": ["Bis zu 3 Seiten oder ein ausführlicher One-Pager", "Kontaktformular mit Spam-Schutz", "Grundlegende Suchmaschinenoptimierung", "Ladezeit unter einer Sekunde"],
+        "audience": "Selbstständige, Coaches, Beratende und Handwerksbetriebe mit einem klaren Angebot.",
+        "specs": {
+          "idealFor": "Selbstständige & Freelancer",
+          "pages": "bis 3 Seiten",
+          "languages": "1",
+          "cms": "–",
+          "seo": "Grundlagen",
+          "extras": "Kontaktformular",
+          "delivery": "ca. 2 Wochen"
+        }
+      },
+      "en": {
+        "name": "Website Starter",
+        "tagline": "A professional presence in two weeks.",
+        "description": "For freelancers and sole traders who want to be visible online quickly and without detours: a clearly structured website with up to three pages, a contact form and everything that's legally required.",
+        "features": ["Up to 3 pages or one detailed one-pager", "Contact form with spam protection", "Basic search engine optimisation", "Load time under one second"],
+        "audience": "Freelancers, coaches, consultants and trades businesses with a clear offer.",
+        "specs": {
+          "idealFor": "Freelancers & sole traders",
+          "pages": "up to 3 pages",
+          "languages": "1",
+          "cms": "–",
+          "seo": "Essentials",
+          "extras": "Contact form",
+          "delivery": "approx. 2 weeks"
+        }
+      },
+      "tr": {
+        "name": "Web Sitesi Starter",
+        "tagline": "İki haftada profesyonel bir görünüm.",
+        "description": "Hızlıca ve dolambaçsız biçimde internette görünür olmak isteyen serbest çalışanlar için: en fazla üç sayfalı, net kurgulanmış, iletişim formu ve yasal olarak gereken her şeyi içeren bir web sitesi.",
+        "features": ["En fazla 3 sayfa ya da kapsamlı tek sayfa", "Spam korumalı iletişim formu", "Temel arama motoru optimizasyonu", "Bir saniyenin altında açılış süresi"],
+        "audience": "Net bir hizmeti olan serbest çalışanlar, koçlar, danışmanlar ve zanaat işletmeleri.",
+        "specs": {
+          "idealFor": "Serbest çalışanlar",
+          "pages": "en fazla 3 sayfa",
+          "languages": "1",
+          "cms": "–",
+          "seo": "Temel",
+          "extras": "İletişim formu",
+          "delivery": "yaklaşık 2 hafta"
+        }
+      }
+    }
+  },
+  {
+    "id": "website-business",
+    "category": "web",
+    "status": "live",
+    "order": 20,
+    "featured": true,
+    "cta": "quote",
+    "tier": "business",
+    "price": { "type": "from", "amount": 3900 },
+    "i18n": {
+      "de": {
+        "name": "Website Business",
+        "tagline": "Ein Auftritt, der Anfragen bringt – und den Sie selbst pflegen.",
+        "description": "Für Unternehmen und Praxen, die online Kunden gewinnen wollen: bis zu acht Seiten, zweisprachig, mit Redaktionssystem, Terminanfrage oder Buchungsintegration und sauberer technischer SEO.",
+        "features": ["Bis zu 8 Seiten, zweisprachig", "Redaktionssystem: Texte und Bilder selbst ändern", "Terminanfrage oder Buchungstool eingebunden", "Technische SEO und datenschutzfreundliche Statistik"],
+        "audience": "KMU, Praxen, Kanzleien, Agenturen und Gastronomie.",
+        "specs": {
+          "idealFor": "Unternehmen & Praxen",
+          "pages": "bis 8 Seiten",
+          "languages": "2",
+          "cms": "✓ inklusive",
+          "seo": "Technische SEO",
+          "extras": "Buchung, Statistik ohne Cookies",
+          "delivery": "4–6 Wochen"
+        }
+      },
+      "en": {
+        "name": "Website Business",
+        "tagline": "A site that brings in enquiries – and that you maintain yourself.",
+        "description": "For companies and practices that want to win customers online: up to eight pages, bilingual, with a content management system, appointment requests or booking integration, and solid technical SEO.",
+        "features": ["Up to 8 pages, bilingual", "Content management: edit texts and images yourself", "Appointment request or booking tool integrated", "Technical SEO and privacy-friendly analytics"],
+        "audience": "SMEs, medical practices, law firms, agencies and restaurants.",
+        "specs": {
+          "idealFor": "Companies & practices",
+          "pages": "up to 8 pages",
+          "languages": "2",
+          "cms": "✓ included",
+          "seo": "Technical SEO",
+          "extras": "Booking, cookie-free analytics",
+          "delivery": "4–6 weeks"
+        }
+      },
+      "tr": {
+        "name": "Web Sitesi Business",
+        "tagline": "Talep getiren ve kendiniz yönetebileceğiniz bir site.",
+        "description": "İnternetten müşteri kazanmak isteyen şirketler ve muayenehaneler için: en fazla sekiz sayfa, iki dilli, içerik yönetim sistemli, randevu talebi ya da rezervasyon entegrasyonlu ve teknik SEO'su sağlam bir site.",
+        "features": ["En fazla 8 sayfa, iki dilli", "İçerik yönetimi: metin ve görselleri kendiniz değiştirin", "Randevu talebi ya da rezervasyon aracı entegre", "Teknik SEO ve gizlilik dostu istatistik"],
+        "audience": "KOBİ'ler, muayenehaneler, hukuk büroları, ajanslar ve restoranlar.",
+        "specs": {
+          "idealFor": "Şirketler ve muayenehaneler",
+          "pages": "en fazla 8 sayfa",
+          "languages": "2",
+          "cms": "✓ dahil",
+          "seo": "Teknik SEO",
+          "extras": "Rezervasyon, çerezsiz istatistik",
+          "delivery": "4–6 hafta"
+        }
+      }
+    }
+  },
+  {
+    "id": "website-custom",
+    "category": "web",
+    "status": "live",
+    "order": 30,
+    "cta": "quote",
+    "tier": "custom",
+    "price": { "type": "quote" },
+    "i18n": {
+      "de": {
+        "name": "Website Individuell",
+        "tagline": "Wenn die Website mehr können muss als informieren.",
+        "description": "Shops, Kundenportale, mehrsprachige Auftritte oder Websites mit KI-Funktionen wie einer Suche, die Fragen versteht. Wir definieren gemeinsam die Anforderungen, Sie erhalten ein Festpreisangebot.",
+        "features": ["Onlineshop, Portal oder Web-App", "Anbindung an CRM, ERP oder Warenwirtschaft", "KI-Funktionen: intelligente Suche, Chat-Assistent", "So viele Sprachen wie nötig"],
+        "audience": "Unternehmen mit besonderen Anforderungen an Funktionen oder Integration.",
+        "specs": {
+          "idealFor": "Besondere Anforderungen",
+          "pages": "nach Bedarf",
+          "languages": "beliebig",
+          "cms": "✓ maßgeschneidert",
+          "seo": "Technische SEO + Monitoring",
+          "extras": "Shop, Portal, KI-Funktionen",
+          "delivery": "nach Absprache"
+        }
+      },
+      "en": {
+        "name": "Website Custom",
+        "tagline": "For when your website needs to do more than inform.",
+        "description": "Online shops, customer portals, multilingual sites or websites with AI features such as a search that understands questions. We define the requirements together, and you get a fixed-price quote.",
+        "features": ["Online shop, portal or web app", "Integration with CRM, ERP or inventory systems", "AI features: smart search, chat assistant", "As many languages as you need"],
+        "audience": "Companies with special requirements for features or integration.",
+        "specs": {
+          "idealFor": "Special requirements",
+          "pages": "as needed",
+          "languages": "any",
+          "cms": "✓ tailored",
+          "seo": "Technical SEO + monitoring",
+          "extras": "Shop, portal, AI features",
+          "delivery": "by arrangement"
+        }
+      },
+      "tr": {
+        "name": "Web Sitesi Özel",
+        "tagline": "Web siteniz bilgi vermekten fazlasını yapmalıysa.",
+        "description": "Online mağazalar, müşteri portalları, çok dilli siteler ya da soruları anlayan bir arama gibi yapay zekâ özelliklerine sahip web siteleri. Gereksinimleri birlikte belirliyoruz, siz de sabit fiyatlı bir teklif alıyorsunuz.",
+        "features": ["Online mağaza, portal ya da web uygulaması", "CRM, ERP ya da stok yönetimine entegrasyon", "Yapay zekâ özellikleri: akıllı arama, sohbet asistanı", "İhtiyacınız kadar dil"],
+        "audience": "İşlev ya da entegrasyon konusunda özel gereksinimleri olan şirketler.",
+        "specs": {
+          "idealFor": "Özel gereksinimler",
+          "pages": "ihtiyaca göre",
+          "languages": "sınırsız",
+          "cms": "✓ size özel",
+          "seo": "Teknik SEO + izleme",
+          "extras": "Mağaza, portal, yapay zekâ",
+          "delivery": "anlaşmaya göre"
+        }
+      }
+    }
+  },
+  {
+    "id": "workflow-automation",
+    "category": "automation",
+    "status": "live",
+    "order": 10,
+    "featured": true,
+    "cta": "quote",
+    "price": { "type": "from", "amount": 900 },
+    "effect": { "beforeHours": 6, "afterHours": 1.5 },
+    "i18n": {
+      "de": {
+        "name": "Workflow-Automati\u00ADsierung",
+        "tagline": "Abläufe, die ohne Hin- und Herkopieren funktionieren.",
+        "description": "Anfrage rein, Angebot raus: Ich verbinde die Schritte Ihrer täglichen Abläufe so, dass Daten nur einmal erfasst werden. Von der Kundenanfrage über das Angebot bis zur Rechnung – mit Freigaben an den Stellen, an denen ein Mensch entscheiden soll.",
+        "features": ["Analyse Ihrer bestehenden Abläufe", "Automatische Übergaben zwischen Formular, E-Mail, CRM und Buchhaltung", "Freigabeschritte für Entscheidungen", "Fehlerbenachrichtigung statt stiller Ausfälle"],
+        "audience": "KMU mit wiederkehrenden Abläufen in Vertrieb, Verwaltung oder Kundenservice.",
+        "effect": {
+          "process": "Anfrage → Angebot",
+          "before": "Daten aus E-Mails abtippen, Angebot in Word bauen, per Hand ablegen",
+          "after": "Formular erzeugt den Angebotsentwurf – Sie prüfen und senden"
+        }
+      },
+      "en": {
+        "name": "Workflow automation",
+        "tagline": "Processes that work without copy and paste.",
+        "description": "Enquiry in, quote out: I connect the steps of your daily processes so data is entered only once. From the customer enquiry to the quote and the invoice – with approvals wherever a human should decide.",
+        "features": ["Analysis of your existing processes", "Automatic hand-offs between forms, email, CRM and accounting", "Approval steps for decisions", "Error alerts instead of silent failures"],
+        "audience": "SMEs with recurring processes in sales, administration or customer service.",
+        "effect": {
+          "process": "Enquiry → quote",
+          "before": "Retyping data from emails, building the quote in Word, filing by hand",
+          "after": "The form creates a draft quote – you review and send it"
+        }
+      },
+      "tr": {
+        "name": "İş akışı otomasyonu",
+        "tagline": "Kopyala-yapıştır olmadan işleyen süreçler.",
+        "description": "Talep gelir, teklif çıkar: Günlük süreçlerinizin adımlarını, veriler yalnızca bir kez girilecek şekilde birbirine bağlıyorum. Müşteri talebinden teklife ve faturaya kadar — bir insanın karar vermesi gereken noktalarda onay adımlarıyla.",
+        "features": ["Mevcut süreçlerinizin analizi", "Form, e-posta, CRM ve muhasebe arasında otomatik aktarım", "Kararlar için onay adımları", "Sessiz arızalar yerine hata bildirimi"],
+        "audience": "Satış, yönetim ya da müşteri hizmetlerinde tekrarlayan süreçleri olan KOBİ'ler.",
+        "effect": {
+          "process": "Talep → teklif",
+          "before": "E-postalardaki verileri yeniden yazmak, teklifi Word'de hazırlamak, elle arşivlemek",
+          "after": "Form teklif taslağını oluşturur — siz kontrol edip gönderirsiniz"
+        }
+      }
+    }
+  },
+  {
+    "id": "document-processing",
+    "category": "automation",
+    "status": "live",
+    "order": 20,
+    "cta": "quote",
+    "price": { "type": "from", "amount": 1200 },
+    "effect": { "beforeHours": 5, "afterHours": 0.5 },
+    "i18n": {
+      "de": {
+        "name": "E-Mail- & Dokumenten\u00ADverarbeitung",
+        "tagline": "Rechnungen und Belege, die sich selbst ablegen.",
+        "description": "Eingehende Rechnungen, Lieferscheine und Aufträge werden automatisch erkannt, ausgelesen und an der richtigen Stelle abgelegt – in der Buchhaltung, im Dokumentenmanagement oder im passenden Ordner. Unklare Fälle landen mit Hinweis bei Ihnen.",
+        "features": ["Postfach-Überwachung und Klassifizierung", "Auslesen von Beträgen, Daten und Positionen", "Übergabe an DATEV, lexoffice, sevDesk oder Ihr DMS", "Prüfliste für unklare Fälle"],
+        "audience": "Betriebe mit vielen Belegen: Handwerk, Handel, Steuerbüros, Praxen.",
+        "effect": {
+          "process": "Rechnungseingang",
+          "before": "Rechnungen öffnen, abtippen, umbenennen und ablegen",
+          "after": "Automatisch erfasst – Sie prüfen nur noch Stichproben"
+        }
+      },
+      "en": {
+        "name": "Email & document processing",
+        "tagline": "Invoices and receipts that file themselves.",
+        "description": "Incoming invoices, delivery notes and orders are automatically recognised, read and filed in the right place – in your accounting software, your document management system or the right folder. Unclear cases land with you, flagged.",
+        "features": ["Inbox monitoring and classification", "Extraction of amounts, dates and line items", "Hand-off to DATEV, lexoffice, sevDesk or your DMS", "Review list for unclear cases"],
+        "audience": "Businesses with lots of paperwork: trades, retail, tax offices, practices.",
+        "effect": {
+          "process": "Incoming invoices",
+          "before": "Opening, retyping, renaming and filing invoices",
+          "after": "Captured automatically – you only do spot checks"
+        }
+      },
+      "tr": {
+        "name": "E-posta ve doküman işleme",
+        "tagline": "Kendini arşivleyen faturalar ve belgeler.",
+        "description": "Gelen faturalar, irsaliyeler ve siparişler otomatik olarak tanınır, okunur ve doğru yere — muhasebe yazılımına, doküman yönetim sistemine ya da ilgili klasöre — kaydedilir. Belirsiz durumlar not eklenerek size iletilir.",
+        "features": ["Gelen kutusu takibi ve sınıflandırma", "Tutar, tarih ve kalemlerin okunması", "DATEV, lexoffice, sevDesk ya da doküman sisteminize aktarım", "Belirsiz durumlar için kontrol listesi"],
+        "audience": "Çok belgeyle çalışan işletmeler: zanaat, ticaret, mali müşavirlik büroları, muayenehaneler.",
+        "effect": {
+          "process": "Gelen faturalar",
+          "before": "Faturaları açmak, yeniden yazmak, adlandırmak ve arşivlemek",
+          "after": "Otomatik kaydedilir — siz yalnızca rastgele kontrol yaparsınız"
+        }
+      }
+    }
+  },
+  {
+    "id": "reporting",
+    "category": "automation",
+    "status": "live",
+    "order": 30,
+    "cta": "quote",
+    "price": { "type": "from", "amount": 900 },
+    "effect": { "beforeHours": 4, "afterHours": 0 },
+    "i18n": {
+      "de": {
+        "name": "Reporting & Dashboards",
+        "tagline": "Montags um acht liegt der Bericht schon da.",
+        "description": "Kennzahlen aus Buchhaltung, Shop, CRM oder Excel-Listen werden automatisch zusammengeführt und als Dashboard oder wöchentlicher Bericht verschickt. Keine Copy-Paste-Wochenenden mehr vor dem Monatsabschluss.",
+        "features": ["Datenquellen verbinden: Excel, Datenbanken, Shop, CRM", "Live-Dashboard für Ihr Team", "Automatischer Wochen- oder Monatsbericht per E-Mail", "Warnung, wenn Kennzahlen aus dem Rahmen fallen"],
+        "audience": "Geschäftsführung und Teamleitungen, die Zahlen brauchen, ohne sie zu suchen.",
+        "effect": {
+          "process": "Wochenbericht",
+          "before": "Zahlen aus vier Systemen in Excel kopieren",
+          "after": "Der Bericht kommt jeden Montag um 8 Uhr automatisch"
+        }
+      },
+      "en": {
+        "name": "Reporting & dashboards",
+        "tagline": "Your report is ready by 8 a.m. on Monday.",
+        "description": "Figures from accounting, your shop, CRM or Excel sheets are merged automatically and sent as a dashboard or weekly report. No more copy-and-paste weekends before month-end closing.",
+        "features": ["Connect data sources: Excel, databases, shop, CRM", "Live dashboard for your team", "Automatic weekly or monthly report by email", "Alerts when figures fall out of range"],
+        "audience": "Managing directors and team leads who need numbers without hunting for them.",
+        "effect": {
+          "process": "Weekly report",
+          "before": "Copying figures from four systems into Excel",
+          "after": "The report arrives automatically every Monday at 8 a.m."
+        }
+      },
+      "tr": {
+        "name": "Raporlama ve gösterge panelleri",
+        "tagline": "Pazartesi sabah sekizde rapor hazır.",
+        "description": "Muhasebe, online mağaza, CRM ya da Excel tablolarındaki rakamlar otomatik olarak birleştirilir ve gösterge paneli ya da haftalık rapor olarak gönderilir. Ay sonu kapanışından önceki kopyala-yapıştır hafta sonlarına son.",
+        "features": ["Veri kaynaklarını bağlayın: Excel, veritabanları, mağaza, CRM", "Ekibiniz için canlı gösterge paneli", "E-postayla otomatik haftalık ya da aylık rapor", "Rakamlar normalin dışına çıktığında uyarı"],
+        "audience": "Rakamları aramadan görmek isteyen yöneticiler ve ekip liderleri.",
+        "effect": {
+          "process": "Haftalık rapor",
+          "before": "Dört ayrı sistemden Excel'e rakam kopyalamak",
+          "after": "Rapor her pazartesi saat 8'de otomatik olarak gelir"
+        }
+      }
+    }
+  },
+  {
+    "id": "system-integration",
+    "category": "automation",
+    "status": "live",
+    "order": 40,
+    "cta": "quote",
+    "price": { "type": "quote" },
+    "effect": { "beforeHours": 3, "afterHours": 0.25 },
+    "i18n": {
+      "de": {
+        "name": "System\u00ADintegration",
+        "tagline": "Ihre Programme reden endlich miteinander.",
+        "description": "Shop und Warenwirtschaft, CRM und Buchhaltung, Kalender und Ticketsystem: Ich verbinde Programme, die bisher nichts voneinander wussten – über offizielle Schnittstellen, stabil und dokumentiert.",
+        "features": ["Schnittstellen-Analyse und Datenfluss-Plan", "Anbindung per API, Webhook oder Datei-Import", "Abgleich von Kunden, Aufträgen und Beständen", "Protokollierung und Monitoring"],
+        "audience": "Unternehmen, die mehrere Programme parallel nutzen und Daten doppelt pflegen.",
+        "effect": {
+          "process": "Bestandsabgleich",
+          "before": "Lagerbestände zwischen Shop und Warenwirtschaft per Hand abgleichen",
+          "after": "Abgleich alle 15 Minuten, Abweichungen werden gemeldet"
+        }
+      },
+      "en": {
+        "name": "System integration",
+        "tagline": "Your software finally talks to itself.",
+        "description": "Shop and inventory, CRM and accounting, calendar and ticket system: I connect programs that didn't know about each other – via official interfaces, stable and documented.",
+        "features": ["Interface analysis and data-flow plan", "Connections via API, webhook or file import", "Sync of customers, orders and stock", "Logging and monitoring"],
+        "audience": "Companies that use several programs side by side and maintain data twice.",
+        "effect": {
+          "process": "Stock sync",
+          "before": "Matching stock levels between shop and inventory by hand",
+          "after": "Synced every 15 minutes, discrepancies are reported"
+        }
+      },
+      "tr": {
+        "name": "Sistem entegrasyonu",
+        "tagline": "Programlarınız sonunda birbiriyle konuşuyor.",
+        "description": "Mağaza ve stok yönetimi, CRM ve muhasebe, takvim ve destek sistemi: Birbirinden habersiz çalışan programları resmî arayüzler üzerinden, kararlı ve belgelenmiş biçimde bağlıyorum.",
+        "features": ["Arayüz analizi ve veri akışı planı", "API, webhook ya da dosya aktarımıyla bağlantı", "Müşteri, sipariş ve stok eşitleme", "Kayıt tutma ve izleme"],
+        "audience": "Birden fazla programı yan yana kullanan ve verileri iki kez giren şirketler.",
+        "effect": {
+          "process": "Stok eşitleme",
+          "before": "Mağaza ile stok sistemi arasındaki stokları elle eşleştirmek",
+          "after": "15 dakikada bir eşitleme, farklar bildirilir"
+        }
+      }
+    }
+  },
+  {
+    "id": "customer-assistant",
+    "category": "ai",
+    "status": "live",
+    "order": 10,
+    "cta": "quote",
+    "price": { "type": "from", "amount": 1900 },
+    "i18n": {
+      "de": {
+        "name": "KI-Kunden\u00ADassistent",
+        "tagline": "Beantwortet Standardfragen rund um die Uhr – mit Ihren Informationen.",
+        "description": "Ein Chat-Assistent für Ihre Website, der auf Ihren eigenen Inhalten basiert: Öffnungszeiten, Preise, Abläufe, Produktdetails. Bei komplexen Anliegen übergibt er sauber an Ihr Team – mit Zusammenfassung.",
+        "features": ["Basiert auf Ihren Texten, FAQs und Dokumenten", "Nennt Quellen, statt Antworten zu erfinden", "Übergabe an einen Menschen per E-Mail oder Ticket", "Hosting in der EU möglich"],
+        "audience": "Unternehmen mit vielen wiederkehrenden Kundenfragen."
+      },
+      "en": {
+        "name": "AI customer assistant",
+        "tagline": "Answers standard questions around the clock – with your information.",
+        "description": "A chat assistant for your website, grounded in your own content: opening hours, prices, processes, product details. For complex requests it hands over cleanly to your team – with a summary.",
+        "features": ["Grounded in your texts, FAQs and documents", "Cites sources instead of making things up", "Hand-over to a human via email or ticket", "EU hosting available"],
+        "audience": "Companies with lots of recurring customer questions."
+      },
+      "tr": {
+        "name": "Yapay zekâ müşteri asistanı",
+        "tagline": "Standart soruları sizin bilgilerinizle 7/24 yanıtlar.",
+        "description": "Web siteniz için kendi içeriklerinize dayanan bir sohbet asistanı: çalışma saatleri, fiyatlar, süreçler, ürün detayları. Karmaşık taleplerde konuyu özetleyerek ekibinize düzgünce devreder.",
+        "features": ["Metinlerinize, SSS'lerinize ve belgelerinize dayanır", "Yanıt uydurmak yerine kaynak gösterir", "E-posta ya da destek kaydıyla bir insana devir", "AB'de barındırma mümkün"],
+        "audience": "Çok sayıda tekrarlayan müşteri sorusu alan şirketler."
+      }
+    }
+  },
+  {
+    "id": "knowledge-assistant",
+    "category": "ai",
+    "status": "beta",
+    "order": 20,
+    "cta": "quote",
+    "price": { "type": "quote" },
+    "i18n": {
+      "de": {
+        "name": "Wissens\u00ADassistent fürs Team",
+        "tagline": "Das Firmenwissen, das sonst nur in einem Kopf steckt.",
+        "description": "Handbücher, Prozessbeschreibungen, Angebote und E-Mails werden durchsuchbar – in natürlicher Sprache. Neue Mitarbeitende finden Antworten selbst, ohne Kollegen zu unterbrechen. Bestehende Zugriffsrechte bleiben erhalten.",
+        "features": ["Suche in natürlicher Sprache über alle Dokumente", "Antworten mit Verweis auf die Quelle", "Berücksichtigt bestehende Zugriffsrechte", "Läuft in Microsoft 365, Google Workspace oder selbst gehostet"],
+        "audience": "Teams ab fünf Personen, deren Wissen in Ordnern und Postfächern verstreut ist."
+      },
+      "en": {
+        "name": "Team knowledge assistant",
+        "tagline": "The company knowledge that otherwise lives in one person's head.",
+        "description": "Manuals, process descriptions, quotes and emails become searchable – in plain language. New team members find answers themselves without interrupting colleagues. Existing access rights are preserved.",
+        "features": ["Plain-language search across all documents", "Answers with a link to the source", "Respects existing access rights", "Runs in Microsoft 365, Google Workspace or self-hosted"],
+        "audience": "Teams of five or more whose knowledge is scattered across folders and inboxes."
+      },
+      "tr": {
+        "name": "Ekip bilgi asistanı",
+        "tagline": "Normalde tek bir kişinin kafasında duran şirket bilgisi.",
+        "description": "El kitapları, süreç tanımları, teklifler ve e-postalar doğal dille aranabilir hâle gelir. Yeni çalışanlar, meslektaşlarını bölmeden yanıtları kendileri bulur. Mevcut erişim yetkileri korunur.",
+        "features": ["Tüm belgelerde doğal dille arama", "Kaynağa bağlantı veren yanıtlar", "Mevcut erişim yetkilerine uyar", "Microsoft 365, Google Workspace ya da kendi sunucunuzda çalışır"],
+        "audience": "Bilgisi klasörlere ve gelen kutularına dağılmış, beş kişi ve üzeri ekipler."
+      }
+    }
+  },
+  {
+    "id": "assistant-setup",
+    "category": "ai",
+    "status": "live",
+    "order": 30,
+    "cta": "quote",
+    "price": { "type": "from", "amount": 690 },
+    "i18n": {
+      "de": {
+        "name": "Assistenten-Setup für ChatGPT & Co.",
+        "tagline": "KI-Assistenten, die Ihren Ton und Ihre Regeln kennen.",
+        "description": "Ich richte Ihnen eigene Assistenten in ChatGPT, Claude oder Microsoft Copilot ein – mit Ihren Vorlagen, Ihrem Schreibstil und klaren Regeln für den Datenschutz. Ihr Team bekommt eine kurze Einweisung und eine Prompt-Bibliothek.",
+        "features": ["2–4 maßgeschneiderte Assistenten, z. B. für Angebote, Social Media, Support", "Wissensbasis mit Ihren Vorlagen und Beispielen", "Datenschutz-Leitfaden für Ihr Team", "60-minütige Einweisung"],
+        "audience": "Kleine Teams, die KI schon nutzen – aber noch ohne System."
+      },
+      "en": {
+        "name": "Assistant setup for ChatGPT & co.",
+        "tagline": "AI assistants that know your tone and your rules.",
+        "description": "I set up your own assistants in ChatGPT, Claude or Microsoft Copilot – with your templates, your writing style and clear data-protection rules. Your team gets a short walkthrough and a prompt library.",
+        "features": ["2–4 tailored assistants, e.g. for quotes, social media, support", "Knowledge base with your templates and examples", "Data-protection guideline for your team", "60-minute walkthrough"],
+        "audience": "Small teams already using AI – but without a system yet."
+      },
+      "tr": {
+        "name": "ChatGPT ve benzerleri için asistan kurulumu",
+        "tagline": "Üslubunuzu ve kurallarınızı bilen yapay zekâ asistanları.",
+        "description": "ChatGPT, Claude ya da Microsoft Copilot içinde size özel asistanlar kuruyorum — şablonlarınız, yazım üslubunuz ve veri koruma için net kurallarla. Ekibiniz kısa bir eğitim ve bir istem (prompt) kütüphanesi alır.",
+        "features": ["Teklif, sosyal medya, destek gibi alanlar için 2–4 özel asistan", "Şablon ve örneklerinizden oluşan bilgi tabanı", "Ekibiniz için veri koruma rehberi", "60 dakikalık birebir anlatım"],
+        "audience": "Yapay zekâyı zaten kullanan ama henüz bir sisteme oturtmamış küçük ekipler."
+      }
+    }
+  },
+  {
+    "id": "ai-workshop",
+    "category": "training",
+    "status": "live",
+    "order": 10,
+    "cta": "book",
+    "price": { "type": "from", "amount": 890 },
+    "i18n": {
+      "de": {
+        "name": "KI-Workshop für Teams",
+        "tagline": "Ein halber Tag, nach dem Ihr Team KI sinnvoll einsetzt.",
+        "description": "Praxis statt Folienschlacht: Wir arbeiten mit Ihren echten Aufgaben – E-Mails, Angebote, Recherchen – und erarbeiten, wo KI hilft, wo nicht und welche Datenschutzregeln gelten. Vor Ort in der Region oder remote.",
+        "features": ["Vorab-Interview zu Ihren Aufgaben", "Übungen mit Ihren eigenen Beispielen", "Leitfaden „KI im Unternehmen“ zum Mitnehmen", "Bis zu 12 Teilnehmende"],
+        "audience": "Teams aus Verwaltung, Vertrieb und Marketing – ohne Vorkenntnisse."
+      },
+      "en": {
+        "name": "AI workshop for teams",
+        "tagline": "Half a day, after which your team uses AI sensibly.",
+        "description": "Hands-on instead of death by slides: we work with your real tasks – emails, quotes, research – and work out where AI helps, where it doesn't and which data-protection rules apply. On-site in the region or remote.",
+        "features": ["Pre-workshop interview about your tasks", "Exercises with your own examples", "An “AI at work” guideline to take away", "Up to 12 participants"],
+        "audience": "Teams in administration, sales and marketing – no prior knowledge needed."
+      },
+      "tr": {
+        "name": "Ekipler için yapay zekâ atölyesi",
+        "tagline": "Yarım gün sonra ekibiniz yapay zekâyı bilinçli kullanıyor.",
+        "description": "Slayt yığını yerine uygulama: Gerçek işleriniz — e-postalar, teklifler, araştırmalar — üzerinde çalışıyor; yapay zekânın nerede işe yarayıp nerede yaramadığını ve hangi veri koruma kurallarının geçerli olduğunu birlikte çıkarıyoruz. Bölgede yerinde ya da uzaktan.",
+        "features": ["Görevlerinizle ilgili ön görüşme", "Kendi örneklerinizle alıştırmalar", "Yanınızda götüreceğiniz „Şirkette yapay zekâ“ rehberi", "En fazla 12 katılımcı"],
+        "audience": "Ön bilgisi olmayan yönetim, satış ve pazarlama ekipleri."
+      }
+    }
+  },
+  {
+    "id": "ai-check",
+    "category": "training",
+    "status": "live",
+    "order": 20,
+    "cta": "book",
+    "price": { "type": "fixed", "amount": 490 },
+    "i18n": {
+      "de": {
+        "name": "KI-Potenzial\u00ADcheck",
+        "tagline": "Wo KI in Ihrem Betrieb wirklich Zeit spart – schwarz auf weiß.",
+        "description": "In zwei Gesprächen analysiere ich Ihre Abläufe und liefere einen kompakten Bericht: die drei bis fünf vielversprechendsten Ansatzpunkte, geschätzte Zeitersparnis, Aufwand und Risiken. Ohne Verkaufsdruck – der Bericht gehört Ihnen.",
+        "features": ["Zwei Termine à 60 Minuten", "Bericht mit priorisierten Maßnahmen", "Schätzung von Ersparnis und Aufwand", "Wird bei einem Folgeauftrag voll angerechnet"],
+        "audience": "Unternehmen, die vor einer Investition wissen wollen, ob sich KI für sie lohnt."
+      },
+      "en": {
+        "name": "AI potential check",
+        "tagline": "Where AI really saves time in your business – in black and white.",
+        "description": "In two sessions I analyse your processes and deliver a compact report: the three to five most promising starting points, estimated time savings, effort and risks. No sales pressure – the report is yours.",
+        "features": ["Two 60-minute sessions", "Report with prioritised measures", "Estimate of savings and effort", "Fully credited towards a follow-up project"],
+        "audience": "Businesses that want to know whether AI pays off before they invest."
+      },
+      "tr": {
+        "name": "Yapay zekâ potansiyel analizi",
+        "tagline": "Yapay zekânın işinizde gerçekten nerede zaman kazandırdığı — net bir raporla.",
+        "description": "İki görüşmede süreçlerinizi analiz ediyor ve kısa bir rapor sunuyorum: en umut verici üç ila beş başlangıç noktası, tahmini zaman kazancı, gereken emek ve riskler. Satış baskısı yok — rapor sizin.",
+        "features": ["60'ar dakikalık iki görüşme", "Önceliklendirilmiş önlemler içeren rapor", "Kazanç ve emek tahmini", "Devam projesinde ücretin tamamı mahsup edilir"],
+        "audience": "Yatırım yapmadan önce yapay zekânın kendisi için değip değmeyeceğini bilmek isteyen işletmeler."
+      }
+    }
+  },
+  {
+    "id": "prompt-library",
+    "category": "digital",
+    "status": "soon",
+    "order": 10,
+    "cta": "notify",
+    "price": { "type": "fixed", "amount": 29 },
+    "i18n": {
+      "de": {
+        "name": "Prompt-Bibliothek für KMU",
+        "tagline": "120 geprüfte Vorlagen für Büro, Vertrieb und Marketing.",
+        "description": "Eine kuratierte Sammlung von Prompts, die ich im Alltag kleiner Unternehmen getestet habe – auf Deutsch, Englisch und Türkisch. Mit Beispielen, Varianten und Hinweisen, was man der KI besser nicht anvertraut.",
+        "features": ["120 Vorlagen in 12 Kategorien", "Dreisprachig: Deutsch, Englisch, Türkisch", "Funktioniert mit ChatGPT, Claude und Copilot", "Kostenlose Updates"],
+        "audience": "Selbstständige und kleine Teams, die sofort loslegen wollen."
+      },
+      "en": {
+        "name": "Prompt library for SMEs",
+        "tagline": "120 tested templates for office, sales and marketing.",
+        "description": "A curated collection of prompts I've tested in the day-to-day work of small businesses – in German, English and Turkish. With examples, variations and notes on what you'd better not entrust to AI.",
+        "features": ["120 templates in 12 categories", "Trilingual: German, English, Turkish", "Works with ChatGPT, Claude and Copilot", "Free updates"],
+        "audience": "Freelancers and small teams who want to get started right away."
+      },
+      "tr": {
+        "name": "KOBİ'ler için istem kütüphanesi",
+        "tagline": "Ofis, satış ve pazarlama için test edilmiş 120 şablon.",
+        "description": "Küçük işletmelerin günlük işlerinde test ettiğim istemlerden (prompt) oluşan seçkin bir koleksiyon — Almanca, İngilizce ve Türkçe. Örnekler, varyasyonlar ve yapay zekâya emanet edilmemesi gerekenlerle ilgili notlarla.",
+        "features": ["12 kategoride 120 şablon", "Üç dilli: Almanca, İngilizce, Türkçe", "ChatGPT, Claude ve Copilot ile çalışır", "Ücretsiz güncellemeler"],
+        "audience": "Hemen başlamak isteyen serbest çalışanlar ve küçük ekipler."
+      }
+    }
+  },
+  {
+    "id": "n8n-templates",
+    "category": "digital",
+    "status": "beta",
+    "order": 20,
+    "cta": "buy",
+    "links": { "shop": "#" },
+    "price": { "type": "fixed", "amount": 49 },
+    "i18n": {
+      "de": {
+        "name": "n8n-Vorlagen fürs Büro",
+        "tagline": "Fertige Automatisierungen zum Importieren und Anpassen.",
+        "description": "Zehn erprobte Workflows für typische Büroaufgaben – Rechnungseingang, Terminbestätigung, Lead-Erfassung, Wochenbericht – mit Schritt-für-Schritt-Anleitung. Importieren, Zugangsdaten eintragen, fertig.",
+        "features": ["10 Workflows als n8n-Importdatei", "Video-Anleitung zu jedem Workflow", "Datenschutzhinweise je Vorlage", "Auch für selbst gehostetes n8n geeignet"],
+        "audience": "Technikaffine Selbstständige und Büroteams, die selbst automatisieren möchten."
+      },
+      "en": {
+        "name": "n8n templates for the office",
+        "tagline": "Ready-made automations to import and adapt.",
+        "description": "Ten proven workflows for typical office tasks – incoming invoices, appointment confirmations, lead capture, weekly report – with step-by-step instructions. Import, add your credentials, done.",
+        "features": ["10 workflows as n8n import files", "Video guide for every workflow", "Data-protection notes for each template", "Works with self-hosted n8n too"],
+        "audience": "Tech-savvy freelancers and office teams who want to automate on their own."
+      },
+      "tr": {
+        "name": "Ofis için n8n şablonları",
+        "tagline": "İçe aktarıp uyarlayabileceğiniz hazır otomasyonlar.",
+        "description": "Tipik ofis işleri için on adet denenmiş iş akışı — gelen faturalar, randevu onayı, potansiyel müşteri kaydı, haftalık rapor — adım adım talimatlarla. İçe aktarın, erişim bilgilerinizi girin, hazır.",
+        "features": ["n8n içe aktarma dosyası olarak 10 iş akışı", "Her iş akışı için video anlatım", "Her şablon için veri koruma notları", "Kendi sunucunuzdaki n8n ile de çalışır"],
+        "audience": "Kendi otomasyonunu kurmak isteyen, teknolojiye yatkın serbest çalışanlar ve ofis ekipleri."
+      }
+    }
+  }
+]

@@ -1,0 +1,139 @@
+---
+/**
+ * "/" — picks the language: saved choice (localStorage) → browser languages → default (DE).
+ * Without JavaScript it is a simple, accessible language chooser.
+ */
+import '../styles/fonts.css';
+import '../styles/global.css';
+import { site, LOCALES, DEFAULT_LOCALE } from '../config/site.config';
+import { getDict, localeInfo, interpolate } from '../i18n';
+import Logo from '../components/ui/Logo.astro';
+
+const abs = (p: string) => new URL(p, site.url + '/').toString();
+const de = getDict(DEFAULT_LOCALE);
+const vars = { name: site.name, owner: site.owner.name };
+const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+const themeVars = [
+  ...Object.entries(site.theme.colors).map(([k, v]) => `--c-${kebab(k)}:${v}`),
+  ...Object.entries(site.theme.fonts).map(([k, v]) => `--font-${k}:${v}`),
+].join(';');
+const cfg = JSON.stringify({ locales: LOCALES, fallback: DEFAULT_LOCALE, key: site.langStorageKey });
+---
+
+<!doctype html>
+<html lang={DEFAULT_LOCALE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{interpolate(de.meta.home.title, vars)}</title>
+    <meta name="description" content={interpolate(de.meta.home.description, vars)} />
+    <link rel="canonical" href={abs('/')} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={localeInfo(l).hreflang} href={abs(`/${l}/`)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs('/')} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={site.theme.colors.paper} />
+    <meta property="og:title" content={interpolate(de.meta.home.title, vars)} />
+    <meta property="og:description" content={interpolate(de.meta.home.description, vars)} />
+    <meta property="og:image" content={abs(`/og/og-${DEFAULT_LOCALE}.png`)} />
+    <meta property="og:url" content={abs('/')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline define:vars={{ cfg }}>
+      (function () {
+        var c = JSON.parse(cfg);
+        var pick = null;
+        try {
+          var saved = localStorage.getItem(c.key);
+          if (saved && c.locales.indexOf(saved) > -1) pick = saved;
+        } catch (e) {}
+        if (!pick) {
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          for (var i = 0; i < langs.length && !pick; i++) {
+            var code = String(langs[i]).slice(0, 2).toLowerCase();
+            if (c.locales.indexOf(code) > -1) pick = code;
+          }
+        }
+        location.replace('/' + (pick || c.fallback) + '/' + location.search + location.hash);
+      })();
+    </script>
+    <style set:html={`:root{${themeVars}}`}></style>
+  </head>
+  <body>
+    <main class="chooser wrap">
+      <p class="brand"><Logo size={30} /><span>{site.name}</span></p>
+      <ul role="list" class="choices">
+        {
+          LOCALES.map((l) => (
+            <li lang={localeInfo(l).hreflang}>
+              <a href={`/${l}/`} hreflang={localeInfo(l).hreflang}>
+                <span class="mono">{localeInfo(l).short}</span>
+                <span class="label">{localeInfo(l).label}</span>
+                <span class="hint">{getDict(l).root.choose}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+    <style>
+      .chooser {
+        min-height: 100vh;
+        display: grid;
+        align-content: center;
+        gap: 40px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-family: var(--font-display);
+        font-weight: 720;
+        font-stretch: 118%;
+        font-size: 1.4rem;
+      }
+      .choices {
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--c-ink);
+      }
+      .choices a {
+        display: grid;
+        grid-template-columns: 60px 1fr auto;
+        align-items: center;
+        gap: 16px;
+        min-height: 88px;
+        border-bottom: 1px solid var(--c-ink);
+        text-decoration: none;
+      }
+      .choices a:hover {
+        background: var(--c-ink);
+        color: var(--c-paper);
+      }
+      .label {
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 1rem + 3vw, 3rem);
+        font-weight: 640;
+        font-stretch: 112%;
+        letter-spacing: -0.03em;
+      }
+      .hint {
+        color: inherit;
+        opacity: 0.75;
+        padding-right: 8px;
+      }
+      .choices .mono {
+        padding-left: 6px;
+        color: var(--c-signal-ink);
+      }
+      .choices a:hover .mono {
+        color: var(--c-signal);
+      }
+      @media (max-width: 560px) {
+        .hint {
+          display: none;
+        }
+      }
+    </style>
+  </body>
+</html>

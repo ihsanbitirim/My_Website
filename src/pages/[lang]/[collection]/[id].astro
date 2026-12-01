@@ -1,0 +1,45 @@
+---
+/** Detail pages for every entry in src/data/products.json (apps + services), in every language. */
+import Base from '../../../layouts/Base.astro';
+import ProductPage from '../../../components/pages/ProductPage.astro';
+import { LOCALES, type Locale } from '../../../config/site.config';
+import { createI18n } from '../../../i18n';
+import { ROUTES, pagePath } from '../../../i18n/routes';
+import { products, productPath, type Product } from '../../../lib/products';
+import { breadcrumbLd, productLd } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) =>
+    products.map((product) => ({
+      params: { lang, collection: ROUTES[product.category === 'apps' ? 'app' : 'service'][lang], id: product.id },
+      props: { product },
+    })),
+  );
+}
+
+const lang = Astro.params.lang as Locale;
+const { product } = Astro.props as { product: Product };
+const { d, f } = createI18n(lang);
+const t = product.i18n[lang];
+const isApp = product.category === 'apps';
+const metaT = isApp ? d.meta.app : d.meta.service;
+---
+
+<Base
+  lang={lang}
+  pageKey={isApp ? 'app' : 'service'}
+  pageId={product.id}
+  title={f(metaT.title, { product: t.name })}
+  description={f(metaT.description, { product: t.name, tagline: t.tagline })}
+  ogType={isApp ? 'product' : 'website'}
+  jsonLd={[
+    productLd(product, lang),
+    breadcrumbLd([
+      { name: d.a11y.home, path: pagePath(lang, 'home') },
+      { name: d.nav.catalog, path: pagePath(lang, 'catalog') },
+      { name: t.name, path: productPath(lang, product) },
+    ]),
+  ]}
+>
+  <ProductPage lang={lang} product={product} />
+</Base>

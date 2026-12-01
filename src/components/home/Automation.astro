@@ -1,0 +1,390 @@
+---
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { byCategory } from '../../lib/products';
+import { formatHours } from '../../lib/format';
+import work from '../../data/work.json';
+import SectionHead from '../ui/SectionHead.astro';
+import ProductCard from '../ProductCard.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const { d, f } = createI18n(lang);
+const a = d.auto;
+const services = byCategory('automation');
+const rows = services.filter((p) => p.effect);
+const max = Math.max(...rows.map((p) => p.effect!.beforeHours));
+---
+
+<section class="section auto on-ink" id="automation" aria-labelledby="auto-title" data-field-cover>
+  <div class="wrap">
+    <SectionHead index="04" kicker={a.kicker} title={a.title} lead={a.intro} headingId="auto-title" />
+
+    <!-- Before / after measurement protocol -->
+    <div class="protocol">
+      <div class="proto-head">
+        <h3 class="sub-title">{a.protocolTitle}</h3>
+        <p class="muted">{a.protocolIntro}</p>
+      </div>
+      <ol class="proto-list" role="list">
+        {
+          rows.map((p, i) => {
+            const e = p.effect!;
+            const t = p.i18n[lang].effect!;
+            const saving = e.beforeHours - e.afterHours;
+            return (
+              <li class="proto-row" data-proto>
+                <p class="proto-idx mono">M{String(i + 1).padStart(2, '0')}</p>
+                <h4 class="proto-process">{t.process}</h4>
+                <div class="proto-cell">
+                  <p class="mono muted">{a.before}</p>
+                  <p>{t.before}</p>
+                  <p class="mono-num proto-val">{f(a.hours, { value: formatHours(e.beforeHours, lang) })}</p>
+                </div>
+                <div class="proto-cell">
+                  <p class="mono muted">{a.after}</p>
+                  <p>{t.after}</p>
+                  <p class="mono-num proto-val proto-val--after">{f(a.hours, { value: formatHours(e.afterHours, lang) })}</p>
+                </div>
+                <div class="proto-bars" aria-hidden="true">
+                  <span class="bar bar--before" style={`--w:${e.beforeHours / max}`} />
+                  <span class="bar bar--after" style={`--w:${Math.max(e.afterHours / max, 0.006)}`} />
+                </div>
+                <p class="proto-saving">
+                  <span class="mono muted">{a.saving}</span>
+                  <strong class="mono-num">{f(a.savingValue, { value: formatHours(saving, lang) })}</strong>
+                </p>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+
+    <!-- Services -->
+    <div class="auto-services">
+      <h3 class="sub-title">{a.servicesTitle}</h3>
+      <div class="auto-grid">
+        {services.map((p) => <ProductCard product={p} lang={lang} />)}
+      </div>
+    </div>
+
+    <!-- Process track (scroll-driven) -->
+    <div class="process" data-process>
+      <div class="process-head">
+        <h3 class="sub-title">{a.processTitle}</h3>
+        <p class="muted">{a.processIntro}</p>
+      </div>
+      <div class="process-body">
+      <div class="track" aria-hidden="true">
+        <span class="track-fill" data-process-fill></span>
+        <span class="track-pulse" data-process-pulse></span>
+      </div>
+      <ol class="steps" role="list">
+        {
+          a.process.map((s, i) => (
+            <li class="pstep" data-pstep>
+              <span class="pnode" aria-hidden="true" />
+              <p class="mono pstep-meta">
+                <span class="pstep-n">{String(i + 1).padStart(2, '0')}</span> · {s.duration}
+              </p>
+              <h4 class="pstep-title">{s.title}</h4>
+              <p class="pstep-text muted">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      </div>
+    </div>
+
+    <div class="tools">
+      <p class="mono muted">{a.toolsTitle}</p>
+      <ul role="list">{work.tools.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .auto {
+    padding-bottom: var(--space-section);
+    margin-top: var(--space-section);
+    padding-top: clamp(72px, 8vw, 140px);
+  }
+  .sub-title {
+    font-size: var(--fs-h3);
+    font-stretch: 108%;
+  }
+  .proto-head,
+  .process-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 8px var(--gap);
+    align-items: baseline;
+    margin-bottom: 24px;
+  }
+  .proto-list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--c-paper);
+  }
+  .proto-row {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 2.4fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas:
+      'idx proc before after saving'
+      '. bars bars bars bars';
+    gap: 14px var(--gap);
+    padding: 26px 0;
+    border-bottom: 1px solid rgba(238, 235, 227, 0.25);
+  }
+  .proto-idx {
+    grid-area: idx;
+    color: var(--c-signal-on-ink);
+  }
+  .proto-process {
+    grid-area: proc;
+    font-size: 1.25rem;
+    font-weight: 620;
+    font-stretch: 106%;
+    letter-spacing: -0.015em;
+  }
+  .proto-cell {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .proto-cell:nth-of-type(1) {
+    grid-area: before;
+  }
+  .proto-cell:nth-of-type(2) {
+    grid-area: after;
+  }
+  .proto-val {
+    font-size: 1rem;
+    color: #e6e3da;
+  }
+  .proto-val--after {
+    color: #6fd3a0;
+  }
+  .proto-saving {
+    grid-area: saving;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    justify-items: end;
+    text-align: right;
+  }
+  .proto-saving strong {
+    white-space: nowrap;
+    font-size: clamp(1.25rem, 0.95rem + 0.8vw, 1.8rem);
+    font-weight: 500;
+    color: var(--c-signal-on-ink);
+    letter-spacing: -0.02em;
+  }
+  .proto-bars {
+    grid-area: bars;
+    display: grid;
+    gap: 5px;
+  }
+  .bar {
+    display: block;
+    height: 6px;
+    width: calc(var(--w) * 100%);
+    transform-origin: left;
+  }
+  .bar--before {
+    background: repeating-linear-gradient(90deg, #8c897f 0 6px, transparent 6px 9px);
+  }
+  .bar--after {
+    background: #6fd3a0;
+  }
+
+  .auto-services {
+    margin-top: clamp(80px, 9vw, 140px);
+  }
+  .auto-grid {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 20px);
+  }
+  @media (min-width: 1600px) {
+    .auto-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .auto-grid :global(.pcard) {
+    color: var(--c-ink);
+  }
+  .auto-grid :global(.pcard:hover),
+  .auto-grid :global(.pcard:focus-within) {
+    box-shadow: 6px 6px 0 -1px var(--c-signal);
+  }
+
+  /* ── Process track ── */
+  .process {
+    margin-top: clamp(80px, 9vw, 140px);
+  }
+  .track {
+    position: relative;
+    height: 2px;
+    margin: 40px 0 0;
+    background: rgba(238, 235, 227, 0.22);
+  }
+  .track-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--c-signal);
+    transform-origin: left;
+    transform: scaleX(1);
+  }
+  :global(html.motion-ready) .track-fill {
+    transform: scaleX(0);
+  }
+  .track-pulse {
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: var(--c-signal);
+    box-shadow: 0 0 0 6px rgba(255, 79, 0, 0.18);
+    opacity: 0;
+  }
+  :global(html.motion-ready) .track-pulse {
+    opacity: 1;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+  }
+  .pstep {
+    position: relative;
+    padding-top: 28px;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .pnode {
+    position: absolute;
+    top: -7px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--c-ink);
+    border: 2px solid var(--c-signal);
+    transition: background-color 0.3s;
+  }
+  .pstep.is-done .pnode,
+  :global(html:not(.motion-ready)) .pnode {
+    background: var(--c-signal);
+  }
+  .pstep-meta {
+    color: #b9b6ad;
+  }
+  .pstep-n {
+    color: var(--c-signal-on-ink);
+  }
+  .pstep-title {
+    font-size: 1.2rem;
+    font-weight: 620;
+    font-stretch: 104%;
+    letter-spacing: -0.01em;
+  }
+  .pstep-text {
+    font-size: var(--fs-small);
+  }
+  .tools {
+    margin-top: clamp(64px, 7vw, 112px);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 16px var(--gap);
+    align-items: baseline;
+  }
+  .tools ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+  .tools li {
+    padding: 6px 12px;
+    border: 1px solid rgba(238, 235, 227, 0.3);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 1099px) {
+    .proto-row {
+      grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'idx proc saving'
+        '. before after'
+        '. bars bars';
+    }
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .process-body {
+      position: relative;
+      padding-left: 30px;
+      margin-top: 32px;
+    }
+    .track {
+      position: absolute;
+      left: 5px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      height: auto;
+      margin: 0;
+    }
+    .track-fill {
+      transform-origin: top;
+    }
+    :global(html.motion-ready) .track-fill {
+      transform: scaleY(0);
+    }
+    .track-pulse {
+      top: 0;
+      left: -5px;
+      margin: -6px 0 0;
+    }
+    .pstep {
+      padding: 0 0 36px;
+    }
+    .pnode {
+      top: 4px;
+      left: -28px;
+    }
+  }
+  @media (max-width: 899px) {
+    .proto-head,
+    .process-head,
+    .tools {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .proto-row {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'idx' 'proc' 'before' 'after' 'bars' 'saving';
+    }
+    .proto-saving {
+      justify-items: start;
+      text-align: left;
+    }
+    .auto-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,379 @@
+---
+import { site, type Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { sectionPath } from '../../i18n/routes';
+import { formatNumber } from '../../lib/format';
+import { byCategory } from '../../lib/products';
+import Arrow from '../ui/Arrow.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const { d, f } = createI18n(lang);
+const h = d.hero;
+const coord = (v: number) => formatNumber(v, lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const { lat, lng } = site.owner.geo;
+
+const routes = [
+  { key: 'apps', href: sectionPath(lang, 'apps'), mode: 'radial', count: byCategory('apps').length, ...h.routes.apps },
+  { key: 'web', href: sectionPath(lang, 'web'), mode: 'grid', count: byCategory('web').length, ...h.routes.web },
+  { key: 'automation', href: sectionPath(lang, 'automation'), mode: 'flow', count: byCategory('automation').length, ...h.routes.automation },
+] as const;
+---
+
+<section class="hero" data-field="noise" aria-labelledby="hero-title">
+  <div class="hero-guides wrap" aria-hidden="true">
+    {Array.from({ length: 12 }, () => <span />)}
+  </div>
+  <div class="wrap hero-inner">
+    <dl class="hero-meta mono">
+      <div class="hm">
+        <dt>{h.statusLabel}</dt>
+        <dd><span class="status status--live">{h.status}</span></dd>
+      </div>
+      <div class="hm">
+        <dt>{h.locationLabel}</dt>
+        <dd>{site.owner.city} · {f(h.coords, { lat: coord(lat), lng: coord(lng) })}</dd>
+      </div>
+      <div class="hm hm-time">
+        <dt>{h.timeLabel}</dt>
+        <dd><time data-clock data-lang={lang}>Europe/Berlin</time></dd>
+      </div>
+    </dl>
+
+    <p class="hero-eyebrow mono"><span class="eb-owner">{f('{owner}')}</span> — {h.eyebrow}</p>
+
+    <h1 class="hero-title" id="hero-title">
+      {h.title.map((line, i) => <span class:list={['line', `l${i + 1}`]}>{line} </span>)}
+    </h1>
+
+    <div class="hero-dim" aria-hidden="true">
+      <svg viewBox="0 0 1000 24" preserveAspectRatio="none" class="dim-svg">
+        <path d="M1 2v20M999 2v20" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+        <path class="dim-line" d="M1 12H999" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+      </svg>
+      <span class="dim-label mono">1 : 1</span>
+    </div>
+
+    <p class="hero-lead lead">{h.lead}</p>
+
+    <nav class="routes" aria-labelledby="routes-label">
+      <p id="routes-label" class="routes-label mono">{h.routesLabel}</p>
+      <ol role="list" class="routes-list">
+        {
+          routes.map((r, i) => (
+            <li>
+              <a class="route" href={r.href} data-route={r.key} data-field-preview={r.mode} style={`--i:${i}`}>
+                <span class="route-idx mono">0{i + 1}</span>
+                <span class="route-text">
+                  <span class="route-title">{r.title}</span>
+                  <span class="route-sub">
+                    <span class="route-aud mono">{r.audience}</span>
+                    <span class="route-desc">{r.desc}</span>
+                  </span>
+                </span>
+                <span class="route-arrow">
+                  <Arrow size={22} />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: clamp(16px, 2.4vw, 32px);
+    padding-bottom: clamp(48px, 6vw, 96px);
+  }
+  .hero-guides {
+    position: absolute;
+    inset: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gap);
+    pointer-events: none;
+  }
+  .hero-guides span {
+    border-left: 1px dashed rgba(18, 18, 17, 0.07);
+  }
+  .hero-guides span:last-child {
+    border-right: 1px dashed rgba(18, 18, 17, 0.07);
+  }
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-content: start;
+  }
+  .hero-meta {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gap);
+    margin: 0 0 clamp(28px, 4.5vh, 64px);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .hm {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .hm dt {
+    color: var(--c-mute);
+  }
+  .hm dd {
+    margin: 0;
+    color: var(--c-ink);
+  }
+  .hm .status {
+    white-space: normal;
+    align-items: baseline;
+  }
+  .hm .status::before {
+    transform: translateY(-1px);
+    animation: led 2.4s ease-in-out infinite;
+  }
+  @keyframes led {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  .hero-eyebrow {
+    grid-column: 1 / -1;
+    color: var(--c-graphite);
+    margin-bottom: clamp(12px, 1.4vw, 20px);
+  }
+  .eb-owner {
+    color: var(--c-ink);
+    font-weight: 500;
+  }
+  .hero-title {
+    grid-column: 1 / -1;
+    font-size: clamp(2.45rem, 0.5rem + 5.15vw, 6.6rem);
+    font-stretch: 104%;
+    font-weight: 660;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-wrap: initial;
+  }
+  .hero-title .line {
+    display: block;
+  }
+  .hero-title .l2 {
+    padding-left: calc((100% + var(--gap)) / 12);
+  }
+  .hero-title .l3 {
+    padding-left: calc((100% + var(--gap)) / 6);
+    color: var(--c-graphite);
+    font-weight: 560;
+  }
+  .hero-dim {
+    grid-column: 3 / -1;
+    position: relative;
+    margin-top: clamp(14px, 1.6vw, 24px);
+    color: var(--c-signal);
+    height: 24px;
+  }
+  .dim-svg {
+    width: 100%;
+    height: 24px;
+  }
+  .dim-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 10px;
+    background: var(--c-paper);
+    color: var(--c-signal-ink);
+  }
+  .hero-lead {
+    grid-column: 1 / span 5;
+    margin-top: clamp(28px, 3.4vw, 52px);
+    color: var(--c-graphite);
+    font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem);
+  }
+
+  /* ── Routes: three entry tracks ── */
+  .routes {
+    grid-column: 7 / -1;
+    margin-top: clamp(28px, 3.4vw, 52px);
+  }
+  .routes-label {
+    color: var(--c-mute);
+    margin-bottom: 10px;
+  }
+  .routes-list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--c-ink);
+  }
+  .route {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 40px;
+    align-items: center;
+    column-gap: 12px;
+    min-height: 76px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--c-ink);
+    text-decoration: none;
+    isolation: isolate;
+    transition: color 0.35s var(--ease-settle);
+  }
+  .route::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--c-ink);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.45s var(--ease-settle);
+  }
+  .route:hover,
+  .route:focus-visible {
+    color: var(--c-paper);
+  }
+  .route:hover::before,
+  .route:focus-visible::before {
+    transform: scaleY(1);
+  }
+  .route:focus-visible {
+    outline-offset: -3px;
+  }
+  .route-idx {
+    align-self: start;
+    padding: 0.55em 0 0 4px;
+    color: var(--c-signal-ink);
+    font-weight: 500;
+  }
+  .route:hover .route-idx,
+  .route:focus-visible .route-idx {
+    color: var(--c-signal-on-ink);
+  }
+  .route-text {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .route-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 0.9rem + 1.15vw, 2.15rem);
+    font-weight: 640;
+    font-stretch: 110%;
+    letter-spacing: -0.028em;
+    line-height: 1.05;
+    transition: font-stretch 0.5s var(--ease-settle);
+  }
+  .route:hover .route-title,
+  .route:focus-visible .route-title {
+    font-stretch: 116%;
+  }
+  .route-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    align-items: baseline;
+    font-size: var(--fs-small);
+  }
+  .route-aud {
+    color: inherit;
+    opacity: 0.85;
+  }
+  .route-desc {
+    color: inherit;
+    opacity: 0.85;
+  }
+  .route-arrow {
+    justify-self: end;
+    padding-right: 6px;
+    transition: transform 0.45s var(--ease-out);
+  }
+  .route:hover .route-arrow,
+  .route:focus-visible .route-arrow {
+    transform: translateX(6px);
+    color: var(--c-signal);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dim-line {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dim-grow 1.4s var(--ease-settle) 0.15s both;
+    }
+    .dim-label {
+      animation: fade-in 0.6s ease 0.9s both;
+    }
+    .route {
+      animation: route-in 0.9s var(--ease-out) both;
+      animation-delay: calc(0.3s + var(--i) * 0.09s);
+    }
+  }
+  @keyframes dim-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes route-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  @media (max-width: 1099px) {
+    .hero-lead {
+      grid-column: 1 / span 8;
+    }
+    .routes {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 720px) {
+    .hero-meta {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 14px;
+    }
+    .hero-meta .hm:first-child {
+      grid-column: 1 / -1;
+    }
+    .hero-title {
+      font-stretch: 96%;
+      letter-spacing: -0.035em;
+    }
+    .hero-title .l2,
+    .hero-title .l3 {
+      padding-left: 0;
+    }
+    .hero-dim {
+      grid-column: 1 / -1;
+    }
+    .hero-lead {
+      grid-column: 1 / -1;
+    }
+    .hero-guides {
+      display: none;
+    }
+    .route {
+      grid-template-columns: 34px minmax(0, 1fr) 28px;
+      column-gap: 10px;
+    }
+  }
+</style>

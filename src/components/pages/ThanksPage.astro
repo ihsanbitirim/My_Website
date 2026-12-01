@@ -1,0 +1,50 @@
+---
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
+import { pagePath } from '../../i18n/routes';
+import Arrow from '../ui/Arrow.astro';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const { d } = createI18n(lang);
+---
+
+<section class="thanks" data-field="flow" aria-labelledby="page-title">
+  <div class="wrap">
+    <svg class="check" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="1" y="1" width="62" height="62" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+      <path d="M16 33l10 10 22-24" fill="none" stroke="var(--c-signal)" stroke-width="3"></path>
+    </svg>
+    <h1 id="page-title" class="t-title">{d.thanks.title}</h1>
+    <p class="lead">{d.thanks.text}</p>
+    <a class="btn" href={pagePath(lang, 'home')}>
+      <Arrow size={14} dir="left" />
+      {d.thanks.back}
+    </a>
+  </div>
+</section>
+
+<style>
+  .thanks {
+    min-height: 70vh;
+    display: grid;
+    align-items: center;
+    padding-block: clamp(64px, 10vw, 160px);
+  }
+  .thanks .wrap {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  .check {
+    width: 64px;
+    height: 64px;
+  }
+  .t-title {
+    font-size: var(--fs-h1);
+    font-stretch: 112%;
+    max-width: 18ch;
+  }
+</style>

@@ -1,0 +1,305 @@
+---
+import { site, LOCALES, type Locale } from '../config/site.config';
+import { createI18n, localeInfo } from '../i18n';
+import { pagePath, sectionPath, type PageKey } from '../i18n/routes';
+import Logo from './ui/Logo.astro';
+import Arrow from './ui/Arrow.astro';
+
+interface Props {
+  lang: Locale;
+  alternates: Record<Locale, string>;
+  pageKey: PageKey;
+}
+const { lang, alternates, pageKey } = Astro.props;
+const { d, f } = createI18n(lang);
+
+const nav = [
+  { href: sectionPath(lang, 'apps'), label: d.nav.apps, section: 'apps' },
+  { href: sectionPath(lang, 'web'), label: d.nav.web, section: 'websites' },
+  { href: sectionPath(lang, 'automation'), label: d.nav.automation, section: 'automation' },
+  { href: pagePath(lang, 'catalog'), label: d.nav.catalog, current: pageKey === 'catalog' },
+  { href: sectionPath(lang, 'about'), label: d.nav.about, section: 'about' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href={pagePath(lang, 'home')} aria-label={f(d.a11y.logo)}>
+      <Logo />
+      <span class="brand-name" aria-hidden="true">{site.name}</span>
+    </a>
+
+    <nav class="main-nav" id="site-nav" aria-label={d.a11y.mainNav} data-nav>
+      <ul role="list" class="nav-list">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="nav-link"
+                data-section={item.section}
+                aria-current={item.current ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn--signal btn--sm nav-cta" href={sectionPath(lang, 'contact')} data-magnetic>
+        {d.nav.cta}
+        <Arrow size={14} />
+      </a>
+    </nav>
+
+    <nav class="lang" aria-label={d.a11y.langLabel}>
+      <ul role="list">
+        {
+          LOCALES.map((l) => (
+            <li>
+              <a
+                href={alternates[l]}
+                hreflang={localeInfo(l).hreflang}
+                lang={localeInfo(l).hreflang}
+                aria-current={l === lang ? 'true' : undefined}
+                data-lang-link={l}
+                class="lang-link mono"
+              >
+                <span aria-hidden="true">{localeInfo(l).short}</span>
+                <span class="sr-only">{localeInfo(l).label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-label" aria-hidden="true">{d.a11y.menu}</span>
+      <span class="sr-only" data-menu-sr data-label-open={d.a11y.menuOpen} data-label-close={d.a11y.menuClose}
+        >{d.a11y.menuOpen}</span
+      >
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: color-mix(in srgb, var(--c-paper) 92%, transparent);
+    border-bottom: 1px solid var(--c-line);
+    backdrop-filter: saturate(1.2) blur(6px);
+    -webkit-backdrop-filter: saturate(1.2) blur(6px);
+    transition: transform 0.45s var(--ease-settle);
+    view-transition-name: site-header;
+  }
+  :global(html.header-hidden) .site-header {
+    transform: translateY(-100%);
+  }
+  :global(html.menu-open) .site-header {
+    transform: none;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 32px);
+    height: 100%;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    min-height: 44px;
+    flex: none;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 720;
+    font-stretch: 118%;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    margin-left: auto;
+  }
+  .nav-list {
+    display: flex;
+    gap: clamp(4px, 1.2vw, 20px);
+    margin: 0;
+    padding: 0;
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.97rem;
+    white-space: nowrap;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    bottom: 9px;
+    height: 1.5px;
+    background: var(--c-signal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-settle);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after,
+  .nav-link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .lang ul {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+  .lang-link {
+    display: inline-grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 36px;
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--c-graphite);
+  }
+  .lang-link:hover {
+    color: var(--c-ink);
+    background: var(--c-paper-deep);
+  }
+  .lang-link[aria-current='true'] {
+    background: var(--c-ink);
+    color: var(--c-paper);
+  }
+  .menu-btn {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 4px 0 8px;
+    background: none;
+    border: 0;
+    font-weight: 500;
+  }
+  .menu-icon {
+    display: grid;
+    gap: 5px;
+    width: 22px;
+  }
+  .menu-icon span {
+    display: block;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.35s var(--ease-settle);
+  }
+  .menu-btn[aria-expanded='true'] .menu-icon span:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+  .menu-btn[aria-expanded='true'] .menu-icon span:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  /* ── Tablet & mobile: off-canvas menu (JS) / inline wrap (no JS) ── */
+  @media (max-width: 1099px) {
+    .lang {
+      margin-left: auto;
+    }
+    :global(html.js) .menu-btn {
+      display: inline-flex;
+    }
+    :global(html.js) .main-nav {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      z-index: 49;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 32px;
+      margin: 0;
+      padding: 32px var(--gutter) max(32px, env(safe-area-inset-bottom));
+      background: var(--c-paper);
+      overflow-y: auto;
+      visibility: hidden;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 0.5s var(--ease-settle), visibility 0s linear 0.5s;
+    }
+    :global(html.js.menu-open) .main-nav {
+      visibility: visible;
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 0.5s var(--ease-settle), visibility 0s;
+    }
+    :global(html.js) .nav-list {
+      flex-direction: column;
+      gap: 0;
+    }
+    :global(html.js) .nav-list li {
+      border-bottom: 1px solid var(--c-line);
+    }
+    :global(html.js) .nav-link {
+      width: 100%;
+      min-height: 64px;
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 6vw, 2.4rem);
+      font-weight: 620;
+      font-stretch: 110%;
+      letter-spacing: -0.02em;
+    }
+    :global(html.js) .nav-link::after {
+      bottom: 12px;
+      left: 4px;
+      right: auto;
+      width: 48px;
+    }
+    :global(html.js) .nav-cta {
+      align-self: flex-start;
+      min-height: 52px;
+      font-size: 1.05rem;
+    }
+    /* No-JS fallback: the header grows and the nav wraps below the brand. */
+    :global(html.no-js) .site-header {
+      height: auto;
+      position: relative;
+    }
+    :global(html.no-js) .bar {
+      flex-wrap: wrap;
+      padding-block: 10px;
+    }
+    :global(html.no-js) .main-nav {
+      order: 3;
+      width: 100%;
+      flex-wrap: wrap;
+      margin: 0;
+    }
+    :global(html.no-js) .nav-list {
+      flex-wrap: wrap;
+    }
+  }
+  @media (max-width: 420px) {
+    .menu-label {
+      display: none;
+    }
+    .menu-btn {
+      padding-inline: 10px;
+      min-width: 44px;
+      justify-content: center;
+    }
+  }
+</style>

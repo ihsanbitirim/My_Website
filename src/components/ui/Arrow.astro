@@ -1,0 +1,22 @@
+---
+interface Props {
+  dir?: 'right' | 'up-right' | 'down' | 'left' | 'up';
+  size?: number;
+  class?: string;
+}
+const { dir = 'right', size = 16, class: cls = '' } = Astro.props;
+const rotate = { right: 0, 'up-right': -45, down: 90, left: 180, up: -90 }[dir];
+---
+
+<svg
+  class:list={['arrow', cls]}
+  width={size}
+  height={size}
+  viewBox="0 0 16 16"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  style={rotate ? `transform-box:fill-box;rotate:${rotate}deg` : undefined}
+>
+  <path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+</svg>

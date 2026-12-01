@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640"><rect x="0" y="0" width="360" height="640" rx="0" fill="#EEEBE3"/>
+    <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#121211">9:41</text>
+    <rect x="292" y="20" width="44" height="12" rx="2" fill="none"/><rect x="300" y="20" width="36" height="12" rx="2" fill="none" stroke="#121211" stroke-width="1.5"/><rect x="303" y="23" width="24" height="6" rx="1" fill="#121211"/>
+    <rect x="24" y="64" width="120" height="10" rx="2" fill="#121211"/><rect x="300" y="58" width="36" height="22" rx="4" fill="#FF4F00"/>
+    
+    <rect x="24" y="110" width="312" height="420" rx="10" fill="#2A2A27"/>
+    <path d="M110 150h140v320l-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10z" fill="#EEEBE3"/>
+    <rect x="130" y="190" width="70" height="8" rx="2" fill="#8C897F"/><rect x="212" y="190" width="22" height="8" rx="2" fill="#121211"/><rect x="130" y="220" width="88" height="8" rx="2" fill="#8C897F"/><rect x="212" y="220" width="22" height="8" rx="2" fill="#121211"/><rect x="130" y="250" width="106" height="8" rx="2" fill="#8C897F"/><rect x="212" y="250" width="22" height="8" rx="2" fill="#121211"/><rect x="130" y="280" width="70" height="8" rx="2" fill="#8C897F"/><rect x="212" y="280" width="22" height="8" rx="2" fill="#121211"/><rect x="130" y="310" width="88" height="8" rx="2" fill="#8C897F"/><rect x="212" y="310" width="22" height="8" rx="2" fill="#121211"/>
+    <rect x="130" y="360" width="100" height="12" rx="2" fill="#121211"/>
+    <path d="M96 140h22M96 140v22M264 140h-22M264 140v22M96 484h22M96 484v-22M264 484h-22M264 484v-22" stroke="#FF4F00" stroke-width="3" fill="none"/>
+    <rect x="196" y="348" width="60" height="34" rx="2" fill="none"/><rect x="122" y="352" width="118" height="28" fill="none" stroke="#FF4F00" stroke-width="2"/>
+    <rect x="24" y="556" width="312" height="52" rx="8" fill="#FF4F00"/><rect x="130" y="578" width="100" height="8" rx="2" fill="#121211"/></svg>

@@ -1,0 +1,470 @@
+{
+  "meta": {
+    "home": {
+      "title": "{name} · Apps, Websites & Automatisierung von {owner}",
+      "description": "{owner}, ADAS-Ingenieur aus Pforzheim, entwickelt werbefreie Apps, schnelle Websites für Selbstständige und Unternehmen sowie Automatisierungen für KMU."
+    },
+    "catalog": {
+      "title": "Alle Apps & Leistungen · {name}",
+      "description": "Apps, Websites, Automatisierung, KI-Assistenten, Workshops und digitale Produkte von {owner} – nach Kategorie und Status filterbar."
+    },
+    "imprint": {
+      "title": "Impressum · {name}",
+      "description": "Anbieterkennzeichnung und Kontaktdaten gemäß § 5 DDG."
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung · {name}",
+      "description": "Wie {name} mit Ihren Daten umgeht: kein Tracking, keine Cookies, Kontaktformular über Formspree."
+    },
+    "thanks": {
+      "title": "Danke für Ihre Anfrage · {name}",
+      "description": "Ihre Anfrage ist angekommen. Ich melde mich innerhalb von 24 Stunden."
+    },
+    "app": {
+      "title": "{product} – App von {owner} · {name}",
+      "description": "{product}: {tagline}"
+    },
+    "service": {
+      "title": "{product} · {name}",
+      "description": "{product}: {tagline}"
+    }
+  },
+  "a11y": {
+    "skip": "Zum Inhalt springen",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "menu": "Menü",
+    "langLabel": "Sprache wählen",
+    "mainNav": "Hauptnavigation",
+    "footerNav": "Fußzeilennavigation",
+    "breadcrumb": "Brotkrumennavigation",
+    "home": "Startseite",
+    "newTab": "(öffnet in neuem Tab)",
+    "logo": "{name} – zur Startseite"
+  },
+  "nav": {
+    "apps": "Apps",
+    "web": "Websites",
+    "automation": "Automatisierung",
+    "catalog": "Katalog",
+    "about": "Über mich",
+    "contact": "Kontakt",
+    "cta": "Projekt anfragen"
+  },
+  "lang": {
+    "suggest": "Diese Seite gibt es auch auf Deutsch.",
+    "switch": "Auf Deutsch lesen",
+    "dismiss": "Hinweis schließen"
+  },
+  "hero": {
+    "eyebrow": "ADAS-Entwicklungsingenieur · Pforzheim",
+    "title": [
+      "Apps, Websites",
+      "und Automatisierung —",
+      "mit Ingenieurs­präzision gebaut."
+    ],
+    "lead": "Tagsüber entwickle ich Fahrerassistenzsysteme. Daneben baue ich mit KI Apps für den Alltag, Websites für Selbstständige und Unternehmen sowie Automatisierungen für den Mittelstand – nach denselben Standards: klare Anforderungen, saubere Architektur, getestet, bis es hält.",
+    "routesLabel": "Wo fangen wir an?",
+    "routes": {
+      "apps": {
+        "title": "Apps entdecken",
+        "audience": "Für dich",
+        "desc": "Kleine, werbefreie Werkzeuge für den Alltag."
+      },
+      "web": {
+        "title": "Website machen lassen",
+        "audience": "Für Selbstständige & Unternehmen",
+        "desc": "Schnell, klar und bei Google gut auffindbar."
+      },
+      "automation": {
+        "title": "Prozesse automatisieren",
+        "audience": "Für KMU",
+        "desc": "Stunden an Routinearbeit zurückgewinnen."
+      }
+    },
+    "statusLabel": "Status",
+    "status": "Freie Kapazität ab Januar 2027",
+    "locationLabel": "Standort",
+    "timeLabel": "Ortszeit",
+    "scroll": "Weiter scrollen",
+    "coords": "{lat}° N, {lng}° O"
+  },
+  "morph": {
+    "kicker": "Signalweg",
+    "title": "Drei Disziplinen. Eine Methode.",
+    "intro": "Ob App, Website oder Automatisierung: Ich arbeite wie in der Fahrzeugentwicklung – erst messen, dann bauen, dann prüfen.",
+    "steps": [
+      {
+        "label": "App",
+        "title": "Werkzeuge, die man gern öffnet.",
+        "text": "Apps, die genau ein Problem lösen – und zwar gründlich. Schnell, offlinefähig und ohne Datenhunger.",
+        "link": "Zu den Apps",
+        "dim": "71,5 mm"
+      },
+      {
+        "label": "Web",
+        "title": "Websites, die Kunden überzeugen.",
+        "text": "Schnell geladen, klar gegliedert, bei Google auffindbar – und so gebaut, dass Sie Inhalte selbst pflegen können.",
+        "link": "Zu den Websites",
+        "dim": "1440 px"
+      },
+      {
+        "label": "Flow",
+        "title": "Prozesse, die von selbst laufen.",
+        "text": "Wiederkehrende Büroarbeit – Belege, E-Mails, Berichte – läuft automatisch. Sie prüfen nur noch das Ergebnis.",
+        "link": "Zur Automatisierung",
+        "dim": "−5 h/Woche"
+      }
+    ]
+  },
+  "apps": {
+    "kicker": "Apps",
+    "title": "Apps für deinen Alltag.",
+    "intro": "Ich baue Apps für Dinge, die mich selbst nerven – und veröffentliche sie erst, wenn sie den Alltagstest bestanden haben.",
+    "promises": [
+      "Keine Werbung",
+      "Keine Tracker",
+      "Deine Daten bleiben, wo möglich, auf deinem Gerät"
+    ],
+    "filterLabel": "Nach Plattform filtern",
+    "all": "Alle",
+    "count": "{count} Apps",
+    "countOne": "1 App",
+    "empty": "Für diese Plattform gibt es gerade keine App."
+  },
+  "web": {
+    "kicker": "Websites",
+    "title": "Ihre Website. Schnell, klar, auffindbar.",
+    "intro": "Für Selbstständige, Freelancer und Unternehmen, die online überzeugen wollen, ohne sich selbst um Technik zu kümmern. Festpreis-Pakete für den Einstieg, individuelle Lösungen für alles darüber hinaus.",
+    "packagesTitle": "Pakete im Vergleich",
+    "packagesCaption": "Website-Pakete: Umfang, Lieferzeit und Preis im Vergleich",
+    "specs": {
+      "idealFor": "Ideal für",
+      "pages": "Umfang",
+      "languages": "Sprachen",
+      "cms": "Inhalte selbst pflegen",
+      "seo": "SEO & Ladezeit",
+      "extras": "Extras",
+      "delivery": "Lieferzeit",
+      "price": "Preis"
+    },
+    "includedTitle": "In jedem Paket enthalten",
+    "included": [
+      "Responsives Design für Smartphone, Tablet und Desktop",
+      "Impressum und Datenschutzerklärung eingebunden",
+      "Einrichtung von Hosting, Domain und SSL",
+      "Übergabe mit persönlicher Einweisung"
+    ],
+    "priceNote": "Alle Preise netto. Vor Projektstart erhalten Sie ein verbindliches Festpreisangebot.",
+    "portfolioTitle": "Ausgewählte Arbeiten",
+    "portfolioIntro": "Konzeptstudien, die zeigen, wie unterschiedlich gute Websites aussehen dürfen.",
+    "concept": "Konzeptstudie",
+    "visit": "Projekt ansehen",
+    "recommended": "Empfohlen"
+  },
+  "auto": {
+    "kicker": "Automatisierung",
+    "title": "Weniger Klickarbeit. Mehr Zeit fürs Geschäft.",
+    "intro": "Für kleine und mittlere Unternehmen: Ich finde die Aufgaben, die jede Woche Stunden kosten, und automatisiere sie – mit Werkzeugen, die zu Ihrer bestehenden Software passen. DSGVO-konform, dokumentiert und ohne Abhängigkeit von mir.",
+    "protocolTitle": "Vorher / Nachher",
+    "protocolIntro": "Richtwerte aus typischen KMU-Prozessen. Ihre eigenen Zahlen ermitteln wir im kostenlosen Prozess-Check.",
+    "before": "Vorher",
+    "after": "Nachher",
+    "saving": "Ersparnis",
+    "hours": "{value} h/Woche",
+    "savingValue": "−{value} h/Woche",
+    "servicesTitle": "Was ich automatisiere",
+    "processTitle": "So läuft ein Projekt",
+    "processIntro": "Angelehnt an das V-Modell aus der Fahrzeugentwicklung: Jeder Schritt endet mit einem prüfbaren Ergebnis.",
+    "process": [
+      {
+        "title": "Prozess-Check",
+        "text": "Wir gehen gemeinsam einen typischen Arbeitstag durch und markieren alles, was sich wiederholt.",
+        "duration": "45 Min. · kostenlos"
+      },
+      {
+        "title": "Messen & priorisieren",
+        "text": "Ich schätze Zeitersparnis und Aufwand je Aufgabe. Sie erhalten eine klare Liste mit Festpreisen.",
+        "duration": "2–3 Tage"
+      },
+      {
+        "title": "Prototyp",
+        "text": "Die wichtigste Automatisierung läuft zuerst im Testbetrieb mit echten Daten – parallel zum bisherigen Weg.",
+        "duration": "1–2 Wochen"
+      },
+      {
+        "title": "Integration & Test",
+        "text": "Anbindung an Ihre Systeme, Fehlerfälle, Benachrichtigungen. Umgestellt wird erst, wenn alles stabil läuft.",
+        "duration": "1–3 Wochen"
+      },
+      {
+        "title": "Betrieb & Übergabe",
+        "text": "Dokumentation, Einweisung Ihres Teams und Monitoring. Auf Wunsch Wartung zur festen Monatspauschale.",
+        "duration": "laufend"
+      }
+    ],
+    "toolsTitle": "Ich arbeite mit Ihren Werkzeugen, zum Beispiel:"
+  },
+  "more": {
+    "kicker": "Weitere Angebote",
+    "title": "Assistenten, Workshops, Vorlagen.",
+    "intro": "Nicht jedes Problem braucht ein Projekt. Manchmal reicht ein gut eingerichteter Assistent, ein halber Tag Workshop oder eine fertige Vorlage."
+  },
+  "work": {
+    "kicker": "Fallstudien",
+    "title": "Gemessen, nicht behauptet.",
+    "intro": "Beispielprojekte, die typische Ausgangslagen und messbare Ergebnisse zeigen.",
+    "problem": "Ausgangslage",
+    "solution": "Lösung",
+    "result": "Ergebnis",
+    "example": "Beispielprojekt"
+  },
+  "about": {
+    "kicker": "Über mich",
+    "title": "Ingenieur zuerst.",
+    "text": [
+      "Ich bin {owner}, Entwicklungsingenieur für Fahrerassistenzsysteme (ADAS), und lebe in Pforzheim. Im Job sorge ich dafür, dass Software im Fahrzeug auch dann richtig entscheidet, wenn die Sensordaten verrauscht sind. Dort ist „funktioniert meistens“ keine Option.",
+      "Diese Arbeitsweise steckt in jedem meiner Projekte: Anforderungen klären, bevor Code entsteht. Messbare Ziele statt Bauchgefühl. Und Lösungen, die Sie verstehen und selbst weiterbetreiben können.",
+      "KI nutze ich als Werkzeug, nicht als Ausrede. Sie macht mich schneller – die Verantwortung für die Qualität bleibt bei mir."
+    ],
+    "principlesTitle": "Prinzipien",
+    "principles": [
+      {
+        "title": "Anforderungen vor Code",
+        "text": "Erst verstehen, was gebraucht wird. Dann bauen."
+      },
+      {
+        "title": "Testen, bis es hält",
+        "text": "Jede Lösung wird mit echten Daten und Fehlerfällen geprüft."
+      },
+      {
+        "title": "Kein Lock-in",
+        "text": "Dokumentiert, übergabefähig und auf Standardwerkzeugen aufgebaut."
+      }
+    ],
+    "factsTitle": "Kurzprofil",
+    "facts": [
+      {
+        "label": "Beruf",
+        "value": "Entwicklungsingenieur ADAS"
+      },
+      {
+        "label": "Schwerpunkt",
+        "value": "Serienentwicklung Fahrerassistenz"
+      },
+      {
+        "label": "Standort",
+        "value": "Pforzheim, Baden-Württemberg"
+      },
+      {
+        "label": "Sprachen",
+        "value": "Deutsch, Englisch, Türkisch"
+      },
+      {
+        "label": "Arbeitsweise",
+        "value": "Remote oder vor Ort zwischen Karlsruhe und Stuttgart"
+      }
+    ],
+    "portraitAlt": "Porträt von {owner}"
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Häufige Fragen",
+    "items": [
+      {
+        "q": "Was kostet eine Website?",
+        "a": "Das Starter-Paket beginnt bei 1.490 €, das Business-Paket bei 3.900 € (jeweils netto). Individuelle Projekte kalkuliere ich nach Aufwand – Sie erhalten vorab immer ein verbindliches Festpreisangebot."
+      },
+      {
+        "q": "Wie lange dauert ein Projekt?",
+        "a": "Eine Starter-Website ist in etwa zwei Wochen online, ein Business-Auftritt in vier bis sechs Wochen. Eine erste Automatisierung läuft meist nach zwei bis drei Wochen im Testbetrieb."
+      },
+      {
+        "q": "Sie arbeiten hauptberuflich als Ingenieur – wie verlässlich ist das?",
+        "a": "Ich nehme bewusst nur wenige Projekte gleichzeitig an und plane feste Zeitfenster dafür ein. Auf Anfragen antworte ich werktags innerhalb von 24 Stunden; Termine sind auch abends möglich."
+      },
+      {
+        "q": "Ist das DSGVO-konform?",
+        "a": "Ja. Ich setze bevorzugt auf Anbieter mit Servern in der EU, schließe Auftragsverarbeitungsverträge ab und dokumentiere, welche Daten wohin fließen."
+      },
+      {
+        "q": "Mit welchen Tools automatisieren Sie?",
+        "a": "Je nach Fall mit n8n (auch selbst gehostet), Make, Microsoft Power Automate oder eigenem Code. Entscheidend ist, was zu Ihrer vorhandenen Software passt – nicht meine Vorliebe."
+      },
+      {
+        "q": "Kann ich meine Website später selbst bearbeiten?",
+        "a": "Ja. Ab dem Business-Paket ist ein einfaches Redaktionssystem enthalten. Texte, Bilder und Termine ändern Sie selbst, ohne Programmierkenntnisse."
+      },
+      {
+        "q": "Was passiert nach dem Launch?",
+        "a": "Sie erhalten eine Dokumentation und eine Einweisung. Für Updates, Sicherheit und kleine Änderungen biete ich Wartung zur festen Monatspauschale an – optional und monatlich kündbar."
+      },
+      {
+        "q": "Sind die Apps kostenlos?",
+        "a": "Die meisten Apps sind kostenlos nutzbar, manche haben eine optionale Pro-Version. Werbung oder Tracker gibt es in keiner davon."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Kontakt",
+    "title": "Erzählen Sie mir von Ihrem Vorhaben.",
+    "intro": "Eine kurze Beschreibung genügt. Ich antworte werktags innerhalb von 24 Stunden mit einer ersten Einschätzung – kostenlos und unverbindlich.",
+    "directTitle": "Lieber direkt sprechen?",
+    "book": "20-Minuten-Termin buchen",
+    "bookNote": "Kostenlos, per Video oder Telefon",
+    "emailLabel": "E-Mail",
+    "responseLabel": "Antwortzeit",
+    "response": "unter 24 h an Werktagen"
+  },
+  "form": {
+    "legend": "Worum geht es?",
+    "types": {
+      "app": "App",
+      "website": "Website",
+      "automation": "Automatisierung",
+      "other": "Sonstiges"
+    },
+    "name": "Name",
+    "email": "E-Mail",
+    "company": "Unternehmen",
+    "optional": "optional",
+    "budget": "Budget",
+    "budgetOptions": {
+      "none": "Bitte wählen",
+      "lt2k": "unter 2.000 €",
+      "2to5k": "2.000–5.000 €",
+      "5to15k": "5.000–15.000 €",
+      "gt15k": "über 15.000 €",
+      "open": "noch offen"
+    },
+    "message": "Nachricht",
+    "messagePlaceholder": "Was soll gelöst werden? Gibt es eine Deadline?",
+    "consent": "Ich habe die {link} gelesen und bin einverstanden, dass meine Angaben zur Beantwortung der Anfrage verarbeitet werden.",
+    "consentLink": "Datenschutzerklärung",
+    "submit": "Anfrage senden",
+    "sending": "Wird gesendet …",
+    "required": "Pflichtfeld",
+    "errors": {
+      "summaryOne": "Bitte prüfen Sie 1 Feld.",
+      "summary": "Bitte prüfen Sie {count} Felder.",
+      "type": "Bitte wählen Sie aus, worum es geht.",
+      "name": "Bitte geben Sie Ihren Namen an.",
+      "email": "Bitte geben Sie Ihre E-Mail-Adresse an.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an, z. B. name@firma.de.",
+      "message": "Bitte beschreiben Sie Ihr Anliegen.",
+      "messageShort": "Bitte beschreiben Sie Ihr Anliegen in mindestens 20 Zeichen.",
+      "consent": "Bitte bestätigen Sie die Datenschutzhinweise."
+    },
+    "success": "Danke! Ihre Anfrage ist angekommen. Ich melde mich innerhalb von 24 Stunden.",
+    "failure": "Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie direkt an {email}."
+  },
+  "footer": {
+    "titleBlock": "Schriftfeld",
+    "project": "Projekt",
+    "owner": "Verantwortlich",
+    "location": "Ort",
+    "scale": "Maßstab",
+    "revision": "Revision",
+    "language": "Sprache",
+    "tagline": "Gebaut in Pforzheim – ohne Tracking, ohne Cookies.",
+    "rights": "Alle Rechte vorbehalten.",
+    "navTitle": "Seiten",
+    "legalTitle": "Rechtliches",
+    "connectTitle": "Kontakt",
+    "backToTop": "Nach oben"
+  },
+  "catalog": {
+    "kicker": "Katalog",
+    "title": "Alle Apps und Leistungen.",
+    "intro": "Alles auf einen Blick – nach Kategorie und Status filterbar.",
+    "filterCategory": "Kategorie",
+    "filterStatus": "Status",
+    "all": "Alle",
+    "count": "{count} Einträge",
+    "countOne": "1 Eintrag",
+    "empty": "Für diese Kombination gibt es noch keinen Eintrag.",
+    "reset": "Filter zurücksetzen"
+  },
+  "detail": {
+    "back": "Zurück zum Katalog",
+    "platforms": "Plattformen",
+    "featuresApp": "Was die App kann",
+    "featuresService": "Leistungsumfang",
+    "audience": "Für wen?",
+    "price": "Preis",
+    "status": "Status",
+    "category": "Kategorie",
+    "screens": "Screenshots",
+    "related": "Das könnte auch passen",
+    "effect": "Typischer Effekt",
+    "getApp": "App holen",
+    "storeGoogle": "Bei Google Play",
+    "storeApple": "Im App Store",
+    "storeWeb": "Im Browser öffnen",
+    "appQuestions": "Feedback oder Fragen zu {product}?",
+    "appQuestionsText": "Schreib mir – jede Rückmeldung landet direkt bei mir, nicht in einem Ticketsystem.",
+    "serviceQuestions": "Passt {product} zu Ihrem Vorhaben?",
+    "serviceQuestionsText": "Beschreiben Sie kurz Ihre Situation. Ich antworte innerhalb von 24 Stunden mit einer ehrlichen Einschätzung.",
+    "soonNote": "{product} ist in Entwicklung. Trag dich ein, und ich sage Bescheid, sobald es losgeht.",
+    "betaNote": "{product} ist in der Beta-Phase. Feedback ist ausdrücklich erwünscht.",
+    "iconAlt": "App-Icon von {product}",
+    "screenAlt": "Screenshot von {product}"
+  },
+  "category": {
+    "apps": "Apps",
+    "web": "Websites",
+    "automation": "Automatisierung",
+    "ai": "KI-Assistenten",
+    "training": "Workshops & Beratung",
+    "digital": "Digitale Produkte"
+  },
+  "status": {
+    "live": "Live",
+    "beta": "Beta",
+    "soon": "Demnächst"
+  },
+  "cta": {
+    "details": "Details",
+    "detailsLabel": "Details zu {product}",
+    "download": "Herunterladen",
+    "open": "App öffnen",
+    "beta": "Beta testen",
+    "notify": "Vormerken",
+    "quote": "Angebot anfragen",
+    "book": "Termin anfragen",
+    "buy": "Jetzt holen",
+    "contact": "Kontakt aufnehmen"
+  },
+  "price": {
+    "from": "ab {price}",
+    "fixed": "{price}",
+    "quote": "Auf Anfrage",
+    "free": "Kostenlos",
+    "freemium": "Kostenlos · Pro {price}",
+    "perMonth": "{price} / Monat"
+  },
+  "platform": {
+    "android": "Android",
+    "ios": "iOS",
+    "web": "Web"
+  },
+  "legal": {
+    "imprintTitle": "Impressum",
+    "privacyTitle": "Datenschutz\u00ADerklärung",
+    "bindingNote": "",
+    "updated": "Stand: {date}"
+  },
+  "thanks": {
+    "title": "Danke – Ihre Anfrage ist angekommen.",
+    "text": "Ich melde mich werktags innerhalb von 24 Stunden mit einer ersten Einschätzung.",
+    "back": "Zur Startseite"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Diese Adresse führt ins Leere. Vielleicht hilft der Weg zurück zur Startseite.",
+    "back": "Zur Startseite"
+  },
+  "root": {
+    "choose": "Sprache wählen"
+  }
+}

@@ -1,0 +1,13 @@
+---
+import type { Locale } from '../../config/site.config';
+import { getDict } from '../../i18n';
+import type { Status } from '../../lib/products';
+
+interface Props {
+  status: Status;
+  lang: Locale;
+}
+const { status, lang } = Astro.props;
+---
+
+<span class:list={['status mono', `status--${status}`]}>{getDict(lang).status[status]}</span>

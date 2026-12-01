@@ -1,0 +1,23 @@
+---
+interface Props {
+  index: string;
+  kicker: string;
+  title: string;
+  lead?: string;
+  headingId: string;
+  level?: 'h1' | 'h2';
+}
+const { index, kicker, title, lead, headingId, level = 'h2' } = Astro.props;
+const H = level;
+---
+
+<header class="sec-head" data-sec-head>
+  <div class="sec-rule" data-rule></div>
+  <div class="sec-meta mono">
+    <span class="sec-index">§{index}</span>
+    <span class="sec-kicker">{kicker}</span>
+  </div>
+  <H class="sec-title" id={headingId}>{title}</H>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</header>
