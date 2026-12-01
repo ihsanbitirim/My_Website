@@ -1,6 +1,6 @@
 ---
 import { site, type Locale } from '../../config/site.config';
-import { createI18n } from '../../i18n';
+import { createI18n, localeInfo } from '../../i18n';
 import { sectionPath } from '../../i18n/routes';
 import { formatNumber } from '../../lib/format';
 import { byCategory } from '../../lib/products';
@@ -38,7 +38,7 @@ const routes = [
       </div>
       <div class="hm hm-time">
         <dt>{h.timeLabel}</dt>
-        <dd><time data-clock data-lang={lang}>Europe/Berlin</time></dd>
+        <dd><time data-clock data-lang={localeInfo(lang).intl}>Europe/Berlin</time></dd>
       </div>
     </dl>
 

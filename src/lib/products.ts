@@ -111,7 +111,10 @@ function load(): Product[] {
     if (ids.has(p.id)) throw new Error(`Duplicate product id "${p.id}" in products.json`);
     ids.add(p.id);
   }
-  return parsed.data.sort((a, b) => a.order - b.order);
+  // Grouped by category (in CATEGORIES order), then by `order` within a category.
+  return parsed.data.sort(
+    (a, b) => CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.order - b.order,
+  );
 }
 
 export const products: Product[] = load();

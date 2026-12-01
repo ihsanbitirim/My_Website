@@ -56,7 +56,7 @@ const screens = {
     ${bar(24, 196, 312, 1, C.mute)}
     ${[0, 1, 2, 3, 4, 5].map((i) => `${bar(24, 224 + i * 58, 40, 40, i % 2 ? C.deep : '#F7D9C9', 8)}${bar(78, 230 + i * 58, 150 - i * 12, 10, fg)}${bar(78, 248 + i * 58, 90, 8, C.mute)}${bar(270, 236 + i * 58, 66, 10, fg)}`).join('')}
     <circle cx="180" cy="590" r="30" fill="${C.signal}"/><rect x="166" y="580" width="28" height="20" rx="4" fill="none" stroke="${C.ink}" stroke-width="2.5"/><circle cx="180" cy="590" r="5" fill="none" stroke="${C.ink}" stroke-width="2.5"/>`),
-  'quittr-screen-2': phone(C.signal, (fg) => `
+  'quittr-screen-2': phone(C.signal, () => `
     ${bar(24, 110, 312, 420, '#2A2A27', 10)}
     <path d="M110 150h140v320l-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10z" fill="${C.paper}"/>
     ${[0, 1, 2, 3, 4].map((i) => `${bar(130, 190 + i * 30, 70 + (i % 3) * 18, 8, C.mute)}${bar(212, 190 + i * 30, 22, 8, C.ink)}`).join('')}

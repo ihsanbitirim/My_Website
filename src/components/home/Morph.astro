@@ -144,13 +144,18 @@ const targets = [sectionPath(lang, 'apps'), sectionPath(lang, 'web'), sectionPat
     gap: 16px;
     padding-block: 48px;
     border-top: 1px solid var(--c-line);
-    transition: opacity 0.5s var(--ease-settle);
   }
   .mstep:first-child {
     border-top: 0;
   }
-  :global(html.motion-ready) .mstep:not(.is-active) {
-    opacity: 0.32;
+  .mstep-title,
+  .mstep-text {
+    transition: color 0.5s var(--ease-settle);
+  }
+  /* Inactive steps recede in colour, never below 4.5:1 contrast. */
+  :global(html.motion-ready) .mstep:not(.is-active) .mstep-title,
+  :global(html.motion-ready) .mstep:not(.is-active) .mstep-text {
+    color: var(--c-mute);
   }
   .mstep-idx {
     color: var(--c-signal-ink);
@@ -185,8 +190,11 @@ const targets = [sectionPath(lang, 'apps'), sectionPath(lang, 'web'), sectionPat
       min-height: 0;
       padding-block: 40px;
     }
-    :global(html.motion-ready) .mstep:not(.is-active) {
-      opacity: 1;
+    :global(html.motion-ready) .mstep:not(.is-active) .mstep-title {
+      color: var(--c-ink);
+    }
+    :global(html.motion-ready) .mstep:not(.is-active) .mstep-text {
+      color: var(--c-graphite);
     }
     .mstep-svg {
       display: block;

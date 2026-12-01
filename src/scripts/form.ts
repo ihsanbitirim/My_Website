@@ -14,7 +14,7 @@ export function initForm(): void {
   form.noValidate = true;
 
   const summary = form.querySelector<HTMLElement>('[data-summary]')!;
-  const status = form.querySelector<HTMLElement>('[data-status]')!;
+  const status = form.querySelector<HTMLElement>('[data-form-status]')!;
   const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
   const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
   const typeSet = form.querySelector<HTMLFieldSetElement>('[data-field-wrap="type"]')!;

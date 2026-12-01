@@ -51,3 +51,38 @@ süreç) hitap edebiliyor ve hiçbir hazır AI şablonuna benzemiyor.
 - Otomasyon → önce/sonra **ölçüm protokolü** + scroll ile ilerleyen süreç hattı.
 - Testimonial yok; yerine **ölçülebilir vaka çalışmaları** ("Gemessen, nicht behauptet").
 - Mor/mavi, glassmorphism, neon, Inter/Roboto, emoji yok.
+
+## 5 · Site adı önerileri
+
+Üç dilde de aynı okunan, kısa, .de/.com için uygun adaylar (alan adı müsaitliği bu oturumdan kontrol edilemedi —
+kayıttan önce DENIC/whois ile kontrol et):
+
+| İsim | Çağrışım | Not |
+|---|---|---|
+| **Kalibra** *(geçici olarak kullanılıyor)* | Kalibrasyon: ölçüp ayarlamak, hassasiyet | DE/EN/TR'de aynı telaffuz (ka-LİB-ra), mühendislik + güven |
+| **Fusio** | Sensör füzyonu: dağınık girdilerden tek güvenilir çıktı | ADAS geçmişine doğrudan gönderme; İngilizcede telaffuz biraz değişken |
+| **Takt** | Taktzeit / takt time: süreçlerin ritmi | Çok kısa ve güçlü; otomasyon için ideal, `.de` büyük ihtimalle dolu → `takt.studio` vb. |
+| **Nodal** | Düğümler, ağlar, bağlantılar | Otomasyon/entegrasyon odaklı, sade |
+| **Bitirim Studio** | Kişisel marka; "bit" + Türkçe argoda "becerikli, açıkgöz" | Kişisel güveni öne çıkarır; Almanca/İngilizce okunuşu kolay |
+
+İsim tek bir yerden değişir: `src/config/site.config.ts → name`, ardından `npm run assets`.
+
+## 6 · Ek kategoriler ve gerekçeleri
+
+| Kategori | Neden |
+|---|---|
+| **KI-Assistenten** (müşteri asistanı, ekip bilgi asistanı, ChatGPT/Claude/Copilot kurulumu) | Web sitesi + otomasyon becerilerinin doğal uzantısı; KOBİ'lerde talep en yüksek AI kullanım alanı. Asistan kurulumu düşük fiyatlı bir giriş ürünü → büyük projelere köprü. |
+| **Workshops & Beratung** (yarım günlük ekip atölyesi, KI-Potenzialcheck) | Birçok KOBİ önce yön bulmak ister; sabit fiyatlı analiz güven inşa eder ve uzmanlığı gösterir. Ücret devam projesine mahsup edilir → satış hunisi. |
+| **Digitale Produkte** (prompt kütüphanesi, n8n şablonları) | Zamandan bağımsız, ölçeklenebilir gelir; tam zamanlı iş yanında yürütülebilir; aynı zamanda potansiyel müşteri kazandırır. |
+
+## 7 · Diğer kararlar
+
+- **Hitap:** Almancada app bölümleri "du", işletme hizmetleri "Sie"; Türkçede app'ler "sen", hizmetler "siz".
+  Hero ve giriş noktaları kişi eki gerektirmeyen ifadelerle yazıldı. Bu, kitle bazlı ton isteğinin karşılığı.
+- **Türkçe ad yazımı:** TR sayfalarda "İhsan Bitirim" (Türkçe büyük harf kurallarıyla tutarlı). Config'ten geri alınabilir.
+- **Dürüstlük:** Portfolyo "Konzeptstudie", vaka çalışmaları "Beispielprojekt" etiketli — kurgusal örnekler gerçek
+  referans gibi sunulmuyor.
+- **Hareket bütçesi:** Ağır katman (GSAP + Lenis, ~50 KB gzip) yalnızca tarayıcı boştayken ve hareket tercihi
+  açıksa yüklenir; dokunmatik cihazlarda imleç/manyetik efekt yok, alan 30 fps; görünmüyorsa durur.
+- **JS yokken:** Tüm içerik görünür, filtre saf CSS (`:has()`), SSS `<details>`, form doğal HTML POST,
+  menü satır içi açılır, kök sayfa dil seçici olarak çalışır.

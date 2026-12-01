@@ -36,7 +36,7 @@ const rel = related(p, 3);
       <ol role="list">
         <li><a href={pagePath(lang, 'home')}>{d.a11y.home}</a></li>
         <li><a href={pagePath(lang, 'catalog')}>{d.nav.catalog}</a></li>
-        <li><span aria-current="page">{t.name}</span></li>
+        <li><span aria-current="page" class="keep-case">{t.name}</span></li>
       </ol>
     </nav>
 

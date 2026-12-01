@@ -23,6 +23,13 @@ const { d, f } = createI18n(lang);
 const t = product.i18n[lang];
 const isApp = product.category === 'apps';
 const metaT = isApp ? d.meta.app : d.meta.service;
+/** Meta description: template + description, trimmed to ~158 characters at a word boundary. */
+function metaDescription(): string {
+  const full = `${f(metaT.description, { product: t.name, tagline: t.tagline })} ${t.description}`.replace(/\u00AD/g, '');
+  if (full.length <= 158) return full;
+  const cut = full.slice(0, 157).replace(/\s+\S*$/, '');
+  return /[.!?]$/.test(cut) ? cut : cut.replace(/[\s,;:–—-]+$/, '') + '…';
+}
 ---
 
 <Base
@@ -30,7 +37,7 @@ const metaT = isApp ? d.meta.app : d.meta.service;
   pageKey={isApp ? 'app' : 'service'}
   pageId={product.id}
   title={f(metaT.title, { product: t.name })}
-  description={f(metaT.description, { product: t.name, tagline: t.tagline })}
+  description={metaDescription()}
   ogType={isApp ? 'product' : 'website'}
   jsonLd={[
     productLd(product, lang),

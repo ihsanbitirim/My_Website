@@ -425,7 +425,7 @@
   },
   "cta": {
     "details": "Detaylar",
-    "detailsLabel": "{product} detayları",
+    "detailsLabel": "Detaylar: {product}",
     "download": "İndir",
     "open": "Uygulamayı aç",
     "beta": "Beta sürümüne katıl",
