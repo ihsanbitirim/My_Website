@@ -4,7 +4,7 @@ updated: 2026-12-01
 
 ## 1. Veri sorumlusu
 
-[Ad Soyad], [Sokak ve numara], [Posta kodu] Pforzheim, Almanya<br>
+[Ad Soyad], [Sokak ve numara], [Posta kodu Şehir], Almanya<br>
 E-posta: [hallo@kalibra.de]
 
 ## 2. Kısaca en önemli noktalar

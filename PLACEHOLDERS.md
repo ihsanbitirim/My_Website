@@ -8,8 +8,6 @@ Yayına almadan önce aşağıdakileri gerçek bilgilerle değiştir. ⚠ = yasa
 |---|---|---|
 | `name` | `Kalibra` (geçici) | Seçtiğin ismi yaz, sonra `npm run assets` |
 | ⚠ `url` | `https://kalibra.de` | Gerçek alan adı (canonical, hreflang, sitemap, OG buna göre üretilir) |
-| `owner.localizedName.tr` | `İhsan Bitirim` | Türkçe sayfalarda adın Türkçe yazımı. "Ihsan" istiyorsan satırı `{}` yap |
-| `owner.photo` | boş (yerine monogram çizimi) | Portre için `/images/portrait.jpg` gibi bir yol (4:5 oran önerilir) |
 | ⚠ `contact.email` | `hallo@kalibra.de` | Gerçek e-posta |
 | ⚠ `contact.formEndpoint` | `https://formspree.io/f/YOUR_FORM_ID` | Formspree endpoint'in (yoksa form gönderimi hata mesajı gösterir) |
 | `contact.bookingUrl` | `https://calendly.com/your-handle/20min` | Calendly / Cal.com bağlantın |
@@ -19,7 +17,7 @@ Yayına almadan önce aşağıdakileri gerçek bilgilerle değiştir. ⚠ = yasa
 
 | Dosya | Doldurulacak |
 |---|---|
-| ⚠ `de/imprint.md` (+ `en`, `tr`) | Ad soyad, (varsa) işletme adı, adres, telefon, e-posta, USt-IdNr. **veya** § 19 UStG Kleinunternehmer ibaresi, MStV § 18 sorumlusu |
+| ⚠ `de/imprint.md` (+ `en`, `tr`) | (Sitenin geri kalanında kişisel bilgi yok, ama Impressum'da yasal olarak zorunlu:) Ad soyad, (varsa) işletme adı, adres, telefon, e-posta, USt-IdNr. **veya** § 19 UStG Kleinunternehmer ibaresi, MStV § 18 sorumlusu |
 | ⚠ `de/privacy.md` (+ `en`, `tr`) | Veri sorumlusu adresi, hosting sağlayıcısı (Netlify/Vercel), randevu aracı. Metin bir şablondur — bir hukukçuya veya bir Datenschutz-Generator'a (ör. e-recht24) kontrol ettir |
 
 Not: Yan iş olarak ticari faaliyet için Gewerbeanmeldung ve vergi durumu (Kleinunternehmer mi?) Impressum içeriğini etkiler.
@@ -57,8 +55,7 @@ Placeholder görselleri yeniden üretmek için: `node scripts/generate-placehold
 | `work.json → portfolio` | 4 **kurgusal** konsept çalışması (Physiotherapie Lindenhof, Holzwerk Enz, Kanzlei Demir & Partner, Café Nordstadt). Sitede açıkça "Konzeptstudie" etiketiyle gösteriliyor. Gerçek projelerle değiştir; `url` doldurulunca "Projekt ansehen" bağlantısı otomatik görünür |
 | `work.json → caseStudies` | 3 **örnek** vaka çalışması ("Beispielprojekt" etiketli) ve metrikleri. Gerçek vakalarla değiştir |
 | `work.json → tools` | Çalıştığın araç listesi |
-| `hero.status` | "Freie Kapazität ab Januar 2027" — müsaitlik durumun |
-| `about.text`, `about.facts` | Hakkımda metni ve kısa profil (deneyim yılı, uzmanlık vb. ekleyebilirsin) |
+| `calc` (+ `src/lib/calc.ts`) | Tasarruf hesaplayıcının varsayımları (%80 otomasyon payı, 46 hafta, amortisman için 900 € başlangıç fiyatı) |
 | `faq.items` | Cevaplar (yanıt süresi 24 saat, fiyatlar, araçlar) senin çalışma şekline uymalı |
 | `contact.response` | "unter 24 h an Werktagen" — gerçekçi bir yanıt süresi |
 

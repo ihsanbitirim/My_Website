@@ -1,15 +1,14 @@
 /**
  * "Target lock": when the pointer rests on something interactive, four corner
- * brackets snap to its bounding box — like an ADAS object detector — and show the
- * measured size (W×H). Pointer: fine only; the native cursor is never hidden.
+ * brackets snap to its bounding box — like an object detector locking on.
+ * Pointer: fine only; the native cursor is never hidden.
  */
 const SELECTOR =
   'a[href], button:not([disabled]), summary, label[for], input:not([type="hidden"]), select, textarea, [data-cursor]';
 
 export function initCursor(): void {
   const lock = document.querySelector<HTMLElement>('[data-cursor-lock]');
-  const label = lock?.querySelector<HTMLElement>('[data-cursor-label]');
-  if (!lock || !label) return;
+  if (!lock) return;
 
   let target: Element | null = null;
   let raf = 0;
@@ -37,7 +36,6 @@ export function initCursor(): void {
     lock.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
     lock.style.width = `${cur.w}px`;
     lock.style.height = `${cur.h}px`;
-    label.textContent = `${Math.round(r.width)}×${Math.round(r.height)}`;
     raf = requestAnimationFrame(step);
   };
 

@@ -1,12 +1,12 @@
 {
   "meta": {
     "home": {
-      "title": "{name} · Apps, websites & automation by {owner}",
-      "description": "{owner}, an ADAS engineer based in Pforzheim, Germany, builds ad-free apps, fast websites for freelancers and companies, and process automation for SMEs."
+      "title": "{name} · Websites, process automation & apps",
+      "description": "Get a website that brings in enquiries, automate repetitive office work or use ad-free everyday apps – built with engineering precision. Free intro call."
     },
     "catalog": {
       "title": "All apps & services · {name}",
-      "description": "Apps, websites, automation, AI assistants, workshops and digital products by {owner} – filter by category and status."
+      "description": "Apps, websites, automation, AI assistants, workshops and digital products – filter by category and status."
     },
     "imprint": {
       "title": "Legal notice (Impressum) · {name}",
@@ -21,7 +21,7 @@
       "description": "Your request has arrived. I'll get back to you within 24 hours."
     },
     "app": {
-      "title": "{product} – an app by {owner} · {name}",
+      "title": "{product} – app · {name}",
       "description": "{product}: {tagline}"
     },
     "service": {
@@ -47,7 +47,6 @@
     "web": "Websites",
     "automation": "Automation",
     "catalog": "Catalogue",
-    "about": "About",
     "contact": "Contact",
     "cta": "Start a project"
   },
@@ -57,13 +56,14 @@
     "dismiss": "Dismiss notice"
   },
   "hero": {
-    "eyebrow": "ADAS development engineer · Pforzheim",
     "title": [
       "Apps, websites",
       "and automation —",
       "built with engineering precision."
     ],
-    "lead": "By day I engineer driver-assistance systems. Alongside that, I use AI to build apps for everyday life, websites for freelancers and companies, and automation for small and mid-sized businesses – to the same standard: clear requirements, clean architecture, tested until it holds.",
+    "lead": "For freelancers, small and mid-sized businesses – and anyone looking for a good everyday tool: websites that bring in enquiries, automation that saves hours every week, and apps without ads.",
+    "ctaPrimary": "Free intro call",
+    "ctaSecondary": "Calculate your savings",
     "routesLabel": "Where do we start?",
     "routes": {
       "apps": {
@@ -81,18 +81,12 @@
         "audience": "For SMEs",
         "desc": "Win back hours of routine work."
       }
-    },
-    "statusLabel": "Status",
-    "status": "Taking new projects from January 2027",
-    "locationLabel": "Location",
-    "timeLabel": "Local time",
-    "scroll": "Keep scrolling",
-    "coords": "{lat}° N, {lng}° E"
+    }
   },
   "morph": {
     "kicker": "Signal path",
     "title": "Three disciplines. One method.",
-    "intro": "App, website or automation – I work the way vehicle software is built: measure first, then build, then verify.",
+    "intro": "App, website or automation – measure first, then build, then verify.",
     "steps": [
       {
         "label": "App",
@@ -135,7 +129,7 @@
   "web": {
     "kicker": "Websites",
     "title": "Your website. Fast, clear, findable.",
-    "intro": "For freelancers, sole traders and companies who want to make a strong impression online without dealing with the tech themselves. Fixed-price packages to get started, custom builds for everything beyond.",
+    "intro": "Want a website built without dealing with the tech yourself? For freelancers, sole traders and companies: fixed-price packages to get started, custom builds for everything beyond.",
     "packagesTitle": "Packages compared",
     "packagesCaption": "Website packages: scope, delivery time and price compared",
     "specs": {
@@ -175,7 +169,7 @@
     "savingValue": "−{value} h/week",
     "servicesTitle": "What I automate",
     "processTitle": "How a project runs",
-    "processIntro": "Modelled on the V-model from automotive engineering: every step ends with a result you can verify.",
+    "processIntro": "Every step ends with a result you can check – you always know where your project stands.",
     "process": [
       {
         "title": "Process check",
@@ -205,6 +199,24 @@
     ],
     "toolsTitle": "I work with the tools you already have, for example:"
   },
+  "calc": {
+    "title": "What would automation save you?",
+    "intro": "Three inputs, one estimate. Assumption: about 80% of a typical routine task can be automated, calculated over 46 working weeks a year.",
+    "hours": "Hours per week spent on the task",
+    "people": "People who do it",
+    "rate": "Internal cost per hour",
+    "resultTitle": "Your estimate",
+    "yearHours": "Time won back per year",
+    "yearMoney": "Value per year",
+    "payback": "A project from {price} pays for itself after",
+    "weeks": "{value} weeks",
+    "weeksOne": "1 week",
+    "hoursValue": "{value} h",
+    "rateValue": "{value} / h",
+    "note": "An estimate, not a promise – we'll work out your real numbers in the free process check.",
+    "cta": "Request a check with these numbers",
+    "prefill": "Savings calculator: {hours} h/week × {people} person(s) × {rate} → approx. {yearHours} or {yearMoney} per year. Can this be automated for us?"
+  },
   "more": {
     "kicker": "More offers",
     "title": "Assistants, workshops, templates.",
@@ -219,54 +231,6 @@
     "result": "Result",
     "example": "Sample project"
   },
-  "about": {
-    "kicker": "About",
-    "title": "Engineer first.",
-    "text": [
-      "I'm {owner}, a development engineer for advanced driver-assistance systems (ADAS), based in Pforzheim, Germany. At work, I make sure in-vehicle software decides correctly even when the sensor data is noisy. \"Works most of the time\" is not an option there.",
-      "That mindset goes into every project I take on: clarify requirements before writing code. Measurable goals instead of gut feeling. And solutions you understand and can keep running yourself.",
-      "I use AI as a tool, not as an excuse. It makes me faster – responsibility for quality stays with me."
-    ],
-    "principlesTitle": "Principles",
-    "principles": [
-      {
-        "title": "Requirements before code",
-        "text": "Understand what's needed first. Then build."
-      },
-      {
-        "title": "Test until it holds",
-        "text": "Every solution is checked against real data and edge cases."
-      },
-      {
-        "title": "No lock-in",
-        "text": "Documented, ready to hand over and built on standard tools."
-      }
-    ],
-    "factsTitle": "Profile",
-    "facts": [
-      {
-        "label": "Role",
-        "value": "ADAS development engineer"
-      },
-      {
-        "label": "Focus",
-        "value": "Series development of driver assistance"
-      },
-      {
-        "label": "Location",
-        "value": "Pforzheim, Baden-Württemberg"
-      },
-      {
-        "label": "Languages",
-        "value": "German, English, Turkish"
-      },
-      {
-        "label": "Working mode",
-        "value": "Remote or on-site between Karlsruhe and Stuttgart"
-      }
-    ],
-    "portraitAlt": "Portrait of {owner}"
-  },
   "faq": {
     "kicker": "FAQ",
     "title": "Frequently asked questions",
@@ -280,8 +244,8 @@
         "a": "A Starter website is usually live in about two weeks, a Business site in four to six weeks. A first automation typically runs in test mode after two to three weeks."
       },
       {
-        "q": "You work full-time as an engineer – how reliable is that?",
-        "a": "I deliberately take on only a few projects at a time and block fixed time slots for them. I reply to requests within 24 hours on working days, and calls in the evening are possible too."
+        "q": "How quickly will I get a reply?",
+        "a": "Within 24 hours on working days. I deliberately take on only a few projects at a time so each one gets the attention it needs. Calls in the evening are possible too."
       },
       {
         "q": "Is it GDPR-compliant?",
@@ -361,12 +325,10 @@
   "footer": {
     "titleBlock": "Title block",
     "project": "Project",
-    "owner": "Responsible",
-    "location": "Location",
     "scale": "Scale",
     "revision": "Revision",
     "language": "Language",
-    "tagline": "Built in Pforzheim – no tracking, no cookies.",
+    "tagline": "No tracking. No cookies. Fast to load.",
     "rights": "All rights reserved.",
     "navTitle": "Pages",
     "legalTitle": "Legal",

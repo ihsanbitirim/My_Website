@@ -4,7 +4,7 @@ updated: 2026-12-01
 
 ## 1. Controller
 
-[First name Last name], [Street and number], [Postcode] Pforzheim, Germany<br>
+[First name Last name], [Street and number], [Postcode Town], Germany<br>
 Email: [hallo@kalibra.de]
 
 ## 2. The essentials at a glance

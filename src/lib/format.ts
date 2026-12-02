@@ -1,21 +1,11 @@
 import type { Locale } from '../config/site.config';
 import { localeInfo, getDict, interpolate } from '../i18n';
 import type { Product } from './products';
+import { formatEuro } from './money';
 
 /** Currency format. Turkish uses "1.490 €" (amount first) so suffixes like "'dan" read naturally. */
 export function formatMoney(amount: number, lang: Locale): string {
-  const intl = localeInfo(lang).intl;
-  const fractions = Number.isInteger(amount) ? 0 : 2;
-  if (lang === 'tr') {
-    const n = new Intl.NumberFormat(intl, { minimumFractionDigits: fractions, maximumFractionDigits: fractions }).format(amount);
-    return `${n} €`;
-  }
-  return new Intl.NumberFormat(intl, {
-    style: 'currency',
-    currency: 'EUR',
-    minimumFractionDigits: fractions,
-    maximumFractionDigits: fractions,
-  }).format(amount);
+  return formatEuro(amount, localeInfo(lang).intl);
 }
 
 export function formatPrice(p: Product, lang: Locale): string {

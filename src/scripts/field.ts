@@ -2,7 +2,7 @@
  * Background vector field ("iron filings").
  * Short line segments follow a mode per section — noise (hero) → radial (apps) →
  * grid (web) → flow (automation). The pointer acts like a magnet: nearby segments
- * align around it and turn signal-orange. Cheap: one canvas, ~1.5k segments, batched paths.
+ * align around it and grow darker. Cheap: one canvas, ~1.5k segments, batched paths.
  */
 export type FieldMode = 'noise' | 'radial' | 'grid' | 'flow' | 'calm';
 
@@ -23,7 +23,6 @@ export function initField(canvas: HTMLCanvasElement): void {
   const coarse = matchMedia('(pointer: coarse)').matches;
   const css = getComputedStyle(document.documentElement);
   const ink = css.getPropertyValue('--c-ink').trim() || '#121211';
-  const signal = css.getPropertyValue('--c-signal').trim() || '#FF4F00';
 
   let W = 0;
   let H = 0;
@@ -40,10 +39,13 @@ export function initField(canvas: HTMLCanvasElement): void {
   let scrollY = window.scrollY;
   let scrollVel = 0;
   let covered = false;
+  /** Sections that have their own motion (e.g. the morph) freeze the drift: one mover per screen. */
+  let still = false;
+  let clock = 0;
+  let lastNow = performance.now();
   let raf = 0;
   let running = false;
   let lastFrame = 0;
-  const t0 = performance.now();
   const frameBudget = coarse ? 1000 / 30 : 0;
 
   function noise(x: number, y: number, t: number): number {
@@ -86,7 +88,7 @@ export function initField(canvas: HTMLCanvasElement): void {
     py = new Float32Array(count);
     ang = new Float32Array(count);
     heat = new Float32Array(count);
-    const t = performance.now() - t0;
+    const t = clock;
     for (let j = 0; j < rows; j++) {
       for (let i = 0; i < cols; i++) {
         const k = j * cols + i;
@@ -99,7 +101,10 @@ export function initField(canvas: HTMLCanvasElement): void {
   }
 
   function draw(now: number, snap = false): void {
-    const t = now - t0;
+    const dt = Math.min(now - lastNow, 100);
+    lastNow = now;
+    if (!still) clock += dt;
+    const t = clock;
     const m = preview ?? mode;
     const R = coarse || reduce ? 0 : 170;
     const R2 = R * R;
@@ -146,12 +151,12 @@ export function initField(canvas: HTMLCanvasElement): void {
     ctx!.stroke();
 
     if (hot.length) {
-      ctx!.strokeStyle = signal;
+      ctx!.strokeStyle = ink;
       ctx!.lineWidth = 1.5;
       const buckets: [number, number, number][] = [
-        [0.06, 0.3, 0.45],
-        [0.3, 0.6, 0.7],
-        [0.6, 2, 0.95],
+        [0.06, 0.3, 0.3],
+        [0.3, 0.6, 0.5],
+        [0.6, 2, 0.75],
       ];
       for (const [lo, hi, alpha] of buckets) {
         ctx!.globalAlpha = alpha;
@@ -243,6 +248,7 @@ export function initField(canvas: HTMLCanvasElement): void {
           else start();
         } else if (e.isIntersecting) {
           setMode((el.dataset.field as FieldMode) || 'noise');
+          still = el.hasAttribute('data-field-still');
         }
       }
     },

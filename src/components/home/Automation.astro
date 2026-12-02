@@ -6,6 +6,7 @@ import { formatHours } from '../../lib/format';
 import work from '../../data/work.json';
 import SectionHead from '../ui/SectionHead.astro';
 import ProductCard from '../ProductCard.astro';
+import Calculator from './Calculator.astro';
 
 interface Props {
   lang: Locale;
@@ -62,6 +63,9 @@ const max = Math.max(...rows.map((p) => p.effect!.beforeHours));
         }
       </ol>
     </div>
+
+    <!-- Free, useful result before the contact form -->
+    <Calculator lang={lang} />
 
     <!-- Services -->
     <div class="auto-services">
@@ -141,7 +145,7 @@ const max = Math.max(...rows.map((p) => p.effect!.beforeHours));
   }
   .proto-idx {
     grid-area: idx;
-    color: var(--c-signal-on-ink);
+    color: #b9b6ad;
   }
   .proto-process {
     grid-area: proc;
@@ -180,7 +184,7 @@ const max = Math.max(...rows.map((p) => p.effect!.beforeHours));
     white-space: nowrap;
     font-size: clamp(1.25rem, 0.95rem + 0.8vw, 1.8rem);
     font-weight: 500;
-    color: var(--c-signal-on-ink);
+    color: var(--c-paper);
     letter-spacing: -0.02em;
   }
   .proto-bars {
@@ -220,7 +224,7 @@ const max = Math.max(...rows.map((p) => p.effect!.beforeHours));
   }
   .auto-grid :global(.pcard:hover),
   .auto-grid :global(.pcard:focus-within) {
-    box-shadow: 6px 6px 0 -1px var(--c-signal);
+    box-shadow: 6px 6px 0 -1px var(--c-paper);
   }
 
   /* ── Process track ── */
@@ -236,7 +240,7 @@ const max = Math.max(...rows.map((p) => p.effect!.beforeHours));
   .track-fill {
     position: absolute;
     inset: 0;
-    background: var(--c-signal);
+    background: var(--c-paper);
     transform-origin: left;
     transform: scaleX(1);
   }
@@ -251,8 +255,8 @@ const max = Math.max(...rows.map((p) => p.effect!.beforeHours));
     height: 12px;
     margin-left: -6px;
     border-radius: 50%;
-    background: var(--c-signal);
-    box-shadow: 0 0 0 6px rgba(255, 79, 0, 0.18);
+    background: var(--c-paper);
+    box-shadow: 0 0 0 6px rgba(238, 235, 227, 0.18);
     opacity: 0;
   }
   :global(html.motion-ready) .track-pulse {
@@ -279,18 +283,18 @@ const max = Math.max(...rows.map((p) => p.effect!.beforeHours));
     width: 12px;
     height: 12px;
     background: var(--c-ink);
-    border: 2px solid var(--c-signal);
+    border: 2px solid var(--c-paper);
     transition: background-color 0.3s;
   }
   .pstep.is-done .pnode,
   :global(html:not(.motion-ready)) .pnode {
-    background: var(--c-signal);
+    background: var(--c-paper);
   }
   .pstep-meta {
     color: #b9b6ad;
   }
   .pstep-n {
-    color: var(--c-signal-on-ink);
+    color: var(--c-paper);
   }
   .pstep-title {
     font-size: 1.2rem;

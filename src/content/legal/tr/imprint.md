@@ -7,7 +7,7 @@ updated: 2026-12-01
 [Ad Soyad]<br>
 [Varsa işletme adı]<br>
 [Sokak ve numara]<br>
-[Posta kodu] Pforzheim<br>
+[Posta kodu Şehir]<br>
 Almanya
 
 ## İletişim

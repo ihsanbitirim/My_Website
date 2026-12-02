@@ -1,7 +1,7 @@
 /**
  * Scroll-driven motion (loaded lazily, never with prefers-reduced-motion).
- * Each section has its own entrance language — lines draw, numbers count, bars fill,
- * the drawing morphs — instead of one generic fade-in.
+ * Rules: motion must have a job (explain, show progress, give feedback), only one
+ * thing moves per screen, and copy/actions are visible the moment they arrive.
  */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,19 +10,9 @@ import { SHAPES, SEGMENTS, type Segment } from '../lib/shapes';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const EASE = 'expo.out';
 const vh = () => window.innerHeight;
 /** Elements already on screen at start-up are left alone (no flash of hidden content). */
 const inView = (el: Element) => el.getBoundingClientRect().top < vh() * 0.92;
-
-function reveal(targets: Element[] | NodeListOf<Element>, from: gsap.TweenVars, to: gsap.TweenVars = {}, trigger?: Element) {
-  const list = [...targets].filter((el) => !inView(el));
-  if (!list.length) return;
-  gsap.fromTo(list, from, {
-    ...to,
-    scrollTrigger: { trigger: trigger ?? list[0], start: 'top 88%', once: true },
-  });
-}
 
 function setupLenis(): Lenis | null {
   if (!matchMedia('(pointer: fine)').matches) return null;
@@ -137,107 +127,23 @@ function setupProcess(): void {
   });
 }
 
-function countUp(el: HTMLElement): void {
-  const data = JSON.parse(el.dataset.metric || '{}') as { v: number; o: Intl.NumberFormatOptions; x: boolean; l: string };
-  const fmt = new Intl.NumberFormat(data.l, data.o);
-  const final = el.textContent;
-  const state = { v: 0 };
-  gsap.to(state, {
-    v: data.v,
-    duration: 1.6,
-    ease: 'power3.out',
-    onUpdate: () => {
-      const s = fmt.format(state.v).replace('-', '−');
-      el.textContent = data.x ? `${s}×` : s;
-    },
-    onComplete: () => {
-      el.textContent = final;
-    },
-  });
-}
-
 export function initMotion(): void {
   const root = document.documentElement;
   setupLenis();
   root.classList.add('motion-ready');
 
-  // Section rulers: drawn like a measuring tape.
-  reveal(document.querySelectorAll('[data-rule]'), { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: EASE });
-
-  // Apps: cards are "scanned" in from top to bottom.
-  const appCards = document.querySelectorAll('.apps-grid [data-card]');
-  reveal(appCards, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut', stagger: 0.12 });
-
-  // Catalog / related / automation service cards: quick staggered settle.
-  document.querySelectorAll<HTMLElement>('.cat-grid, .auto-grid, .d-related-grid').forEach((grid) =>
-    reveal(grid.querySelectorAll('[data-card]'), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: EASE, stagger: 0.06 }, grid),
-  );
-
-  // Web: the data sheet populates cell by cell.
-  const spec = document.querySelector('[data-spec]');
-  if (spec && !inView(spec)) {
-    gsap.fromTo(
-      spec.querySelectorAll('tbody td, tbody th, thead th'),
-      { opacity: 0 },
-      { opacity: 1, duration: 0.35, stagger: { each: 0.018 }, ease: 'none', scrollTrigger: { trigger: spec, start: 'top 80%', once: true } },
-    );
-  }
-
-  // Portfolio: screenshots drift inside their browser frames.
-  document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((img) => {
-    gsap.fromTo(
-      img,
-      { yPercent: -6.5 },
-      { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.closest('[data-parallax-frame]'), start: 'top bottom', end: 'bottom top', scrub: true } },
-    );
-  });
-
-  // Automation: bars measure, then the saving counts down.
+  // Motion budget: every animation has a job, and content is never hidden on arrival.
+  // 1) Morph — explains the three disciplines as one method (scroll-scrubbed).
+  setupMorph();
+  // 2) Process track — shows where you are in a project as you read the steps.
+  setupProcess();
+  // 3) Before/after bars — make the measured reduction visible. Text and numbers
+  //    are static; only the bars grow, once, when the row comes into view.
   document.querySelectorAll<HTMLElement>('[data-proto]').forEach((row) => {
     if (inView(row)) return;
-    const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%', once: true } });
-    tl.fromTo(row.querySelector('.bar--before'), { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'power2.out' })
-      .fromTo(row.querySelector('.bar--after'), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'power2.out' }, '-=0.3')
-      .fromTo(row.querySelector('.proto-saving'), { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.6, ease: EASE }, '-=0.2');
+    const bars = row.querySelectorAll('.bar');
+    gsap.fromTo(bars, { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power2.out', stagger: 0.25, scrollTrigger: { trigger: row, start: 'top 85%', once: true } });
   });
-
-  setupMorph();
-  setupProcess();
-
-  // More: index rows are revealed left-to-right like a plotter.
-  document.querySelectorAll<HTMLElement>('.index').forEach((list) =>
-    reveal(
-      list.querySelectorAll('[data-row]'),
-      { clipPath: 'inset(0% 100% 0% 0%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.inOut', stagger: 0.1 },
-      list,
-    ),
-  );
-
-  // Case studies: numbers are measured, not stated.
-  document.querySelectorAll<HTMLElement>('[data-metric]').forEach((el) => {
-    if (inView(el)) return;
-    ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => countUp(el) });
-  });
-
-  // About: the monogram is drawn with a pen.
-  const mono = document.querySelector<SVGSVGElement>('[data-draw]');
-  if (mono && !inView(mono)) {
-    const shapes = [...mono.querySelectorAll<SVGGeometryElement>('rect, circle, path')];
-    shapes.forEach((s) => {
-      const len = s.getTotalLength();
-      s.style.strokeDasharray = `${len}`;
-      s.style.strokeDashoffset = `${len}`;
-    });
-    gsap.to(shapes, {
-      strokeDashoffset: 0,
-      duration: 1.6,
-      ease: 'power2.inOut',
-      stagger: 0.08,
-      scrollTrigger: { trigger: mono, start: 'top 80%', once: true },
-      onComplete: () => shapes.forEach((s) => (s.style.strokeDasharray = '')),
-    });
-  }
 
   // Recalculate after fonts settle (layout shifts change trigger positions).
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

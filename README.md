@@ -135,6 +135,12 @@ Ad veya renk değiştikten sonra favicon, manifest ve OG görsellerini yeniden �
 npm run assets
 ```
 
+## Tasarruf hesaplayıcı
+
+Otomasyon bölümündeki hesaplayıcının varsayımları `src/lib/calc.ts` içinde (`share` = otomatikleştirilebilir pay,
+`weeks` = yıllık çalışma haftası, kaydırıcı aralıkları). Amortisman hesabı `products.json` içindeki
+`workflow-automation` ürününün başlangıç fiyatını kullanır. Metinler çeviri dosyalarında `calc` altında.
+
 ## İletişim formu ve randevu
 
 - **Formspree:** formspree.io'da form oluştur, endpoint'i (`https://formspree.io/f/xxxxxx`) `site.config.ts → contact.formEndpoint`'e yaz.

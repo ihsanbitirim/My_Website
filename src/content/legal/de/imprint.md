@@ -7,7 +7,7 @@ updated: 2026-12-01
 [Vorname Nachname]<br>
 [Unternehmensbezeichnung, falls vorhanden]<br>
 [Straße Hausnummer]<br>
-[PLZ] Pforzheim<br>
+[PLZ Ort]<br>
 Deutschland
 
 ## Kontakt

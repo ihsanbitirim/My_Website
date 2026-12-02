@@ -5,28 +5,7 @@ import { pagePath } from '../i18n/routes';
 import { products, productPath, type Product } from './products';
 
 const abs = (p: string) => new URL(p, site.url + '/').toString();
-export const PERSON_ID = `${site.url}/#person`;
 export const ORG_ID = `${site.url}/#business`;
-
-export function personLd(lang: Locale) {
-  const d = getDict(lang);
-  return {
-    '@type': 'Person',
-    '@id': PERSON_ID,
-    name: ownerName(lang),
-    jobTitle: d.about.facts[0].value,
-    url: abs(`/${lang}/`),
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: site.owner.city,
-      addressRegion: site.owner.region,
-      addressCountry: site.owner.country,
-    },
-    knowsLanguage: ['de', 'en', 'tr'],
-    knowsAbout: ['ADAS', 'Software engineering', 'Web development', 'Process automation', 'Artificial intelligence'],
-    sameAs: site.social.map((s) => s.url),
-  };
-}
 
 export function businessLd(lang: Locale) {
   const d = getDict(lang);
@@ -37,17 +16,9 @@ export function businessLd(lang: Locale) {
     name: site.name,
     url: abs(`/${lang}/`),
     description: interpolate(d.meta.home.description, vars),
-    founder: { '@id': PERSON_ID },
     email: site.contact.email,
     image: abs(`/og/og-${lang}.png`),
     logo: abs('/icon-512.png'),
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: site.owner.city,
-      addressRegion: site.owner.region,
-      addressCountry: site.owner.country,
-    },
-    geo: { '@type': 'GeoCoordinates', latitude: site.owner.geo.lat, longitude: site.owner.geo.lng },
     areaServed: [{ '@type': 'Country', name: 'Germany' }, { '@type': 'Country', name: 'Austria' }, { '@type': 'Country', name: 'Switzerland' }],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -126,7 +97,7 @@ export function productLd(p: Product, lang: Locale) {
       applicationCategory: APP_CATEGORY[p.id] ?? 'UtilitiesApplication',
       operatingSystem: os,
       image: p.media ? abs(p.media.icon) : undefined,
-      author: { '@id': PERSON_ID },
+      publisher: { '@id': ORG_ID },
       offers: offerFor(p),
     };
   }

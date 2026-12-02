@@ -1,12 +1,12 @@
 {
   "meta": {
     "home": {
-      "title": "{name} · Uygulamalar, web siteleri ve otomasyon — {owner}",
-      "description": "Pforzheim'da ADAS mühendisi olarak çalışan {owner}; reklamsız uygulamalar, işletmeler için hızlı web siteleri ve KOBİ'lere yönelik süreç otomasyonu geliştiriyor."
+      "title": "{name} · Web sitesi, süreç otomasyonu ve uygulamalar",
+      "description": "Talep getiren bir web sitesi yaptırın, tekrarlayan ofis işlerini otomatikleştirin ya da reklamsız uygulamalar kullanın — mühendis titizliğiyle. Ücretsiz ön görüşme."
     },
     "catalog": {
       "title": "Tüm uygulamalar ve hizmetler · {name}",
-      "description": "{owner} tarafından geliştirilen uygulamalar, web siteleri, otomasyon, yapay zekâ asistanları, atölyeler ve dijital ürünler — kategoriye ve duruma göre filtrelenebilir."
+      "description": "Uygulamalar, web siteleri, otomasyon, yapay zekâ asistanları, atölyeler ve dijital ürünler — kategoriye ve duruma göre filtrelenebilir."
     },
     "imprint": {
       "title": "Künye (Impressum) · {name}",
@@ -21,7 +21,7 @@
       "description": "Talebiniz bana ulaştı. 24 saat içinde dönüş yapacağım."
     },
     "app": {
-      "title": "{product} — {owner} uygulaması · {name}",
+      "title": "{product} — uygulama · {name}",
       "description": "{product}: {tagline}"
     },
     "service": {
@@ -47,7 +47,6 @@
     "web": "Web siteleri",
     "automation": "Otomasyon",
     "catalog": "Katalog",
-    "about": "Hakkımda",
     "contact": "İletişim",
     "cta": "Proje başlat"
   },
@@ -57,13 +56,14 @@
     "dismiss": "Bildirimi kapat"
   },
   "hero": {
-    "eyebrow": "ADAS geliştirme mühendisi · Pforzheim",
     "title": [
       "Uygulamalar, web siteleri",
       "ve otomasyon —",
       "mühendis titizliğiyle."
     ],
-    "lead": "Gündüzleri sürücü destek sistemleri geliştiriyorum. Bunun yanında yapay zekâyla günlük hayat için uygulamalar, serbest çalışanlar ve şirketler için web siteleri, KOBİ'ler için otomasyonlar kuruyorum — hepsini aynı standartla: net gereksinimler, temiz mimari ve sağlam çalışana kadar test.",
+    "lead": "Serbest çalışanlar, küçük ve orta ölçekli işletmeler ve günlük hayatı için iyi bir araç arayan herkes için: talep getiren web siteleri, her hafta saatler kazandıran otomasyonlar ve reklamsız uygulamalar.",
+    "ctaPrimary": "Ücretsiz ön görüşme",
+    "ctaSecondary": "Kazancınızı hesaplayın",
     "routesLabel": "Nereden başlayalım?",
     "routes": {
       "apps": {
@@ -81,18 +81,12 @@
         "audience": "KOBİ'ler için",
         "desc": "Rutin işlere giden saatleri geri kazanın."
       }
-    },
-    "statusLabel": "Durum",
-    "status": "Ocak 2027'den itibaren yeni projelere açığım",
-    "locationLabel": "Konum",
-    "timeLabel": "Yerel saat",
-    "scroll": "Kaydırmaya devam et",
-    "coords": "{lat}° K, {lng}° D"
+    }
   },
   "morph": {
     "kicker": "Sinyal yolu",
     "title": "Üç disiplin. Tek yöntem.",
-    "intro": "Uygulama, web sitesi ya da otomasyon fark etmez: Araç yazılımı geliştirir gibi çalışıyorum — önce ölç, sonra inşa et, sonra doğrula.",
+    "intro": "Uygulama, web sitesi ya da otomasyon fark etmez: önce ölç, sonra inşa et, sonra doğrula.",
     "steps": [
       {
         "label": "App",
@@ -135,7 +129,7 @@
   "web": {
     "kicker": "Web siteleri",
     "title": "Web siteniz. Hızlı, net, bulunabilir.",
-    "intro": "Teknikle uğraşmadan internette güçlü bir izlenim bırakmak isteyen serbest çalışanlar, bağımsız profesyoneller ve işletmeler için. Başlangıç için sabit fiyatlı paketler, ötesi için size özel çözümler.",
+    "intro": "Teknikle uğraşmadan web sitesi yaptırmak mı istiyorsunuz? Serbest çalışanlar ve işletmeler için: başlangıç için sabit fiyatlı paketler, ötesi için size özel çözümler.",
     "packagesTitle": "Paket karşılaştırması",
     "packagesCaption": "Web sitesi paketleri: kapsam, teslim süresi ve fiyat karşılaştırması",
     "specs": {
@@ -175,7 +169,7 @@
     "savingValue": "Haftada −{value} sa",
     "servicesTitle": "Neleri otomatikleştiriyorum",
     "processTitle": "Bir proje nasıl ilerler",
-    "processIntro": "Otomotiv mühendisliğindeki V-modelinden esinlendi: Her adım, doğrulanabilir bir sonuçla biter.",
+    "processIntro": "Her adım doğrulanabilir bir sonuçla biter — projenizin nerede olduğunu her an bilirsiniz.",
     "process": [
       {
         "title": "Süreç analizi",
@@ -205,6 +199,24 @@
     ],
     "toolsTitle": "Zaten kullandığınız araçlarla çalışıyorum, örneğin:"
   },
+  "calc": {
+    "title": "Otomasyon size ne kazandırır?",
+    "intro": "Üç bilgi, bir tahmin. Varsayım: Tipik bir rutin işin yaklaşık %80'i otomatikleştirilebilir; yılda 46 çalışma haftası üzerinden hesaplanır.",
+    "hours": "Bu işe haftada harcanan saat",
+    "people": "Bu işi yapan kişi sayısı",
+    "rate": "Saatlik iç maliyet",
+    "resultTitle": "Tahmininiz",
+    "yearHours": "Yılda kazanılan zaman",
+    "yearMoney": "Yıllık karşılığı",
+    "payback": "{price}'dan başlayan bir proje kendini şu sürede amorti eder:",
+    "weeks": "{value} hafta",
+    "weeksOne": "1 hafta",
+    "hoursValue": "{value} sa",
+    "rateValue": "{value} / sa",
+    "note": "Bağlayıcı olmayan bir tahmin — gerçek rakamlarınızı ücretsiz süreç analizinde birlikte çıkarırız.",
+    "cta": "Bu sonuçla talep gönder",
+    "prefill": "Kazanç hesaplayıcı: haftada {hours} sa × {people} kişi × {rate} → yılda yaklaşık {yearHours} ya da {yearMoney}. Bu bizde otomatikleştirilebilir mi?"
+  },
   "more": {
     "kicker": "Diğer hizmetler",
     "title": "Asistanlar, atölyeler, şablonlar.",
@@ -219,54 +231,6 @@
     "result": "Sonuç",
     "example": "Örnek proje"
   },
-  "about": {
-    "kicker": "Hakkımda",
-    "title": "Önce mühendis.",
-    "text": [
-      "Ben {owner}; Pforzheim'da yaşayan, sürücü destek sistemleri (ADAS) alanında çalışan bir geliştirme mühendisiyim. İşimde, araç içi yazılımın sensör verileri gürültülü olsa bile doğru karar vermesini sağlıyorum. Orada „çoğu zaman çalışıyor“ diye bir seçenek yok.",
-      "Bu çalışma biçimini her projeye taşıyorum: Kod yazmadan önce gereksinimleri netleştirmek. Sezgi yerine ölçülebilir hedefler. Ve anlayabileceğiniz, kendi başınıza işletebileceğiniz çözümler.",
-      "Yapay zekâyı bir bahane olarak değil, bir araç olarak kullanıyorum. Beni hızlandırıyor — kalitenin sorumluluğu ise bende kalıyor."
-    ],
-    "principlesTitle": "İlkeler",
-    "principles": [
-      {
-        "title": "Önce gereksinim, sonra kod",
-        "text": "Önce neye ihtiyaç olduğunu anla. Sonra inşa et."
-      },
-      {
-        "title": "Sağlam olana kadar test",
-        "text": "Her çözüm gerçek verilerle ve hata senaryolarıyla sınanır."
-      },
-      {
-        "title": "Bağımlılık yok",
-        "text": "Belgelenmiş, devredilebilir ve standart araçlar üzerine kurulu."
-      }
-    ],
-    "factsTitle": "Kısa profil",
-    "facts": [
-      {
-        "label": "Meslek",
-        "value": "ADAS geliştirme mühendisi"
-      },
-      {
-        "label": "Uzmanlık",
-        "value": "Sürücü destek sistemlerinde seri geliştirme"
-      },
-      {
-        "label": "Konum",
-        "value": "Pforzheim, Baden-Württemberg"
-      },
-      {
-        "label": "Diller",
-        "value": "Almanca, İngilizce, Türkçe"
-      },
-      {
-        "label": "Çalışma şekli",
-        "value": "Uzaktan ya da Karlsruhe–Stuttgart arasında yerinde"
-      }
-    ],
-    "portraitAlt": "{owner} portresi"
-  },
   "faq": {
     "kicker": "SSS",
     "title": "Sık sorulan sorular",
@@ -280,8 +244,8 @@
         "a": "Starter web sitesi genellikle iki hafta içinde yayında olur, Business sitesi dört ila altı haftada. İlk otomasyon çoğunlukla iki üç hafta sonra test modunda çalışır."
       },
       {
-        "q": "Tam zamanlı mühendis olarak çalışıyorsunuz — bu ne kadar güvenilir?",
-        "a": "Bilinçli olarak aynı anda yalnızca birkaç proje alıyor ve bunlar için sabit zaman dilimleri ayırıyorum. Taleplere iş günlerinde 24 saat içinde yanıt veriyorum; akşam saatlerinde görüşme de mümkün."
+        "q": "Ne kadar hızlı yanıt alırım?",
+        "a": "İş günlerinde 24 saat içinde. Her projeye gereken özeni gösterebilmek için bilinçli olarak aynı anda yalnızca birkaç proje alıyorum. Akşam saatlerinde görüşme de mümkün."
       },
       {
         "q": "DSGVO/GDPR'a uygun mu?",
@@ -361,12 +325,10 @@
   "footer": {
     "titleBlock": "Antet",
     "project": "Proje",
-    "owner": "Sorumlu",
-    "location": "Konum",
     "scale": "Ölçek",
     "revision": "Revizyon",
     "language": "Dil",
-    "tagline": "Pforzheim'da yapıldı — takip yok, çerez yok.",
+    "tagline": "Takip yok. Çerez yok. Hızlı açılır.",
     "rights": "Tüm hakları saklıdır.",
     "navTitle": "Sayfalar",
     "legalTitle": "Yasal",

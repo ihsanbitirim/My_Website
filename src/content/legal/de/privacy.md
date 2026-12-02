@@ -4,7 +4,7 @@ updated: 2026-12-01
 
 ## 1. Verantwortlicher
 
-[Vorname Nachname], [Straße Hausnummer], [PLZ] Pforzheim, Deutschland<br>
+[Vorname Nachname], [Straße Hausnummer], [PLZ Ort], Deutschland<br>
 E-Mail: [hallo@kalibra.de]
 
 ## 2. Das Wichtigste in Kürze

@@ -61,7 +61,7 @@ writeFileSync(
   join(pub, 'site.webmanifest'),
   JSON.stringify(
     {
-      name: `${site.name} — ${site.owner.name}`,
+      name: site.name,
       short_name: site.name,
       start_url: '/',
       display: 'browser',
@@ -93,7 +93,7 @@ for (const lang of LOCALES) {
       const a = Math.sin(x * 0.012 + y * 0.008) * 1.4 + Math.cos(y * 0.015) * 0.8;
       const hot = Math.hypot(x - 1010, y - 300) < 120;
       const len = hot ? 11 : 6;
-      lines += `<line x1="${x - Math.cos(a) * len}" y1="${y - Math.sin(a) * len}" x2="${x + Math.cos(a) * len}" y2="${y + Math.sin(a) * len}" stroke="${hot ? C.signal : C.ink}" stroke-opacity="${hot ? 0.9 : 0.22}" stroke-width="${hot ? 2 : 1.2}" stroke-linecap="round"/>`;
+      lines += `<line x1="${x - Math.cos(a) * len}" y1="${y - Math.sin(a) * len}" x2="${x + Math.cos(a) * len}" y2="${y + Math.sin(a) * len}" stroke="${C.ink}" stroke-opacity="${hot ? 0.85 : 0.22}" stroke-width="${hot ? 2 : 1.2}" stroke-linecap="round"/>`;
     }
   }
   await page.setContent(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
@@ -107,7 +107,7 @@ for (const lang of LOCALES) {
     .ruler{position:absolute;left:64px;right:64px;top:64px;border-top:1.5px solid ${C.ink}}
     .ruler span{position:absolute;top:0;width:1.5px;background:${C.ink}}
     .meta{position:absolute;left:64px;top:84px;font-family:M;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:${C.graphite}}
-    .meta b{color:${C.signalInk};font-weight:400;margin-right:18px}
+    .meta b{color:${C.mute};font-weight:400;margin-right:18px}
     h1{position:absolute;left:64px;top:150px;width:780px;font-size:66px;line-height:.98;font-weight:660;font-stretch:108%;letter-spacing:-.035em}
     .brand{position:absolute;left:64px;bottom:56px;display:flex;align-items:center;gap:16px;font-weight:740;font-stretch:120%;font-size:40px;letter-spacing:-.02em}
     .brand i{display:block;width:44px;height:44px}
@@ -117,10 +117,10 @@ for (const lang of LOCALES) {
   </style></head><body>
     <svg class="f" viewBox="0 0 1200 630">${lines}</svg>
     <div class="ruler">${ticks}</div>
-    <p class="meta"><b>§00</b>${site.owner.name} — ${d.hero.eyebrow}</p>
+    <p class="meta"><b>§00</b>${d.nav.apps} · ${d.nav.web} · ${d.nav.automation}</p>
     <h1>${title}</h1>
     <div class="brand"><i>${mark(44)}</i>${site.name}</div>
-    <div class="tb"><div><small>${d.footer.location}</small>${site.owner.city}, ${site.owner.country}</div><div><small>${d.footer.scale}</small>1:1</div></div>
+    <div class="tb"><div><small>${d.footer.project}</small>${site.name}</div><div><small>${d.footer.scale}</small>1:1</div></div>
   </body></html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(pub, 'og', `og-${lang}.png`) });

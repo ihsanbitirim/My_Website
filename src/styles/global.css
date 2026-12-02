@@ -211,11 +211,11 @@ p {
   margin-bottom: clamp(20px, 2.4vw, 36px);
 }
 .sec-index {
-  color: var(--c-signal-ink);
+  color: var(--c-graphite);
   font-weight: 500;
 }
 .on-ink .sec-index {
-  color: var(--c-signal-on-ink);
+  color: #b9b6ad;
 }
 .sec-title {
   font-size: var(--fs-h2);

@@ -7,7 +7,7 @@ updated: 2026-12-01
 [First name Last name]<br>
 [Business name, if any]<br>
 [Street and number]<br>
-[Postcode] Pforzheim<br>
+[Postcode Town]<br>
 Germany
 
 ## Contact

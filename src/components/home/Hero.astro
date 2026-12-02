@@ -1,24 +1,20 @@
 ---
-import { site, type Locale } from '../../config/site.config';
-import { createI18n, localeInfo } from '../../i18n';
+import type { Locale } from '../../config/site.config';
+import { createI18n } from '../../i18n';
 import { sectionPath } from '../../i18n/routes';
-import { formatNumber } from '../../lib/format';
-import { byCategory } from '../../lib/products';
 import Arrow from '../ui/Arrow.astro';
 
 interface Props {
   lang: Locale;
 }
 const { lang } = Astro.props;
-const { d, f } = createI18n(lang);
+const { d } = createI18n(lang);
 const h = d.hero;
-const coord = (v: number) => formatNumber(v, lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const { lat, lng } = site.owner.geo;
 
 const routes = [
-  { key: 'apps', href: sectionPath(lang, 'apps'), mode: 'radial', count: byCategory('apps').length, ...h.routes.apps },
-  { key: 'web', href: sectionPath(lang, 'web'), mode: 'grid', count: byCategory('web').length, ...h.routes.web },
-  { key: 'automation', href: sectionPath(lang, 'automation'), mode: 'flow', count: byCategory('automation').length, ...h.routes.automation },
+  { key: 'apps', href: sectionPath(lang, 'apps'), mode: 'radial', ...h.routes.apps },
+  { key: 'web', href: sectionPath(lang, 'web'), mode: 'grid', ...h.routes.web },
+  { key: 'automation', href: sectionPath(lang, 'automation'), mode: 'flow', ...h.routes.automation },
 ] as const;
 ---
 
@@ -27,36 +23,30 @@ const routes = [
     {Array.from({ length: 12 }, () => <span />)}
   </div>
   <div class="wrap hero-inner">
-    <dl class="hero-meta mono">
-      <div class="hm">
-        <dt>{h.statusLabel}</dt>
-        <dd><span class="status status--live">{h.status}</span></dd>
-      </div>
-      <div class="hm">
-        <dt>{h.locationLabel}</dt>
-        <dd>{site.owner.city} · {f(h.coords, { lat: coord(lat), lng: coord(lng) })}</dd>
-      </div>
-      <div class="hm hm-time">
-        <dt>{h.timeLabel}</dt>
-        <dd><time data-clock data-lang={localeInfo(lang).intl}>Europe/Berlin</time></dd>
-      </div>
-    </dl>
-
-    <p class="hero-eyebrow mono"><span class="eb-owner">{f('{owner}')}</span> — {h.eyebrow}</p>
-
     <h1 class="hero-title" id="hero-title">
       {h.title.map((line, i) => <span class:list={['line', `l${i + 1}`]}>{line} </span>)}
     </h1>
 
     <div class="hero-dim" aria-hidden="true">
       <svg viewBox="0 0 1000 24" preserveAspectRatio="none" class="dim-svg">
-        <path d="M1 2v20M999 2v20" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></path>
-        <path class="dim-line" d="M1 12H999" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+        <path d="M1 2v20M999 2v20M1 12H999" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></path>
       </svg>
       <span class="dim-label mono">1 : 1</span>
     </div>
 
-    <p class="hero-lead lead">{h.lead}</p>
+    <div class="hero-copy">
+      <p class="hero-lead lead">{h.lead}</p>
+      <div class="hero-ctas">
+        <a class="btn btn--signal" href={sectionPath(lang, 'contact')} data-magnetic>
+          {h.ctaPrimary}
+          <Arrow size={15} />
+        </a>
+        <a class="link" href={sectionPath(lang, 'calculator')}>
+          {h.ctaSecondary}
+          <Arrow size={14} dir="down" />
+        </a>
+      </div>
+    </div>
 
     <nav class="routes" aria-labelledby="routes-label">
       <p id="routes-label" class="routes-label mono">{h.routesLabel}</p>
@@ -64,7 +54,7 @@ const routes = [
         {
           routes.map((r, i) => (
             <li>
-              <a class="route" href={r.href} data-route={r.key} data-field-preview={r.mode} style={`--i:${i}`}>
+              <a class="route" href={r.href} data-route={r.key} data-field-preview={r.mode}>
                 <span class="route-idx mono">0{i + 1}</span>
                 <span class="route-text">
                   <span class="route-title">{r.title}</span>
@@ -88,7 +78,7 @@ const routes = [
 <style>
   .hero {
     position: relative;
-    padding-top: clamp(16px, 2.4vw, 32px);
+    padding-top: clamp(40px, 9vh, 120px);
     padding-bottom: clamp(48px, 6vw, 96px);
   }
   .hero-guides {
@@ -114,50 +104,6 @@ const routes = [
     column-gap: var(--gap);
     align-content: start;
   }
-  .hero-meta {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--gap);
-    margin: 0 0 clamp(28px, 4.5vh, 64px);
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--c-line);
-  }
-  .hm {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-  .hm dt {
-    color: var(--c-mute);
-  }
-  .hm dd {
-    margin: 0;
-    color: var(--c-ink);
-  }
-  .hm .status {
-    white-space: normal;
-    align-items: baseline;
-  }
-  .hm .status::before {
-    transform: translateY(-1px);
-    animation: led 2.4s ease-in-out infinite;
-  }
-  @keyframes led {
-    50% {
-      opacity: 0.35;
-    }
-  }
-  .hero-eyebrow {
-    grid-column: 1 / -1;
-    color: var(--c-graphite);
-    margin-bottom: clamp(12px, 1.4vw, 20px);
-  }
-  .eb-owner {
-    color: var(--c-ink);
-    font-weight: 500;
-  }
   .hero-title {
     grid-column: 1 / -1;
     font-size: clamp(2.45rem, 0.5rem + 5.15vw, 6.6rem);
@@ -182,7 +128,7 @@ const routes = [
     grid-column: 3 / -1;
     position: relative;
     margin-top: clamp(14px, 1.6vw, 24px);
-    color: var(--c-signal);
+    color: var(--c-mute);
     height: 24px;
   }
   .dim-svg {
@@ -196,19 +142,38 @@ const routes = [
     transform: translate(-50%, -50%);
     padding: 0 10px;
     background: var(--c-paper);
-    color: var(--c-signal-ink);
+    color: var(--c-graphite);
   }
-  .hero-lead {
+  .hero-copy {
     grid-column: 1 / span 5;
     margin-top: clamp(28px, 3.4vw, 52px);
+    display: grid;
+    gap: 28px;
+    align-content: start;
+  }
+  .hero-lead {
     color: var(--c-graphite);
     font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem);
   }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+  }
 
   /* ── Routes: three entry tracks ── */
+  /* Foreground layer: an opaque surface over the moving field, so the
+     next steps are never visually competing with the background. */
   .routes {
     grid-column: 7 / -1;
     margin-top: clamp(28px, 3.4vw, 52px);
+    position: relative;
+    z-index: 2;
+    padding: 14px 16px 4px;
+    background: var(--c-paper);
+    border: 1px solid var(--c-ink);
+    box-shadow: 8px 8px 0 -1px var(--c-paper-deep), 8px 8px 0 0 var(--c-ink);
   }
   .routes-label {
     color: var(--c-mute);
@@ -218,6 +183,9 @@ const routes = [
     margin: 0;
     padding: 0;
     border-top: 1px solid var(--c-ink);
+  }
+  .routes-list li:last-child .route {
+    border-bottom: 0;
   }
   .route {
     position: relative;
@@ -256,12 +224,12 @@ const routes = [
   .route-idx {
     align-self: start;
     padding: 0.55em 0 0 4px;
-    color: var(--c-signal-ink);
+    color: var(--c-mute);
     font-weight: 500;
   }
   .route:hover .route-idx,
   .route:focus-visible .route-idx {
-    color: var(--c-signal-on-ink);
+    color: #b9b6ad;
   }
   .route-text {
     display: grid;
@@ -306,54 +274,23 @@ const routes = [
     transform: translateX(6px);
     color: var(--c-signal);
   }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .dim-line {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: dim-grow 1.4s var(--ease-settle) 0.15s both;
-    }
-    .dim-label {
-      animation: fade-in 0.6s ease 0.9s both;
-    }
-    .route {
-      animation: route-in 0.9s var(--ease-out) both;
-      animation-delay: calc(0.3s + var(--i) * 0.09s);
-    }
+  /* Primary action sits in the foreground layer: the only elevated button. */
+  .hero-ctas .btn--signal {
+    box-shadow: 4px 4px 0 var(--c-ink);
   }
-  @keyframes dim-grow {
-    from {
-      transform: scaleX(0);
-    }
-  }
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes route-in {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
+  .hero-ctas .btn--signal:hover {
+    box-shadow: 2px 2px 0 var(--c-ink);
   }
 
   @media (max-width: 1099px) {
-    .hero-lead {
-      grid-column: 1 / span 8;
+    .hero-copy {
+      grid-column: 1 / span 9;
     }
     .routes {
       grid-column: 1 / -1;
     }
   }
   @media (max-width: 720px) {
-    .hero-meta {
-      grid-template-columns: 1fr 1fr;
-      row-gap: 14px;
-    }
-    .hero-meta .hm:first-child {
-      grid-column: 1 / -1;
-    }
     .hero-title {
       font-stretch: 96%;
       letter-spacing: -0.035em;
@@ -365,8 +302,12 @@ const routes = [
     .hero-dim {
       grid-column: 1 / -1;
     }
-    .hero-lead {
+    .hero-copy {
       grid-column: 1 / -1;
+    }
+    .routes {
+      box-shadow: 5px 5px 0 -1px var(--c-paper-deep), 5px 5px 0 0 var(--c-ink);
+      padding-inline: 12px;
     }
     .hero-guides {
       display: none;

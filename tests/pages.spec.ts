@@ -70,7 +70,8 @@ test('structured data is valid JSON with the expected types', async ({ page }) =
     return JSON.stringify(all);
   };
   const home = await types('/de/');
-  for (const t of ['Person', 'ProfessionalService', 'WebSite', 'FAQPage']) expect(home).toContain(`"@type":"${t}"`);
+  for (const t of ['ProfessionalService', 'WebSite', 'FAQPage']) expect(home).toContain(`"@type":"${t}"`);
+  expect(home).not.toContain('"@type":"Person"');
   expect(await types('/en/apps/quittr/')).toContain('"@type":"MobileApplication"');
   expect(await types('/tr/hizmetler/reporting/')).toContain('"@type":"Service"');
   expect(await types('/de/katalog/')).toContain('"@type":"BreadcrumbList"');

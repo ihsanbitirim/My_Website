@@ -9,7 +9,7 @@ interface Props {
   alternates: Record<Locale, string>;
 }
 const { lang } = Astro.props;
-const { d, f } = createI18n(lang);
+const { d } = createI18n(lang);
 const year = new Date().getFullYear();
 const revision = new Date().toISOString().slice(0, 10);
 
@@ -18,7 +18,6 @@ const pages = [
   { href: sectionPath(lang, 'web'), label: d.nav.web },
   { href: sectionPath(lang, 'automation'), label: d.nav.automation },
   { href: pagePath(lang, 'catalog'), label: d.nav.catalog },
-  { href: sectionPath(lang, 'about'), label: d.nav.about },
   { href: sectionPath(lang, 'faq'), label: d.faq.title },
 ];
 const legal = [
@@ -27,8 +26,6 @@ const legal = [
 ];
 const block = [
   { k: d.footer.project, v: site.name },
-  { k: d.footer.owner, v: f('{owner}') },
-  { k: d.footer.location, v: `${site.owner.city}, ${site.owner.country}` },
   { k: d.footer.scale, v: '1:1' },
   { k: d.footer.revision, v: revision },
   { k: d.footer.language, v: localeInfo(lang).label },
@@ -82,7 +79,7 @@ const block = [
     </dl>
 
     <div class="footer-bottom">
-      <p class="mono">© {site.since === year ? year : `${site.since}–${year}`} {f('{owner}')}. {d.footer.rights}</p>
+      <p class="mono">© {site.since === year ? year : `${site.since}–${year}`} {site.name}. {d.footer.rights}</p>
       <a class="mono to-top" href="#main">
         {d.footer.backToTop}
         <Arrow dir="up" size={12} />
@@ -153,7 +150,7 @@ const block = [
   }
   .titleblock {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     border: 1px solid rgba(238, 235, 227, 0.35);
     margin: 0;
   }
@@ -199,15 +196,6 @@ const block = [
     .footer-top {
       grid-template-columns: 1fr;
     }
-    .titleblock {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .tb-cell:nth-child(3) {
-      border-right: 0;
-    }
-    .tb-cell:nth-child(-n + 3) {
-      border-bottom: 1px solid rgba(238, 235, 227, 0.35);
-    }
   }
   @media (max-width: 560px) {
     .cols {
@@ -219,13 +207,10 @@ const block = [
     .titleblock {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .tb-cell:nth-child(3) {
-      border-right: 1px solid rgba(238, 235, 227, 0.35);
-    }
     .tb-cell:nth-child(2n) {
       border-right: 0;
     }
-    .tb-cell:nth-child(-n + 4) {
+    .tb-cell:nth-child(-n + 2) {
       border-bottom: 1px solid rgba(238, 235, 227, 0.35);
     }
   }

@@ -43,11 +43,11 @@ test.describe('with motion', () => {
       return n;
     });
     expect(painted).toBeGreaterThan(20);
-    // target lock snaps to a hovered button and shows its size
+    // target lock snaps to a hovered button — without any size label
     const cta = page.locator('.nav-cta');
     await cta.hover();
     await expect(page.locator('[data-cursor-lock]')).toHaveClass(/is-on/);
-    await expect(page.locator('[data-cursor-label]')).toHaveText(/^\d+×\d+$/);
+    await expect(page.locator('[data-cursor-lock]')).toHaveText('');
     // morph: scrolling through the signal path changes the drawing
     const before = await page.locator('[data-morph-lines] line').first().getAttribute('x1');
     await page.locator('.mstep[data-step="2"]').scrollIntoViewIfNeeded();

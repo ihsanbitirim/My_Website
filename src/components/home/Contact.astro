@@ -29,7 +29,7 @@ const thanksUrl = new URL(pagePath(lang, 'thanks'), site.url + '/').toString();
 <section class="section contact" id="contact" data-field="radial" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
     <div class="contact-head">
-      <SectionHead index="09" kicker={c.kicker} title={c.title} lead={c.intro} headingId="contact-title" />
+      <SectionHead index="08" kicker={c.kicker} title={c.title} lead={c.intro} headingId="contact-title" />
     </div>
 
     <form
@@ -186,7 +186,7 @@ const thanksUrl = new URL(pagePath(lang, 'thanks'), site.url + '/').toString();
     font-size: 0.98rem;
   }
   .req {
-    color: var(--c-signal-ink);
+    color: var(--c-ink);
   }
   .opt {
     font-weight: 400;
@@ -231,7 +231,7 @@ const thanksUrl = new URL(pagePath(lang, 'thanks'), site.url + '/').toString();
     background: var(--c-paper-deep);
   }
   .type-n {
-    color: var(--c-signal-ink);
+    color: var(--c-mute);
     font-weight: 400;
   }
   .type input:checked + label {
@@ -239,7 +239,7 @@ const thanksUrl = new URL(pagePath(lang, 'thanks'), site.url + '/').toString();
     color: var(--c-paper);
   }
   .type input:checked + label .type-n {
-    color: var(--c-signal-on-ink);
+    color: #b9b6ad;
   }
   .type input:focus-visible + label {
     outline: 3px solid var(--c-signal-ink);

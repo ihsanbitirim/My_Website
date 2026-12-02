@@ -5,15 +5,15 @@
  */
 import { initHeader } from './header';
 import { initLang } from './lang';
-import { initClock } from './clock';
 import { initFilters } from './filter';
 import { initForm } from './form';
+import { initCalc } from './calc';
 
 initHeader();
 initLang();
-initClock();
 initFilters();
 initForm();
+initCalc();
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;

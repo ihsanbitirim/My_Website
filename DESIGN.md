@@ -29,8 +29,7 @@ süreç) hitap edebiliyor ve hiçbir hazır AI şablonuna benzemiyor.
   bölümünde laminer akış. İmleç bir "mıknatıs" gibi çizgileri hizalar ve turuncuya boyar.
 - **Morph:** Pinned "Signalweg" bölümünde tek bir teknik çizim, scroll ile **telefon → tarayıcı → süreç
   grafiği**'ne dönüşür; ölçü çizgileri (71,5 mm · 1440 px · −5 h/Woche) eşlik eder.
-- **İmleç:** ADAS nesne tanıma kutusu — etkileşimli bir öğenin üzerine gelince köşe parantezleri öğeye
-  "kilitlenir" ve küçük bir etiket (LINK / BTN / CARD) gösterir.
+- **İmleç:** Nesne tanıma kutusu — etkileşimli bir öğenin üzerine gelince köşe parantezleri öğeye "kilitlenir" (etiket yok).
 - **Footer:** Teknik çizim anteti (Projekt, Maßstab 1:1, Revision = build tarihi).
 
 ## 3 · Brief
@@ -79,10 +78,34 @@ kayıttan önce DENIC/whois ile kontrol et):
 
 - **Hitap:** Almancada app bölümleri "du", işletme hizmetleri "Sie"; Türkçede app'ler "sen", hizmetler "siz".
   Hero ve giriş noktaları kişi eki gerektirmeyen ifadelerle yazıldı. Bu, kitle bazlı ton isteğinin karşılığı.
-- **Türkçe ad yazımı:** TR sayfalarda "İhsan Bitirim" (Türkçe büyük harf kurallarıyla tutarlı). Config'ten geri alınabilir.
 - **Dürüstlük:** Portfolyo "Konzeptstudie", vaka çalışmaları "Beispielprojekt" etiketli — kurgusal örnekler gerçek
   referans gibi sunulmuyor.
 - **Hareket bütçesi:** Ağır katman (GSAP + Lenis, ~50 KB gzip) yalnızca tarayıcı boştayken ve hareket tercihi
   açıksa yüklenir; dokunmatik cihazlarda imleç/manyetik efekt yok, alan 30 fps; görünmüyorsa durur.
 - **JS yokken:** Tüm içerik görünür, filtre saf CSS (`:has()`), SSS `<details>`, form doğal HTML POST,
   menü satır içi açılır, kök sayfa dil seçici olarak çalışır.
+
+## 8 · Revizyon 1 — kişisel bilgiler ve video prensipleri
+
+**Kaldırılanlar:** isim, meslek (ADAS / otomotiv atıfları), konum (Pforzheim), "Hakkımda" bölümü, hero'daki
+Status / Location / Time satırı, footer'daki "Verantwortlich / Ort" alanları, JSON-LD `Person`, OG görsellerindeki
+kişisel satırlar, imleçteki ölçü etiketi (W×H). Mühendislik vurgusu yalnızca başlıkta kaldı:
+"… mit Ingenieurspräzision gebaut / built with engineering precision / mühendis titizliğiyle".
+Not: Impressum'da ad ve adres yasal zorunluluk (§ 5 DDG) — orada yer tutucular kaldı.
+
+**Video:** Nate Herk, *"I Studied 10,000 AI Websites… Here's what I learned"* (YouTube, Kasım 2026). YouTube bu ortamdan
+erişilemediği için içerik, videoyu bölüm bölüm aktaran iki kaynaktan alındı (GitHub: pinklon/reasonpack#47,
+pinklon/ghostmesh-readers#148). Uygulananlar:
+
+| Prensip | Uygulama |
+|---|---|
+| **Ayna testi** — ilk ekran: kimin için, ne alırım, sonra ne yaparım? | Hero metni kitleyi ve sonucu söylüyor; altında birincil CTA (Kostenloses Erstgespräch), ikincil (Ersparnis berechnen) ve 3 giriş noktası — 1280×900'de hepsi ilk ekranda (testle doğrulanıyor). |
+| **Tek vurgu rengi = aksiyon** | Turuncu yalnızca birincil butonlarda, hover/odak durumlarında, imleç kilidinde ve logoda. Bölüm numaraları, ölçü çizgileri, süreç hattı, kart gölgeleri, form işaretleri, arka plan alanındaki imleç vurgusu nötr (mürekkep/grafit/kâğıt). |
+| **60-30-10** | ~60 % kâğıt zemin, ~30 % mürekkep yapı (metin, çizgiler, koyu bölüm, footer), ≤ 10 % turuncu. |
+| **Üç katman** | Arka plan: hareketli alan + kılavuz çizgiler · Orta: başlık ve içerik · Ön plan: giriş noktaları opak bir panelde (alanın üstünde, gölgeli) ve tek yükseltilmiş buton birincil CTA. Mobilde çakışma kontrolü ekran görüntüleriyle yapıldı. |
+| **Hareketin bir işi olmalı** | Kalanlar: arka plan alanı (bölüm türünü anlatır, giriş noktası hover'ında önizleme), morph (üç disiplini tek yöntem olarak açıklar), süreç hattı (proje ilerlemesini gösterir), önce/sonra çubukları (ölçülen azalmayı gösterir), filtre geri bildirimi. Kaldırılanlar: cetvel çizimi, kart tarama/belirme animasyonları, tablo hücre animasyonu, portfolyo parallax'ı, sayı sayma, hero giriş animasyonları, yanıp sönen LED. |
+| **Ekranda tek hareket** | Morph bölümündeyken arka plan alanının kayması durur (`data-field-still`); koyu otomasyon bölümünde alan zaten durur. |
+| **Kritik metin/aksiyon gelişte görünür** | Hiçbir içerik giriş animasyonuyla gizlenmiyor (testle doğrulanıyor). |
+| **Reduced motion** | Önceki gibi: hareket katmanı hiç yüklenmiyor. |
+| **İletişimden önce ücretsiz, işe yarar sonuç (IKEA etkisi)** | Otomasyon bölümüne **Ersparnis-Rechner**: 3 kaydırıcı → yıllık saat, € karşılığı, amortisman süresi. "Mit diesem Ergebnis anfragen" sonucu iletişim formuna aktarır (konu + mesaj ön doldurulur). JS yokken varsayılan sonuç görünür. |
+| **Arama niyetine uygun kelimeler** | DE "Website machen lassen" → "Website erstellen lassen"; meta başlık/açıklamalar "Website erstellen lassen", "Prozesse automatisieren" gibi aranan ifadelerle; EN/TR karşılıkları. |

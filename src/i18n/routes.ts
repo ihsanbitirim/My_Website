@@ -24,8 +24,8 @@ export const SECTIONS = {
   web: 'websites',
   automation: 'automation',
   more: 'more',
+  calculator: 'calculator',
   work: 'work',
-  about: 'about',
   faq: 'faq',
   contact: 'contact',
 } as const;
