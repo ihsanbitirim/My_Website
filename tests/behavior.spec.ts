@@ -48,10 +48,10 @@ test.describe('with motion', () => {
     await cta.hover();
     await expect(page.locator('[data-cursor-lock]')).toHaveClass(/is-on/);
     await expect(page.locator('[data-cursor-lock]')).toHaveText('');
-    // morph: the isometric exploded view re-assembles while scrolling
+    // morph: the illustration re-arranges from phone to website to workflow while scrolling
     const svg = page.locator('[data-morph-svg]');
-    await expect(svg.locator('.iso-boxes polygon').first()).toBeAttached();
-    const fills = () => svg.locator('.iso-boxes polygon').evaluateAll((ps) => ps.map((p) => p.getAttribute('fill')).join());
+    await expect(svg.locator('.flat-parts rect').first()).toBeAttached();
+    const fills = () => svg.locator('.flat-parts rect').evaluateAll((ps) => ps.map((p) => `${p.getAttribute('fill')}@${p.getAttribute('x')}`).join());
     const before = await fills();
     await page.locator('.mstep[data-step="2"]').scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, 400);
@@ -99,7 +99,7 @@ test.describe('JavaScript disabled', () => {
   });
 });
 
-test('isometric illustrations are server-rendered (no JS) for every step', async ({ browser }) => {
+test('illustrations are server-rendered (no JS) for every step', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.goto('/de/');
@@ -107,7 +107,7 @@ test('isometric illustrations are server-rendered (no JS) for every step', async
   await expect(svgs).toHaveCount(3);
   for (const s of await svgs.all()) {
     await expect(s).toBeVisible();
-    expect(await s.locator('.iso-boxes polygon').count()).toBeGreaterThan(20);
+    expect(await s.locator('.flat-parts rect').count()).toBeGreaterThan(15);
   }
   await ctx.close();
 });

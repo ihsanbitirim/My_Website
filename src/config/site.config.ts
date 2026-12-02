@@ -70,17 +70,17 @@ export const site = {
       soon: '#5F5D57',
     },
     /**
-     * Palette of the isometric "exploded view" illustrations (src/lib/iso.ts).
-     * Muted, product-engineering colours; the signal orange stays reserved for the
-     * part that represents the action / result in each drawing.
+     * Palette of the flat illustrations in the signal-path section (src/lib/flat.ts).
+     * The signal orange stays reserved for the part that represents the action /
+     * result in each drawing.
      */
     illustration: {
       body: '#1F1E1C', // device bodies, base plates
       graphite: '#3E3D39',
       surface: '#F7F4ED', // screens, rails
-      steel: '#7F9DBA',
-      sage: '#86B39A',
-      ochre: '#E6B95C',
+      steel: '#6F94C6',
+      sage: '#6FB08E',
+      ochre: '#EDB548',
       sand: '#D8D1C1',
     },
     fonts: {

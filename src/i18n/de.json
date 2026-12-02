@@ -92,22 +92,19 @@
         "label": "App",
         "title": "Werkzeuge, die man gern öffnet.",
         "text": "Apps, die genau ein Problem lösen – und zwar gründlich. Schnell, offlinefähig und ohne Datenhunger.",
-        "link": "Zu den Apps",
-        "dim": "71,5 mm"
+        "link": "Zu den Apps"
       },
       {
         "label": "Web",
         "title": "Websites, die Kunden überzeugen.",
         "text": "Schnell geladen, klar gegliedert, bei Google auffindbar – und so gebaut, dass Sie Inhalte selbst pflegen können.",
-        "link": "Zu den Websites",
-        "dim": "1440 px"
+        "link": "Zu den Websites"
       },
       {
         "label": "Flow",
         "title": "Prozesse, die von selbst laufen.",
         "text": "Wiederkehrende Büroarbeit – Belege, E-Mails, Berichte – läuft automatisch. Sie prüfen nur noch das Ergebnis.",
-        "link": "Zur Automatisierung",
-        "dim": "−5 h/Woche"
+        "link": "Zur Automatisierung"
       }
     ]
   },

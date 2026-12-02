@@ -6,7 +6,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { SCENES, frameAt, renderFrame } from '../lib/iso';
+import { SCENE_COUNT, frameAt, renderParts } from '../lib/flat';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,20 +43,19 @@ function setupMorph(): void {
   const svg = document.querySelector<SVGSVGElement>('[data-morph-svg]');
   const section = document.querySelector<HTMLElement>('[data-morph-section]');
   if (!svg || !section || matchMedia('(max-width: 899px)').matches) return;
-  const labels = JSON.parse(svg.dataset.dims || '[]') as string[];
   const steps = [...section.querySelectorAll<HTMLElement>('.mstep')];
   const index = section.querySelector<HTMLElement>('[data-morph-index]');
   const label = section.querySelector<HTMLElement>('[data-morph-label]');
   const bar = section.querySelector<HTMLElement>('[data-morph-progress]');
   const names = steps.map((s) => s.querySelector('.mstep-idx')?.textContent?.split('/')[1]?.trim() ?? '');
   const modes = ['radial', 'grid', 'flow'];
-  const n = SCENES.length;
+  const n = SCENE_COUNT;
   const clamp = (x: number) => Math.min(1, Math.max(0, x));
   const state = { from: 0, e: 0 };
   let active = -1;
 
   const draw = (t: number) => {
-    svg.innerHTML = renderFrame(frameAt(state.from, state.e, labels, t));
+    svg.innerHTML = renderParts(frameAt(state.from, state.e, t));
   };
 
   const update = (p: number) => {
@@ -77,7 +76,7 @@ function setupMorph(): void {
   };
 
   // The illustration is the only thing moving on this screen (the background field is
-  // frozen here): exploded layers float gently while the stage is visible.
+  // frozen here): the satellite elements float gently while the stage is visible.
   let raf = 0;
   const loop = (t: number) => {
     draw(t);

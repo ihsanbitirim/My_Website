@@ -92,22 +92,19 @@
         "label": "App",
         "title": "Açmak isteyeceğin araçlar.",
         "text": "Tek bir sorunu çözen ama onu iyi çözen uygulamalar. Hızlı, çevrimdışı çalışabilen ve gereksiz veri toplamayan.",
-        "link": "Uygulamalara git",
-        "dim": "71,5 mm"
+        "link": "Uygulamalara git"
       },
       {
         "label": "Web",
         "title": "Müşteri kazandıran web siteleri.",
         "text": "Hızlı açılan, net kurgulanmış, Google'da bulunabilen ve içeriğini kendiniz güncelleyebileceğiniz siteler.",
-        "link": "Web sitelerine git",
-        "dim": "1440 px"
+        "link": "Web sitelerine git"
       },
       {
         "label": "Flow",
         "title": "Kendi kendine işleyen süreçler.",
         "text": "Tekrarlayan ofis işleri — faturalar, e-postalar, raporlar — otomatik yürür. Siz yalnızca sonucu kontrol edersiniz.",
-        "link": "Otomasyona git",
-        "dim": "−5 sa/hafta"
+        "link": "Otomasyona git"
       }
     ]
   },

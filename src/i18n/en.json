@@ -92,22 +92,19 @@
         "label": "App",
         "title": "Tools you actually want to open.",
         "text": "Apps that solve exactly one problem – thoroughly. Fast, offline-capable and not hungry for your data.",
-        "link": "Go to the apps",
-        "dim": "71.5 mm"
+        "link": "Go to the apps"
       },
       {
         "label": "Web",
         "title": "Websites that win customers.",
         "text": "Fast to load, clearly structured, findable on Google – and built so you can update the content yourself.",
-        "link": "Go to websites",
-        "dim": "1440 px"
+        "link": "Go to websites"
       },
       {
         "label": "Flow",
         "title": "Processes that run by themselves.",
         "text": "Recurring office work – receipts, emails, reports – runs automatically. You only check the result.",
-        "link": "Go to automation",
-        "dim": "−5 h/week"
+        "link": "Go to automation"
       }
     ]
   },

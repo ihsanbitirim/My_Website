@@ -2,7 +2,7 @@
 import type { Locale } from '../../config/site.config';
 import { createI18n } from '../../i18n';
 import { sectionPath } from '../../i18n/routes';
-import { renderScene } from '../../lib/iso';
+import { renderScene } from '../../lib/flat';
 import SectionHead from '../ui/SectionHead.astro';
 import Arrow from '../ui/Arrow.astro';
 
@@ -13,7 +13,6 @@ const { lang } = Astro.props;
 const { d } = createI18n(lang);
 const m = d.morph;
 const targets = [sectionPath(lang, 'apps'), sectionPath(lang, 'web'), sectionPath(lang, 'automation')];
-const dims = m.steps.map((s) => s.dim);
 ---
 
 <section class="section morph" id="signal" data-field="noise" data-field-still aria-labelledby="morph-title" data-morph-section>
@@ -23,7 +22,7 @@ const dims = m.steps.map((s) => s.dim);
     <div class="morph-grid">
       <div class="morph-stage" aria-hidden="true">
         <div class="morph-sticky">
-          <svg class="morph-svg iso" viewBox="0 0 400 400" data-morph-svg data-dims={JSON.stringify(dims)} set:html={renderScene(0, dims)} />
+          <svg class="morph-svg" viewBox="0 0 400 400" data-morph-svg set:html={renderScene(0)} />
           <div class="morph-readout mono">
             <span data-morph-index>01 / 03</span>
             <span class="morph-progress"><span data-morph-progress></span></span>
@@ -36,7 +35,7 @@ const dims = m.steps.map((s) => s.dim);
         {
           m.steps.map((s, i) => (
             <li class="mstep" data-step={i}>
-              <svg class="mstep-svg iso" viewBox="0 0 400 400" aria-hidden="true" set:html={renderScene(i, dims)} />
+              <svg class="mstep-svg" viewBox="0 0 400 400" aria-hidden="true" set:html={renderScene(i)} />
               <p class="mstep-idx mono">
                 0{i + 1} / {s.label}
               </p>
@@ -77,15 +76,6 @@ const dims = m.steps.map((s) => s.dim);
     background: var(--c-paper);
     outline: 1px solid var(--c-line);
     overflow: hidden;
-  }
-  .iso :global(text) {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    fill: var(--c-graphite);
-    paint-order: stroke;
-    stroke: var(--c-paper);
-    stroke-width: 6px;
   }
   .morph-readout {
     display: grid;

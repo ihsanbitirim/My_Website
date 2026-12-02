@@ -1,6 +1,6 @@
 # QA Raporu
 
-Tarih: 2026-12-02 (Revizyon 2 sonrası yeniden çalıştırıldı) · Build: Astro 7.4 statik, 71 HTML sayfası (3 dil × 23 sayfa + kök dil seçici + 404)
+Tarih: 2026-12-02 (Revizyon 3 sonrası yeniden çalıştırıldı) · Build: Astro 7.4 statik, 71 HTML sayfası (3 dil × 23 sayfa + kök dil seçici + 404)
 
 ## Final sonuçlar
 
@@ -54,9 +54,9 @@ gerçek CDN'de (Vercel/Netlify, HTTP/2, sıkıştırma) değerler benzer ya da d
    form doğal POST ile gönderilebiliyor, kök sayfa dil seçici gösteriyor.
 10. **Responsive:** 375 / 768 / 1280 / 1920 px × 3 dil × 8 sayfa türünde yatay taşma veya kırpılmış metin yok.
 
-### Revizyon 2'de eklenen/güncellenen testler
+### Revizyon 2–3'te eklenen/güncellenen testler
 
-- İzometrik illüstrasyon scroll ile değişiyor (parça renkleri/geometri), JS kapalıyken her adım için sunucuda
+- Signalweg illüstrasyonu scroll ile değişiyor (parça renkleri/konumları), JS kapalıyken her adım için sunucuda
   üretilmiş çizim görünür.
 
 ### Revizyon 1'de eklenen testler
