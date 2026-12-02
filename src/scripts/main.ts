@@ -28,5 +28,23 @@ idle(async () => {
     (await import('./cursor')).initCursor();
     (await import('./magnetic')).initMagnetic();
   }
-  if (!reduce) (await import('./motion')).initMotion();
+  if (reduce) return;
+  const loadMotion = () => import('./motion').then((m) => m.initMotion());
+  if (fine) {
+    loadMotion(); // desktop: smooth scroll + scroll-scrubbed illustration
+    return;
+  }
+  // Touch devices: no smooth scroll and no morph (static drawings), so the animation
+  // library is only fetched when an animated part comes close to the viewport.
+  const targets = document.querySelectorAll('[data-process], [data-proto]');
+  if (!targets.length) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      loadMotion();
+    },
+    { rootMargin: '300px 0px' },
+  );
+  targets.forEach((t) => io.observe(t));
 });

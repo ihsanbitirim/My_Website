@@ -48,13 +48,15 @@ test.describe('with motion', () => {
     await cta.hover();
     await expect(page.locator('[data-cursor-lock]')).toHaveClass(/is-on/);
     await expect(page.locator('[data-cursor-lock]')).toHaveText('');
-    // morph: scrolling through the signal path changes the drawing
-    const before = await page.locator('[data-morph-lines] line').first().getAttribute('x1');
+    // morph: the isometric exploded view re-assembles while scrolling
+    const svg = page.locator('[data-morph-svg]');
+    await expect(svg.locator('.iso-boxes polygon').first()).toBeAttached();
+    const fills = () => svg.locator('.iso-boxes polygon').evaluateAll((ps) => ps.map((p) => p.getAttribute('fill')).join());
+    const before = await fills();
     await page.locator('.mstep[data-step="2"]').scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, 400);
     await page.waitForTimeout(1500);
-    const after = await page.locator('[data-morph-lines] line').first().getAttribute('x1');
-    expect(after).not.toBe(before);
+    expect(await fills()).not.toBe(before);
     await expect(page.locator('.mstep[data-step="2"]')).toHaveClass(/is-active/);
   });
 });
@@ -95,4 +97,17 @@ test.describe('JavaScript disabled', () => {
     await page.goto('/');
     await expect(page.locator('.choices a')).toHaveCount(3);
   });
+});
+
+test('isometric illustrations are server-rendered (no JS) for every step', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto('/de/');
+  const svgs = page.locator('.mstep-svg');
+  await expect(svgs).toHaveCount(3);
+  for (const s of await svgs.all()) {
+    await expect(s).toBeVisible();
+    expect(await s.locator('.iso-boxes polygon').count()).toBeGreaterThan(20);
+  }
+  await ctx.close();
 });

@@ -69,6 +69,20 @@ export const site = {
       beta: '#7A4E00',
       soon: '#5F5D57',
     },
+    /**
+     * Palette of the isometric "exploded view" illustrations (src/lib/iso.ts).
+     * Muted, product-engineering colours; the signal orange stays reserved for the
+     * part that represents the action / result in each drawing.
+     */
+    illustration: {
+      body: '#1F1E1C', // device bodies, base plates
+      graphite: '#3E3D39',
+      surface: '#F7F4ED', // screens, rails
+      steel: '#7F9DBA',
+      sage: '#86B39A',
+      ochre: '#E6B95C',
+      sand: '#D8D1C1',
+    },
     fonts: {
       display: "'Archivo', 'Archivo Fallback', Arial, sans-serif",
       text: "'Archivo', 'Archivo Fallback', Arial, sans-serif",

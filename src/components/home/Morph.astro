@@ -2,7 +2,7 @@
 import type { Locale } from '../../config/site.config';
 import { createI18n } from '../../i18n';
 import { sectionPath } from '../../i18n/routes';
-import { SHAPES, DIMS } from '../../lib/shapes';
+import { renderScene } from '../../lib/iso';
 import SectionHead from '../ui/SectionHead.astro';
 import Arrow from '../ui/Arrow.astro';
 
@@ -13,6 +13,7 @@ const { lang } = Astro.props;
 const { d } = createI18n(lang);
 const m = d.morph;
 const targets = [sectionPath(lang, 'apps'), sectionPath(lang, 'web'), sectionPath(lang, 'automation')];
+const dims = m.steps.map((s) => s.dim);
 ---
 
 <section class="section morph" id="signal" data-field="noise" data-field-still aria-labelledby="morph-title" data-morph-section>
@@ -22,19 +23,7 @@ const targets = [sectionPath(lang, 'apps'), sectionPath(lang, 'web'), sectionPat
     <div class="morph-grid">
       <div class="morph-stage" aria-hidden="true">
         <div class="morph-sticky">
-          <svg class="morph-svg" viewBox="0 0 400 400" data-morph-svg data-dims={JSON.stringify(m.steps.map((s) => s.dim))}>
-            <g class="morph-lines" data-morph-lines>
-              {SHAPES[0].map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} />)}
-            </g>
-            {
-              DIMS.map((dim, i) => (
-                <g class="morph-dim" data-dim={i} style={i === 0 ? undefined : 'opacity:0'}>
-                  {dim.lines.map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} />)}
-                  <text x={dim.label.x} y={dim.label.y} text-anchor="middle">{m.steps[i].dim}</text>
-                </g>
-              ))
-            }
-          </svg>
+          <svg class="morph-svg iso" viewBox="0 0 400 400" data-morph-svg data-dims={JSON.stringify(dims)} set:html={renderScene(0, dims)} />
           <div class="morph-readout mono">
             <span data-morph-index>01 / 03</span>
             <span class="morph-progress"><span data-morph-progress></span></span>
@@ -47,9 +36,7 @@ const targets = [sectionPath(lang, 'apps'), sectionPath(lang, 'web'), sectionPat
         {
           m.steps.map((s, i) => (
             <li class="mstep" data-step={i}>
-              <svg class="mstep-svg" viewBox="0 0 400 400" aria-hidden="true">
-                {SHAPES[i].map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} />)}
-              </svg>
+              <svg class="mstep-svg iso" viewBox="0 0 400 400" aria-hidden="true" set:html={renderScene(i, dims)} />
               <p class="mstep-idx mono">
                 0{i + 1} / {s.label}
               </p>
@@ -87,24 +74,11 @@ const targets = [sectionPath(lang, 'apps'), sectionPath(lang, 'web'), sectionPat
     width: 100%;
     max-height: calc(100% - 40px);
     aspect-ratio: 1;
-    background:
-      linear-gradient(var(--c-line) 1px, transparent 1px) 0 0 / 25% 25%,
-      linear-gradient(90deg, var(--c-line) 1px, transparent 1px) 0 0 / 25% 25%,
-      var(--c-paper);
+    background: var(--c-paper);
     outline: 1px solid var(--c-line);
-    overflow: visible;
+    overflow: hidden;
   }
-  .morph-svg line {
-    stroke: var(--c-ink);
-    stroke-width: 1.6;
-    stroke-linecap: square;
-    vector-effect: non-scaling-stroke;
-  }
-  .morph-svg .morph-dim line {
-    stroke: var(--c-mute);
-    stroke-width: 1;
-  }
-  .morph-svg text {
+  .iso :global(text) {
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.06em;
@@ -198,19 +172,11 @@ const targets = [sectionPath(lang, 'apps'), sectionPath(lang, 'web'), sectionPat
     }
     .mstep-svg {
       display: block;
-      width: min(220px, 60vw);
+      width: min(360px, 100%);
       height: auto;
       margin-bottom: 8px;
-      background:
-        linear-gradient(var(--c-line) 1px, transparent 1px) 0 0 / 25% 25%,
-        linear-gradient(90deg, var(--c-line) 1px, transparent 1px) 0 0 / 25% 25%,
-        var(--c-paper);
+      background: var(--c-paper);
       outline: 1px solid var(--c-line);
-    }
-    .mstep-svg line {
-      stroke: var(--c-ink);
-      stroke-width: 1.4;
-      vector-effect: non-scaling-stroke;
     }
   }
 </style>

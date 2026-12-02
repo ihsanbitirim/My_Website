@@ -27,8 +27,8 @@ süreç) hitap edebiliyor ve hiçbir hazır AI şablonuna benzemiyor.
 - **Arka plan:** Kısa çizgilerden oluşan bir vektör alanı (demir tozu / akış alanı). Hero'da rastgele
   (gürültü), App bölümünde merkeze odaklı (radyal), Web bölümünde ortogonal ızgara (yapı), Otomasyon
   bölümünde laminer akış. İmleç bir "mıknatıs" gibi çizgileri hizalar ve turuncuya boyar.
-- **Morph:** Pinned "Signalweg" bölümünde tek bir teknik çizim, scroll ile **telefon → tarayıcı → süreç
-  grafiği**'ne dönüşür; ölçü çizgileri (71,5 mm · 1440 px · −5 h/Woche) eşlik eder.
+- **Morph:** Pinned "Signalweg" bölümünde izometrik bir **patlatılmış görünüm (Explosionszeichnung)**, scroll ile
+  **telefon → web sitesi → otomasyon hattı**'na dönüşür (bkz. bölüm 9).
 - **İmleç:** Nesne tanıma kutusu — etkileşimli bir öğenin üzerine gelince köşe parantezleri öğeye "kilitlenir" (etiket yok).
 - **Footer:** Teknik çizim anteti (Projekt, Maßstab 1:1, Revision = build tarihi).
 
@@ -109,3 +109,23 @@ pinklon/ghostmesh-readers#148). Uygulananlar:
 | **Reduced motion** | Önceki gibi: hareket katmanı hiç yüklenmiyor. |
 | **İletişimden önce ücretsiz, işe yarar sonuç (IKEA etkisi)** | Otomasyon bölümüne **Ersparnis-Rechner**: 3 kaydırıcı → yıllık saat, € karşılığı, amortisman süresi. "Mit diesem Ergebnis anfragen" sonucu iletişim formuna aktarır (konu + mesaj ön doldurulur). JS yokken varsayılan sonuç görünür. |
 | **Arama niyetine uygun kelimeler** | DE "Website machen lassen" → "Website erstellen lassen"; meta başlık/açıklamalar "Website erstellen lassen", "Prozesse automatisieren" gibi aranan ifadelerle; EN/TR karşılıkları. |
+
+## 9 · Revizyon 2 — izometrik patlatılmış görünüm
+
+Çizgi tabanlı morph, mühendislik montaj çizimlerinden ilham alan **izometrik 3B bir illüstrasyonla** değişti
+(`src/lib/iso.ts`, harici kütüphane yok, saf SVG):
+
+- **Üç sahne, aynı 12 parça:** telefon (gövde, ekran, havada süzülen arayüz katmanı, kartlar, buton, uygulama ikonu),
+  web sitesi (pencere, sayfa katmanı, hero, kartlar, CTA, görsel bloğu) ve otomasyon hattı (taban plakası, konveyör,
+  giriş → işlem → yapay zekâ → sonuç modülleri, veri paketleri). Scroll ile her parça konum, boyut ve renk
+  bakımından bir sonraki sahneye **sırayla** dönüşür; geçiş sırasında kamera ~22° döner (gerçek 3B hissi).
+- **Patlatılmış görünüm:** arayüz katmanları cihazın üzerinde süzülür, köşelerden aşağı **kesikli montaj kılavuzları**
+  iner, altlarına temas gölgeleri düşer; kart yüzeylerinde ince "metin satırları" var.
+- **Işık:** sabit bir ışık kaynağına göre üst/yan yüzeyler farklı tonlarda; ince koyu kenar çizgileri teknik çizim
+  karakterini korur. Zeminde kamera ile dönen izometrik ızgara ve ölçü çizgisi (71,5 mm · 1440 px · −5 h/Woche).
+- **Palet** (`site.config.ts → theme.illustration`): grafit gövde, kırık beyaz yüzeyler, çelik mavisi, adaçayı
+  yeşili, hardal, kum. **Turuncu her sahnede yalnızca "aksiyon/sonuç" parçasında** (uygulamadaki buton, sitedeki CTA,
+  hattın sonundaki sonuç modülü) — vurgu = aksiyon kuralıyla tutarlı.
+- **Hareket:** masaüstünde katmanlar hafifçe süzülür (bölümdeki tek hareket; arka plan alanı burada durur).
+  Mobilde ve JS kapalıyken her adımın yanında aynı çizimin statik hali sunucuda üretilir.
+- **Performans:** dokunmatik cihazlarda animasyon kütüphanesi yalnızca animasyonlu bir bölüme yaklaşınca yüklenir.

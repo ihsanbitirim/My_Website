@@ -6,7 +6,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { SHAPES, SEGMENTS, type Segment } from '../lib/shapes';
+import { SCENES, frameAt, renderFrame } from '../lib/iso';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,58 +43,58 @@ function setupMorph(): void {
   const svg = document.querySelector<SVGSVGElement>('[data-morph-svg]');
   const section = document.querySelector<HTMLElement>('[data-morph-section]');
   if (!svg || !section || matchMedia('(max-width: 899px)').matches) return;
-  const lines = [...svg.querySelectorAll<SVGLineElement>('[data-morph-lines] line')];
-  const dims = [...svg.querySelectorAll<SVGGElement>('[data-dim]')];
+  const labels = JSON.parse(svg.dataset.dims || '[]') as string[];
   const steps = [...section.querySelectorAll<HTMLElement>('.mstep')];
   const index = section.querySelector<HTMLElement>('[data-morph-index]');
   const label = section.querySelector<HTMLElement>('[data-morph-label]');
   const bar = section.querySelector<HTMLElement>('[data-morph-progress]');
-  const labels = steps.map((s) => s.querySelector('.mstep-idx')?.textContent?.split('/')[1]?.trim() ?? '');
+  const names = steps.map((s) => s.querySelector('.mstep-idx')?.textContent?.split('/')[1]?.trim() ?? '');
   const modes = ['radial', 'grid', 'flow'];
-  const n = SHAPES.length;
+  const n = SCENES.length;
+  const clamp = (x: number) => Math.min(1, Math.max(0, x));
+  const state = { from: 0, e: 0 };
   let active = -1;
 
-  const smooth = (x: number) => x * x * (3 - 2 * x);
-  const clamp = (x: number) => Math.min(1, Math.max(0, x));
+  const draw = (t: number) => {
+    svg.innerHTML = renderFrame(frameAt(state.from, state.e, labels, t));
+  };
 
-  const render = (p: number) => {
+  const update = (p: number) => {
     const pos = p * (n - 1); // 0 … 2
-    const from = Math.min(Math.floor(pos), n - 2);
-    const local = pos - from;
-    const e = clamp((local - 0.22) / 0.56); // hold at both ends
-    const a = SHAPES[from];
-    const b = SHAPES[from + 1];
-    for (let k = 0; k < SEGMENTS; k++) {
-      // cascade: segments re-assemble one after another
-      const ek = smooth(clamp(e * 1.5 - (k / SEGMENTS) * 0.5));
-      const s: Segment = [0, 0, 0, 0];
-      for (let c = 0; c < 4; c++) s[c] = a[k][c] + (b[k][c] - a[k][c]) * ek;
-      const l = lines[k];
-      l.setAttribute('x1', s[0].toFixed(2));
-      l.setAttribute('y1', s[1].toFixed(2));
-      l.setAttribute('x2', s[2].toFixed(2));
-      l.setAttribute('y2', s[3].toFixed(2));
-    }
-    const shown = from + e;
-    dims.forEach((g, i) => (g.style.opacity = String(clamp(1 - Math.abs(shown - i) * 3))));
+    state.from = Math.min(Math.floor(pos), n - 2);
+    const local = pos - state.from;
+    state.e = clamp((local - 0.2) / 0.6); // hold each object, then re-assemble
+    const shown = state.from + state.e;
     const idx = Math.round(shown);
     if (idx !== active) {
       active = idx;
       steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
       if (index) index.textContent = `0${idx + 1} / 0${n}`;
-      if (label) label.textContent = labels[idx];
+      if (label) label.textContent = names[idx];
       window.dispatchEvent(new CustomEvent('field:mode', { detail: modes[idx] }));
     }
     if (bar) bar.style.transform = `scaleX(${Math.max(0.04, p)})`;
   };
 
-  render(0);
+  // The illustration is the only thing moving on this screen (the background field is
+  // frozen here): exploded layers float gently while the stage is visible.
+  let raf = 0;
+  const loop = (t: number) => {
+    draw(t);
+    raf = requestAnimationFrame(loop);
+  };
+  new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(raf);
+    if (entry.isIntersecting) raf = requestAnimationFrame(loop);
+  }).observe(svg);
+
+  update(0);
   ScrollTrigger.create({
     trigger: section.querySelector('.morph-steps'),
     start: 'top center',
     end: 'bottom center',
     scrub: 0.6,
-    onUpdate: (self) => render(self.progress),
+    onUpdate: (self) => update(self.progress),
     onLeaveBack: () => window.dispatchEvent(new CustomEvent('field:mode', { detail: 'noise' })),
   });
 }
