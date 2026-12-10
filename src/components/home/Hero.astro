@@ -12,9 +12,9 @@ const { d } = createI18n(lang);
 const h = d.hero;
 
 const routes = [
-  { key: 'apps', href: sectionPath(lang, 'apps'), mode: 'radial', ...h.routes.apps },
-  { key: 'web', href: sectionPath(lang, 'web'), mode: 'grid', ...h.routes.web },
-  { key: 'automation', href: sectionPath(lang, 'automation'), mode: 'flow', ...h.routes.automation },
+  { key: 'apps', href: sectionPath(lang, 'apps'), ...h.routes.apps },
+  { key: 'web', href: sectionPath(lang, 'web'), ...h.routes.web },
+  { key: 'automation', href: sectionPath(lang, 'automation'), ...h.routes.automation },
 ] as const;
 ---
 
@@ -54,7 +54,7 @@ const routes = [
         {
           routes.map((r, i) => (
             <li>
-              <a class="route" href={r.href} data-route={r.key} data-field-preview={r.mode}>
+              <a class="route" href={r.href} data-route={r.key}>
                 <span class="route-idx mono">0{i + 1}</span>
                 <span class="route-text">
                   <span class="route-title">{r.title}</span>
@@ -187,6 +187,7 @@ const routes = [
   .routes-list li:last-child .route {
     border-bottom: 0;
   }
+  /* Calm, standard hover: a light tint fades in and the arrow nudges right. */
   .route {
     position: relative;
     display: grid;
@@ -194,42 +195,30 @@ const routes = [
     align-items: center;
     column-gap: 12px;
     min-height: 76px;
-    padding-block: 12px;
+    padding: 12px 8px 12px 4px;
     border-bottom: 1px solid var(--c-ink);
+    border-radius: var(--radius);
     text-decoration: none;
-    isolation: isolate;
-    transition: color 0.35s var(--ease-settle);
-  }
-  .route::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--c-ink);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.45s var(--ease-settle);
+    background-color: transparent;
+    transition: background-color 0.3s ease;
   }
   .route:hover,
   .route:focus-visible {
-    color: var(--c-paper);
-  }
-  .route:hover::before,
-  .route:focus-visible::before {
-    transform: scaleY(1);
+    background-color: var(--c-paper-deep);
   }
   .route:focus-visible {
-    outline-offset: -3px;
+    outline-offset: 2px;
   }
   .route-idx {
     align-self: start;
     padding: 0.55em 0 0 4px;
     color: var(--c-mute);
     font-weight: 500;
+    transition: color 0.3s ease;
   }
   .route:hover .route-idx,
   .route:focus-visible .route-idx {
-    color: #b9b6ad;
+    color: var(--c-ink);
   }
   .route-text {
     display: grid;
@@ -243,11 +232,6 @@ const routes = [
     font-stretch: 110%;
     letter-spacing: -0.028em;
     line-height: 1.05;
-    transition: font-stretch 0.5s var(--ease-settle);
-  }
-  .route:hover .route-title,
-  .route:focus-visible .route-title {
-    font-stretch: 116%;
   }
   .route-sub {
     display: flex;
@@ -255,24 +239,16 @@ const routes = [
     gap: 2px 14px;
     align-items: baseline;
     font-size: var(--fs-small);
-  }
-  .route-aud {
-    color: inherit;
-    opacity: 0.85;
-  }
-  .route-desc {
-    color: inherit;
-    opacity: 0.85;
+    color: var(--c-graphite);
   }
   .route-arrow {
     justify-self: end;
     padding-right: 6px;
-    transition: transform 0.45s var(--ease-out);
+    transition: transform 0.3s ease;
   }
   .route:hover .route-arrow,
   .route:focus-visible .route-arrow {
-    transform: translateX(6px);
-    color: var(--c-signal);
+    transform: translateX(4px);
   }
   /* Primary action sits in the foreground layer: the only elevated button. */
   .hero-ctas .btn--signal {
