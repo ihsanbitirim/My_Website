@@ -3,7 +3,7 @@ export function initMagnetic(): void {
   document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
     let raf = 0;
     el.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse' || document.documentElement.dataset.effects === 'off') return;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const r = el.getBoundingClientRect();

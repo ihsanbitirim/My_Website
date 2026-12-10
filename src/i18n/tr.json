@@ -40,7 +40,10 @@
     "breadcrumb": "Sayfa yolu",
     "home": "Ana sayfa",
     "newTab": "(yeni sekmede açılır)",
-    "logo": "{name} — ana sayfaya dön"
+    "logo": "{name} — ana sayfaya dön",
+    "display": "Görünüm",
+    "darkMode": "Karanlık mod",
+    "animations": "Animasyonlar"
   },
   "nav": {
     "apps": "Uygulamalar",

@@ -62,7 +62,7 @@ for (const lang of langs) {
         for (const el of document.querySelectorAll('body *')) {
           const cs = getComputedStyle(el);
           if (cs.position === 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
-          if (el.closest('.spec-scroll, .hero-guides, [aria-hidden="true"], .sr-only, .hp, .skip-link')) continue;
+          if (el.closest('.spec-scroll, .hero-guides, [aria-hidden="true"], .sr-only, .pref-label, .hp, .skip-link')) continue;
           const r = el.getBoundingClientRect();
           if (r.width && r.right > vw + 1) found.push(`overflow-right ${Math.round(r.right - vw)}px: <${el.tagName.toLowerCase()} class="${el.className}">${(el.textContent || '').trim().slice(0, 40)}`);
           if (/^(H1|H2|H3|H4|P|A|SPAN|LABEL|DD|DT|LI|BUTTON|TD|TH)$/.test(el.tagName) && cs.overflow !== 'visible' && el.scrollWidth > el.clientWidth + 1)

@@ -10,7 +10,7 @@ export function initFilters(): void {
     const counter = scope.querySelector<HTMLElement>('[data-filter-count]');
     const empty = scope.querySelector<HTMLElement>('[data-filter-empty]');
     const reset = scope.querySelector<HTMLButtonElement>('[data-filter-reset]');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = () => document.documentElement.dataset.effects === 'off';
 
     const radios = (g: HTMLFieldSetElement) => [...g.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
     const param = (g: HTMLFieldSetElement) => g.dataset.filterGroup!;
@@ -38,7 +38,7 @@ export function initFilters(): void {
           else u.searchParams.set(param(g), v);
         }
         history.replaceState(history.state, '', u.toString());
-        if (!reduce) {
+        if (!reduce()) {
           visible.forEach((c, i) => {
             c.animate(
               [

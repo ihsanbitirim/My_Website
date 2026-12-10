@@ -4,6 +4,7 @@ import '../styles/global.css';
 import archivoLatin from '../assets/fonts/archivo-latin.woff2?url';
 import archivoExt from '../assets/fonts/archivo-latin-ext.woff2?url';
 import { site, LOCALES, type Locale } from '../config/site.config';
+import { themeCss, headScript } from '../lib/theme-css';
 import { createI18n, localeInfo } from '../i18n';
 import { alternates, type PageKey } from '../i18n/routes';
 import Header from '../components/Header.astro';
@@ -33,11 +34,6 @@ const abs = (p: string) => new URL(p, site.url + '/').toString();
 const canonical = abs(alts[lang]);
 const og = abs(ogImage ?? `/og/og-${lang}.png`);
 
-const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
-const themeVars = [
-  ...Object.entries(site.theme.colors).map(([k, v]) => `--c-${kebab(k)}:${v}`),
-  ...Object.entries(site.theme.fonts).map(([k, v]) => `--font-${k}:${v}`),
-].join(';');
 
 const ld = jsonLd.length
   ? JSON.stringify(jsonLd.length === 1 ? { '@context': 'https://schema.org', ...jsonLd[0] } : { '@context': 'https://schema.org', '@graph': jsonLd }).replace(/</g, '\\u003c')
@@ -59,8 +55,9 @@ const ld = jsonLd.length
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     {lang === 'tr' && <link rel="preload" href={archivoExt} as="font" type="font/woff2" crossorigin />}
 
-    <meta name="theme-color" content={site.theme.colors.paper} />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content={site.theme.colors.paper} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={site.theme.dark.paper} media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -82,10 +79,8 @@ const ld = jsonLd.length
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
 
-    <style set:html={`:root{${themeVars}}`}></style>
-    <script is:inline>
-      document.documentElement.classList.replace('no-js', 'js');
-    </script>
+    <style set:html={themeCss()}></style>
+    <script is:inline set:html={headScript()}></script>
     {ld && <script type="application/ld+json" set:html={ld} />}
   </head>
   <body>

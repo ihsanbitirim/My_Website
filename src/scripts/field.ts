@@ -19,10 +19,12 @@ export function initField(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Only initialised when effects are on (see main.ts); the header toggle can stop it later.
+  const reduce = false;
   const coarse = matchMedia('(pointer: coarse)').matches;
-  const css = getComputedStyle(document.documentElement);
-  const ink = css.getPropertyValue('--c-ink').trim() || '#121211';
+  const readInk = () => getComputedStyle(document.documentElement).getPropertyValue('--c-ink').trim() || '#121211';
+  let ink = readInk();
+  const fxOn = () => document.documentElement.dataset.effects !== 'off';
 
   let W = 0;
   let H = 0;
@@ -183,7 +185,7 @@ export function initField(canvas: HTMLCanvasElement): void {
   }
 
   function start(): void {
-    if (running || reduce || covered || document.hidden) return;
+    if (running || reduce || covered || document.hidden || !fxOn()) return;
     running = true;
     raf = requestAnimationFrame(loop);
   }
@@ -231,6 +233,11 @@ export function initField(canvas: HTMLCanvasElement): void {
     document.documentElement.addEventListener('pointerleave', () => (pointer.active = false));
   }
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  window.addEventListener('effects:change', () => (fxOn() ? start() : stop()));
+  window.addEventListener('theme:change', () => {
+    ink = readInk();
+    draw(performance.now());
+  });
 
   // Section modes: whichever [data-field] section crosses the viewport centre wins.
   const sections = document.querySelectorAll<HTMLElement>('[data-field]');

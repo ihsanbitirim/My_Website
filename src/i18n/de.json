@@ -40,7 +40,10 @@
     "breadcrumb": "Brotkrumennavigation",
     "home": "Startseite",
     "newTab": "(öffnet in neuem Tab)",
-    "logo": "{name} – zur Startseite"
+    "logo": "{name} – zur Startseite",
+    "display": "Darstellung",
+    "darkMode": "Dunkelmodus",
+    "animations": "Animationen"
   },
   "nav": {
     "apps": "Apps",

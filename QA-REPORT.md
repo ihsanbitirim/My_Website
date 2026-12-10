@@ -1,6 +1,6 @@
 # QA Raporu
 
-Tarih: 2026-12-02 (Revizyon 3 sonrası yeniden çalıştırıldı) · Build: Astro 7.4 statik, 71 HTML sayfası (3 dil × 23 sayfa + kök dil seçici + 404)
+Tarih: 2026-12-02 (Revizyon 4 sonrası yeniden çalıştırıldı) · Build: Astro 7.4 statik, 71 HTML sayfası (3 dil × 23 sayfa + kök dil seçici + 404)
 
 ## Final sonuçlar
 
@@ -8,7 +8,7 @@ Tarih: 2026-12-02 (Revizyon 3 sonrası yeniden çalıştırıldı) · Build: Ast
 |---|---|
 | `astro check` (TypeScript) | **0 hata, 0 uyarı** |
 | `check:i18n` (327 UI anahtarı, 18 ürün, 7 çalışma, 2 yasal sayfa × 3 dil) | **0 sorun** |
-| Playwright (`npm test`, masaüstü + mobil Pixel 7) | **198 geçti**, 2 bilinçli atlama (yalnız-mobil / yalnız-masaüstü testlerin karşı projedeki kopyası), 0 hata |
+| Playwright (`npm test`, masaüstü + mobil Pixel 7) | **205 geçti**, 2 bilinçli atlama (yalnız-mobil / yalnız-masaüstü testlerin karşı projedeki kopyası), 0 hata |
 | axe-core WCAG 2.0/2.1/2.2 A+AA + best practice (8 sayfa türü × 3 dil + menü, hata durumu, hareketli durum) | **0 ihlal** |
 | Ekran görüntüsü + otomatik taşma kontrolü (7 sayfa × 4 genişlik × 3 dil) | **84/84 sorunsuz** + manuel inceleme |
 | CSP (netlify.toml / vercel.json ile aynı politika) | İhlal yok |
@@ -53,6 +53,11 @@ gerçek CDN'de (Vercel/Netlify, HTTP/2, sıkıştırma) değerler benzer ya da d
 9. **JavaScript kapalı:** Tüm sayfa türlerinde içerik ve navigasyon görünür, CSS filtresi çalışıyor, SSS açılıyor,
    form doğal POST ile gönderilebiliyor, kök sayfa dil seçici gösteriyor.
 10. **Responsive:** 375 / 768 / 1280 / 1920 px × 3 dil × 8 sayfa türünde yatay taşma veya kırpılmış metin yok.
+
+### Revizyon 4'te eklenen testler
+
+- Gece modu düğmesi (renk değişimi, kalıcılık, sistem tercihi), efekt düğmesi (katmanlar kapanır/açılır, kalıcılık),
+  mobil menüde düğmeler, gece modunda axe taraması (3 sayfa türü).
 
 ### Revizyon 2–3'te eklenen/güncellenen testler
 

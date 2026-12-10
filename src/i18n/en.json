@@ -40,7 +40,10 @@
     "breadcrumb": "Breadcrumb",
     "home": "Home",
     "newTab": "(opens in a new tab)",
-    "logo": "{name} – back to the homepage"
+    "logo": "{name} – back to the homepage",
+    "display": "Display",
+    "darkMode": "Dark mode",
+    "animations": "Animations"
   },
   "nav": {
     "apps": "Apps",

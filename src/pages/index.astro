@@ -8,15 +8,11 @@ import '../styles/global.css';
 import { site, LOCALES, DEFAULT_LOCALE } from '../config/site.config';
 import { getDict, localeInfo, interpolate } from '../i18n';
 import Logo from '../components/ui/Logo.astro';
+import { themeCss } from '../lib/theme-css';
 
 const abs = (p: string) => new URL(p, site.url + '/').toString();
 const de = getDict(DEFAULT_LOCALE);
 const vars = { name: site.name, owner: site.owner.name };
-const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
-const themeVars = [
-  ...Object.entries(site.theme.colors).map(([k, v]) => `--c-${kebab(k)}:${v}`),
-  ...Object.entries(site.theme.fonts).map(([k, v]) => `--font-${k}:${v}`),
-].join(';');
 const cfg = JSON.stringify({ locales: LOCALES, fallback: DEFAULT_LOCALE, key: site.langStorageKey });
 ---
 
@@ -34,6 +30,7 @@ const cfg = JSON.stringify({ locales: LOCALES, fallback: DEFAULT_LOCALE, key: si
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content={site.theme.colors.paper} />
+    <meta name="color-scheme" content="light dark" />
     <meta property="og:title" content={interpolate(de.meta.home.title, vars)} />
     <meta property="og:description" content={interpolate(de.meta.home.description, vars)} />
     <meta property="og:image" content={abs(`/og/og-${DEFAULT_LOCALE}.png`)} />
@@ -57,7 +54,7 @@ const cfg = JSON.stringify({ locales: LOCALES, fallback: DEFAULT_LOCALE, key: si
         location.replace('/' + (pick || c.fallback) + '/' + location.search + location.hash);
       })();
     </script>
-    <style set:html={`:root{${themeVars}}`}></style>
+    <style set:html={themeCss()}></style>
   </head>
   <body>
     <main class="chooser wrap">

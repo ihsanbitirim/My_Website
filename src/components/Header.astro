@@ -45,6 +45,21 @@ const nav = [
           ))
         }
       </ul>
+      <div class="prefs" role="group" aria-label={d.a11y.display}>
+        <button type="button" class="pref-btn" data-toggle-theme aria-pressed="false" title={d.a11y.darkMode}>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+            <circle cx="9" cy="9" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"></path>
+          </svg>
+          <span class="pref-label">{d.a11y.darkMode}</span>
+        </button>
+        <button type="button" class="pref-btn" data-toggle-effects aria-pressed="true" title={d.a11y.animations}>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+            <path d="M1.5 9c1.9-4.5 3.8-4.5 5 0s3.1 4.5 5 0 3.1-4.5 5 0" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+          <span class="pref-label">{d.a11y.animations}</span>
+        </button>
+      </div>
       <a class="btn btn--signal btn--sm nav-cta" href={sectionPath(lang, 'contact')} data-magnetic>
         {d.nav.cta}
         <Arrow size={14} />
@@ -163,6 +178,44 @@ const nav = [
   .nav-link[aria-current='page']::after {
     transform: scaleX(1);
   }
+  .prefs {
+    display: flex;
+    gap: 4px;
+  }
+  :global(html.no-js) .prefs {
+    display: none;
+  }
+  .pref-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 10px;
+    background: transparent;
+    color: var(--c-graphite);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .pref-btn:hover {
+    background: var(--c-paper-deep);
+    color: var(--c-ink);
+  }
+  .pref-btn[aria-pressed='true'] {
+    background: var(--c-ink);
+    color: var(--c-paper);
+    border-color: var(--c-ink);
+  }
+  .pref-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
   .lang ul {
     display: flex;
     gap: 2px;
@@ -266,6 +319,22 @@ const nav = [
       left: 4px;
       right: auto;
       width: 48px;
+    }
+    :global(html.js) .prefs {
+      flex-direction: column;
+      gap: 8px;
+    }
+    :global(html.js) .pref-btn {
+      justify-content: flex-start;
+      min-height: 48px;
+      padding: 0 14px;
+      font-weight: 500;
+    }
+    :global(html.js) .pref-label {
+      position: static;
+      width: auto;
+      height: auto;
+      clip: auto;
     }
     :global(html.js) .nav-cta {
       align-self: flex-start;

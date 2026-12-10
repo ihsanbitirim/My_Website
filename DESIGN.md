@@ -127,3 +127,13 @@ bir illüstrasyon kullanılıyor (`src/lib/flat.ts`, harici kütüphane yok, saf
   yalnızca aksiyon/sonuç parçasında**.
 - Mobilde ve JS kapalıyken her adımın yanında aynı çizimin statik hali sunucuda üretilir. Dokunmatik cihazlarda
   animasyon kütüphanesi yalnızca animasyonlu bir bölüme yaklaşınca yüklenir.
+
+## 10 · Revizyon 4 — yeni palet, gece modu, efekt düğmesi
+
+- Sıcak bej + turuncu kombinasyonu bilinen bir marka görünümünü çağrıştırdığı için açık tema **serin, teknik bir açık
+  griye** (`slate`: #F3F4F6 zemin, #111318 mürekkep) geçti. Eski palet `paper` adıyla config'te arşivde.
+- **Gece modu**: koyu lacivert-siyah zemin (#0E1014), açık metin, koyu paneller biraz yükseltilmiş (#171A20);
+  illüstrasyon açık bir kart üzerinde kalır. Tüm metin/zemin çiftleri iki modda da ≥ 4.5:1, axe ile doğrulandı.
+- Renkler artık semantik token'lar: `panel*`, `error*`, `onSignal`, `stage` — bileşenlerde sabit renk yok.
+- **Efektler** düğmesi çalışırken açılıp kapanır; kapanınca dekoratif katmanlar gizlenir ve tüm geçişler durur.
+- Hero seçeneklerinde hover: sade, yumuşak zemin tonu + ok kayması (0,3 s).

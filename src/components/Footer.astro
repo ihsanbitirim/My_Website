@@ -108,13 +108,13 @@ const block = [
     font-size: min(19rem, calc(118vw / var(--len, 7)));
     line-height: 0.8;
     letter-spacing: -0.045em;
-    color: var(--c-paper);
+    color: var(--c-panel-fg);
     margin: 0 0 clamp(32px, 5vw, 72px) -0.04em;
     white-space: nowrap;
   }
   .tagline {
     font-size: var(--fs-lead);
-    color: #b9b6ad;
+    color: var(--c-panel-mute);
     max-width: 30ch;
   }
   .cols {
@@ -123,7 +123,7 @@ const block = [
     gap: 32px var(--gap);
   }
   .col-title {
-    color: #b9b6ad;
+    color: var(--c-panel-mute);
     margin-bottom: 14px;
     font-size: var(--fs-mono);
     font-family: var(--font-mono);
@@ -141,7 +141,7 @@ const block = [
     align-items: center;
     min-height: 40px;
     text-decoration: none;
-    color: var(--c-paper);
+    color: var(--c-panel-fg);
     overflow-wrap: anywhere;
   }
   .cols a:hover {
@@ -151,19 +151,19 @@ const block = [
   .titleblock {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border: 1px solid rgba(238, 235, 227, 0.35);
+    border: 1px solid var(--c-panel-line);
     margin: 0;
   }
   .tb-cell {
     padding: 12px 14px 14px;
-    border-right: 1px solid rgba(238, 235, 227, 0.35);
+    border-right: 1px solid var(--c-panel-line);
     min-width: 0;
   }
   .tb-cell:last-child {
     border-right: 0;
   }
   .tb-cell dt {
-    color: #b9b6ad;
+    color: var(--c-panel-mute);
     font-size: 0.7rem;
     margin-bottom: 6px;
   }
@@ -179,14 +179,14 @@ const block = [
     flex-wrap: wrap;
     gap: 12px 24px;
     margin-top: 24px;
-    color: #b9b6ad;
+    color: var(--c-panel-mute);
   }
   .to-top {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    color: var(--c-paper);
+    color: var(--c-panel-fg);
     text-decoration: none;
   }
   .to-top:hover {
@@ -211,7 +211,7 @@ const block = [
       border-right: 0;
     }
     .tb-cell:nth-child(-n + 2) {
-      border-bottom: 1px solid rgba(238, 235, 227, 0.35);
+      border-bottom: 1px solid var(--c-panel-line);
     }
   }
 </style>

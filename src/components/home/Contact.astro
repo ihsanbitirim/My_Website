@@ -239,7 +239,7 @@ const thanksUrl = new URL(pagePath(lang, 'thanks'), site.url + '/').toString();
     color: var(--c-paper);
   }
   .type input:checked + label .type-n {
-    color: #b9b6ad;
+    color: color-mix(in srgb, var(--c-paper) 70%, var(--c-ink));
   }
   .type input:focus-visible + label {
     outline: 3px solid var(--c-signal-ink);
@@ -299,12 +299,12 @@ const thanksUrl = new URL(pagePath(lang, 'thanks'), site.url + '/').toString();
   }
   [aria-invalid='true'],
   .types.is-invalid .type label {
-    border-color: #b3261e !important;
-    box-shadow: inset 0 0 0 1px #b3261e;
+    border-color: var(--c-error) !important;
+    box-shadow: inset 0 0 0 1px var(--c-error);
   }
   .err {
     margin-top: 8px;
-    color: #b3261e;
+    color: var(--c-error);
     font-size: var(--fs-small);
     font-weight: 600;
     display: flex;
@@ -320,8 +320,8 @@ const thanksUrl = new URL(pagePath(lang, 'thanks'), site.url + '/').toString();
     place-items: center;
     width: 18px;
     height: 18px;
-    background: #b3261e;
-    color: #fff;
+    background: var(--c-error);
+    color: var(--c-paper);
     font-size: 12px;
     border-radius: 50%;
     transform: translateY(2px);
@@ -354,9 +354,9 @@ const thanksUrl = new URL(pagePath(lang, 'thanks'), site.url + '/').toString();
   }
   .summary {
     padding: 14px 16px;
-    border-left: 3px solid #b3261e;
-    background: #f6e4e1;
-    color: #7a1a14;
+    border-left: 3px solid var(--c-error);
+    background: var(--c-error-bg);
+    color: var(--c-error-fg);
     font-weight: 600;
   }
   .submit-row {
@@ -381,7 +381,7 @@ const thanksUrl = new URL(pagePath(lang, 'thanks'), site.url + '/').toString();
     color: var(--c-live);
   }
   .status-msg.is-error {
-    color: #b3261e;
+    color: var(--c-error);
   }
   .direct {
     grid-column: 10 / -1;

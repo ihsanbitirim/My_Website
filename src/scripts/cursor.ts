@@ -40,7 +40,7 @@ export function initCursor(): void {
   };
 
   document.addEventListener('pointerover', (e) => {
-    if ((e as PointerEvent).pointerType !== 'mouse') return;
+    if ((e as PointerEvent).pointerType !== 'mouse' || document.documentElement.dataset.effects === 'off') return;
     const t = (e.target as Element).closest(SELECTOR);
     if (t === target) return;
     if (!target) fresh = !lock.classList.contains('is-on');

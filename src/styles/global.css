@@ -110,7 +110,7 @@ p {
 }
 ::selection {
   background: var(--c-signal);
-  color: var(--c-ink);
+  color: var(--c-on-signal);
 }
 
 /* ── Focus: always visible, high contrast, never removed ───────────────────── */
@@ -199,9 +199,9 @@ p {
   transform-origin: left center;
 }
 .on-ink .sec-rule {
-  border-top-color: var(--c-paper);
-  background-image: repeating-linear-gradient(90deg, var(--c-paper) 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(90deg, rgba(238, 235, 227, 0.25) 0 1px, transparent 1px 8px);
+  border-top-color: var(--c-panel-fg);
+  background-image: repeating-linear-gradient(90deg, var(--c-panel-fg) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, var(--c-panel-line) 0 1px, transparent 1px 8px);
 }
 .sec-meta {
   display: flex;
@@ -215,7 +215,7 @@ p {
   font-weight: 500;
 }
 .on-ink .sec-index {
-  color: #b9b6ad;
+  color: var(--c-panel-mute);
 }
 .sec-title {
   font-size: var(--fs-h2);
@@ -228,12 +228,12 @@ p {
 
 /* Dark "instrument panel" surfaces */
 .on-ink {
-  background: var(--c-ink);
-  color: var(--c-paper);
+  background: var(--c-panel);
+  color: var(--c-panel-fg);
 }
 .on-ink .lead,
 .on-ink .muted {
-  color: #b9b6ad;
+  color: var(--c-panel-mute);
 }
 
 /* ── Buttons ───────────────────────────────────────────────────────────────── */
@@ -262,19 +262,19 @@ p {
 }
 .btn:hover {
   --btn-bg: var(--c-signal);
-  --btn-fg: var(--c-ink);
+  --btn-fg: var(--c-on-signal);
 }
 .btn--signal {
   --btn-bg: var(--c-signal);
-  --btn-fg: var(--c-ink);
+  --btn-fg: var(--c-on-signal);
 }
 .btn--signal:hover {
   --btn-bg: var(--c-ink);
   --btn-fg: var(--c-paper);
 }
 .on-ink .btn--signal:hover {
-  --btn-bg: var(--c-paper);
-  --btn-fg: var(--c-ink);
+  --btn-bg: var(--c-panel-fg);
+  --btn-fg: var(--c-panel);
 }
 .btn--ghost {
   --btn-bg: transparent;
@@ -286,12 +286,12 @@ p {
   --btn-fg: var(--c-paper);
 }
 .on-ink .btn--ghost {
-  --btn-fg: var(--c-paper);
-  border-color: var(--c-paper);
+  --btn-fg: var(--c-panel-fg);
+  border-color: var(--c-panel-fg);
 }
 .on-ink .btn--ghost:hover {
-  --btn-bg: var(--c-paper);
-  --btn-fg: var(--c-ink);
+  --btn-bg: var(--c-panel-fg);
+  --btn-fg: var(--c-panel);
 }
 .btn--sm {
   min-height: 40px;
@@ -369,13 +369,13 @@ p {
   border: 1px solid currentColor;
 }
 .on-ink .status--live {
-  color: #6fd3a0;
+  color: var(--c-panel-live);
 }
 .on-ink .status--beta {
-  color: #f0b44c;
+  color: var(--c-panel-beta);
 }
 .on-ink .status--soon {
-  color: #b9b6ad;
+  color: var(--c-panel-mute);
 }
 
 .on-ink .pcard {
@@ -415,6 +415,24 @@ p {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Effects switched off by the visitor (header toggle): no animation, no decorative layers. */
+html[data-effects='off'] *,
+html[data-effects='off'] *::before,
+html[data-effects='off'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-effects='off'] .bg-field,
+html[data-effects='off'] .lock {
+  display: none !important;
+}
+html[data-effects='off']::view-transition-old(root),
+html[data-effects='off']::view-transition-new(root) {
+  animation: none !important;
 }
 
 /* ── Page transitions (cross-document View Transitions, progressive enhancement) ── */

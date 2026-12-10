@@ -120,6 +120,15 @@ Ardından: `npm run check:i18n` (eksik çeviri kontrolü) ve `npm run build`.
 5. `scripts/check-i18n.mjs` ve `scripts/lib/lang-markers.mjs` içindeki dil listesine `fr` ekle.
 6. `npm run assets` (yeni OG görseli) → `npm run build`.
 
+## Renk paletleri, gece modu ve efekt düğmesi
+
+- `src/config/site.config.ts` içinde **PALETTES**: `slate` (aktif, serin açık gri) ve `paper` (**arşiv**: ilk bej
+  "çizim kâğıdı" paleti). Eskiye dönmek için `ACTIVE_PALETTE = 'paper'` yazman yeterli.
+- **DARK**: gece modu paleti. Ziyaretçi header'daki düğmeyle (mobilde menüde) açık/koyu arasında geçer;
+  seçim hatırlanır, seçim yoksa işletim sisteminin ayarı kullanılır.
+- **Animasyonlar** düğmesi: arka plan alanı, imleç kilidi, manyetik butonlar, smooth scroll ve scroll animasyonlarını
+  kapatır/açar (hatırlanır; sistemde "hareketi azalt" açıksa varsayılan kapalıdır).
+
 ## Site adını, renkleri, fontları değiştirme
 
 Hepsi `src/config/site.config.ts` içinde:
