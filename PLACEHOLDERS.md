@@ -26,6 +26,8 @@ Not: Yan iş olarak ticari faaliyet için Gewerbeanmeldung ve vergi durumu (Klei
 
 | Ürün | Placeholder |
 |---|---|
+| Spritie | ✅ Gerçek — Play Store bağlantısı, ikon ve ekran görüntüleri (`public/images/apps/spritie/`) spritie reposundan. Tek kontrol: Play sayfası herkese açık mı |
+| Quittr, Vokabo, Tagwerk, Voltlog | ⚠ **Kurgusal örnek app'ler** — gerçek app'lerin geldikçe değiştir ya da sil |
 | Quittr | `links.googlePlay`, `links.appStore` = `#`; fiyat `Pro 2,99 €` |
 | Vokabo | `links.googlePlay`, `links.appStore`, `links.web` = `#` (Beta) |
 | Tagwerk | `links.web` = `#` |

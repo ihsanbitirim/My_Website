@@ -1,10 +1,48 @@
 [
   {
+    "id": "spritie",
+    "category": "apps",
+    "status": "live",
+    "order": 1,
+    "featured": true,
+    "cta": "download",
+    "platforms": ["android"],
+    "links": { "googlePlay": "https://play.google.com/store/apps/details?id=de.spritie.app" },
+    "media": {
+      "icon": "/images/apps/spritie/icon.webp",
+      "screens": ["/images/apps/spritie/{lang}-1.webp", "/images/apps/spritie/{lang}-2.webp"]
+    },
+    "price": { "type": "free" },
+    "i18n": {
+      "de": {
+        "name": "Spritie",
+        "tagline": "Was kostet diese Fahrt? Spritkosten für jede Route – in Sekunden.",
+        "description": "Spritie berechnet die Spritkosten deiner Route auf Basis deines Fahrzeugs, aktueller Tankstellenpreise und der echten Streckenlänge. Drei Routen, drei Preise – und auf längeren Strecken direkt daneben der Vergleich mit Bahn, Fernbus und Flug. Ohne Anmeldung, ohne Konto: deine Daten bleiben auf dem Gerät.",
+        "features": ["Verbrauch automatisch aus dem Fahrzeugprofil – auch für über 90 E-Autos", "Aktuelle Spritpreise und die günstigste Tankstelle in der Nähe", "Alternativrouten, Zwischenstopps, Hin- & Rückfahrt und Kosten pro Person", "Pendler-Rechner mit Schätzung der Entfernungspauschale", "Vergleich mit Bahn, Fernbus und Flug"],
+        "audience": "Für Pendler, Fahrgemeinschaften und alle, die vor der Fahrt wissen wollen, was sie kostet."
+      },
+      "en": {
+        "name": "Spritie",
+        "tagline": "What will this trip cost? Fuel cost for any route – in seconds.",
+        "description": "Spritie calculates the fuel cost of your route from your vehicle, current fuel station prices and the real driving distance. Three routes, three prices – and for longer trips a side-by-side comparison with train, coach and flight. No sign-up, no account: your data stays on your device.",
+        "features": ["Consumption filled in from your vehicle profile – including 90+ electric cars", "Current fuel prices and the cheapest station nearby", "Alternative routes, stops, round trips and cost per person", "Commuter calculator with a German commuter allowance estimate", "Comparison with train, coach and flight"],
+        "audience": "For commuters, car-poolers and anyone who wants to know what a drive costs before setting off."
+      },
+      "tr": {
+        "name": "Spritie",
+        "tagline": "Bu yolculuk kaça mal olur? Her rotanın yakıt masrafı – saniyeler içinde.",
+        "description": "Spritie, rotanın yakıt masrafını aracına, güncel istasyon fiyatlarına ve gerçek yol uzunluğuna göre hesaplar. Üç rota, üç fiyat – uzun yollarda ise yanında tren, otobüs ve uçakla karşılaştırma. Kayıt yok, hesap yok: verilerin cihazında kalır.",
+        "features": ["Tüketim araç profilinden otomatik gelir – 90'dan fazla elektrikli araç dahil", "Güncel yakıt fiyatları ve yakındaki en ucuz istasyon", "Alternatif rotalar, ara duraklar, gidiş-dönüş ve kişi başı maliyet", "Almanya'daki yol gideri indirimini tahmin eden işe gidiş-geliş hesabı", "Tren, otobüs ve uçakla karşılaştırma"],
+        "audience": "İşe arabayla gidenler, yolculuğu paylaşanlar ve yola çıkmadan masrafı bilmek isteyen herkes için."
+      }
+    }
+  },
+  {
     "id": "quittr",
     "category": "apps",
     "status": "live",
     "order": 10,
-    "featured": true,
+    "featured": false,
     "cta": "download",
     "platforms": ["android", "ios"],
     "links": { "googlePlay": "#", "appStore": "#" },

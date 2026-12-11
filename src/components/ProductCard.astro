@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '../config/site.config';
 import { createI18n } from '../i18n';
-import { productPath, type Product } from '../lib/products';
+import { productPath, screensFor, type Product } from '../lib/products';
 import { formatPrice } from '../lib/format';
 import { resolveCta } from '../lib/cta';
 import StatusTag from './ui/StatusTag.astro';
@@ -21,6 +21,7 @@ const t = p.i18n[lang];
 const href = productPath(lang, p);
 const cta = resolveCta(p, lang);
 const H = headingLevel;
+const screens = screensFor(p, lang);
 ---
 
 <article
@@ -33,8 +34,8 @@ const H = headingLevel;
   {
     variant === 'app' && p.media && (
       <div class="pcard-media" aria-hidden="true">
-        {p.media.screens[0] && (
-          <img class="pcard-screen" src={p.media.screens[0]} alt="" width="360" height="640" loading="lazy" decoding="async" />
+        {screens[0] && (
+          <img class="pcard-screen" src={screens[0]} alt="" width="360" height="640" loading="lazy" decoding="async" />
         )}
         <img class="pcard-icon" src={p.media.icon} alt="" width="72" height="72" loading="lazy" decoding="async" />
         <span class="pcard-scan" />

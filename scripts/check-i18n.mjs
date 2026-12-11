@@ -23,7 +23,7 @@ const warnings = [];
 /** Values allowed to be identical in every language (brand names, product names, codes, numbers). */
 const SAME_OK = new Set([
   'Apps', 'Beta', 'Live', 'Web', 'Android', 'iOS', 'App', 'FAQ', 'Status', 'Name', 'Website', 'Websites', 'Websites',
-  'Quittr', 'Vokabo', 'Tagwerk', 'Voltlog', 'Flow', '1', '2', '–', '1440 px', '{price}', 'Website Starter', 'Website Business',
+  'Spritie', 'Quittr', 'Vokabo', 'Tagwerk', 'Voltlog', 'Flow', '1', '2', '–', '1440 px', '{price}', 'Website Starter', 'Website Business',
   'Starter', 'Business', 'Custom', 'Pforzheim, Baden-Württemberg',
 ]);
 const EMPTY_OK = new Set(['legal.bindingNote@de']);

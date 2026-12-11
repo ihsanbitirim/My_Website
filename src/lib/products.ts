@@ -141,3 +141,8 @@ export function related(p: Product, max = 3): Product[] {
   const others = products.filter((x) => x.category !== p.category && x.featured);
   return [...same, ...others].slice(0, max);
 }
+
+/** Screenshot paths for a language: "{lang}" in a path is replaced, so apps can ship localized screens. */
+export function screensFor(p: Product, lang: Locale): string[] {
+  return (p.media?.screens ?? []).map((s) => s.replaceAll('{lang}', lang));
+}

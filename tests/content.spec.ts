@@ -79,3 +79,13 @@ test('hero answers who / what / next: lead + primary CTA + three routes visible 
     expect(await page.locator(sel).first().evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
   }
 });
+
+test('Spritie is the featured app with a Google Play link and localized screens', async ({ page }) => {
+  for (const lang of ['de', 'en', 'tr'] as const) {
+    await page.goto(`/${lang}/`);
+    const card = page.locator('#apps .pcard--featured');
+    await expect(card.locator('.pcard-title')).toHaveText('Spritie');
+    await expect(card.locator('a[href*="play.google.com"][href*="de.spritie.app"]')).toHaveCount(1);
+    await expect(card.locator('.pcard-screen')).toHaveAttribute('src', `/images/apps/spritie/${lang}-1.webp`);
+  }
+});

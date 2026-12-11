@@ -17,7 +17,7 @@ export const FOREIGN_CHARS = {
 
 /** Proper nouns / brand names that may contain "foreign" characters or be identical everywhere. */
 export const ALLOWED_TOKENS = new Set(
-  ['baden-württemberg', 'württemberg', 'türkçe', 'deutsch', 'english', 'i̇hsan', 'café', 'nordstadt', 'pforzheim', 'enztal', 'lexoffice', 'sevdesk', 'datev', 'n8n', 'chatgpt', 'claude', 'copilot', 'microsoft', 'google', 'quittr', 'vokabo', 'tagwerk', 'voltlog', 'kalibra', 'impressum', 'datenschutz', 'enz', 'tdddg', 'mstv', 'ddg', 'dsgvo', 'kvkk', 'ustg'].map((s) => s.toLowerCase()),
+  ['baden-württemberg', 'württemberg', 'türkçe', 'deutsch', 'english', 'i̇hsan', 'café', 'nordstadt', 'pforzheim', 'enztal', 'lexoffice', 'sevdesk', 'datev', 'n8n', 'chatgpt', 'claude', 'copilot', 'microsoft', 'google', 'spritie', 'quittr', 'vokabo', 'tagwerk', 'voltlog', 'kalibra', 'impressum', 'datenschutz', 'enz', 'tdddg', 'mstv', 'ddg', 'dsgvo', 'kvkk', 'ustg'].map((s) => s.toLowerCase()),
 );
 
 const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’\-]*/gu;

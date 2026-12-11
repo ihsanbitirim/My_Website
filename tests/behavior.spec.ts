@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { PAGES, rememberLang } from './helpers';
+import products from '../src/data/products.json' with { type: 'json' };
+
+const APP_COUNT = products.filter((p) => p.category === 'apps').length;
 
 test.describe('prefers-reduced-motion', () => {
   test.use({ reducedMotion: 'reduce' });
@@ -79,7 +82,7 @@ test.describe('JavaScript disabled', () => {
     await page.goto('/en/catalogue/');
     await page.locator('label[for="cat-apps"]').click();
     const visible = await page.locator('[data-card]:visible').count();
-    expect(visible).toBe(4);
+    expect(visible).toBe(APP_COUNT);
   });
 
   test('FAQ opens and the form posts natively', async ({ page }) => {
