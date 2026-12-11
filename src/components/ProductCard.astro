@@ -38,7 +38,6 @@ const screens = screensFor(p, lang);
           <img class="pcard-screen" src={screens[0]} alt="" width="360" height="640" loading="lazy" decoding="async" />
         )}
         <img class="pcard-icon" src={p.media.icon} alt="" width="72" height="72" loading="lazy" decoding="async" />
-        <span class="pcard-scan" />
       </div>
     )
   }
@@ -234,32 +233,6 @@ const screens = screensFor(p, lang);
   }
   .pcard:hover .pcard-screen {
     transform: translate(-50%, -7%);
-  }
-  .pcard-scan {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 2px;
-    background: var(--c-ink);
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  .pcard:hover .pcard-scan {
-    animation: scan 1.1s var(--ease-settle) both;
-  }
-  @keyframes scan {
-    0% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    85% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(var(--scan-h, 260px));
-    }
   }
   .pcard--featured .pcard-media {
     aspect-ratio: 16 / 10;
