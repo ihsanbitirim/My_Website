@@ -11,7 +11,7 @@ export const ROUTES = {
   imprint: { de: 'impressum', en: 'legal-notice', tr: 'kunye' },
   privacy: { de: 'datenschutz', en: 'privacy', tr: 'gizlilik' },
   thanks: { de: 'danke', en: 'thank-you', tr: 'tesekkurler' },
-  /** Collection prefixes: /de/apps/quittr/, /de/leistungen/website-starter/ … */
+  /** Collection prefixes: /de/apps/spritie/, /de/leistungen/website-starter/ … */
   app: { de: 'apps', en: 'apps', tr: 'uygulamalar' },
   service: { de: 'leistungen', en: 'services', tr: 'hizmetler' },
 } as const satisfies Record<string, Record<Locale, string>>;

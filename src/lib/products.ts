@@ -144,7 +144,15 @@ export function primaryLink(p: Product): string | undefined {
 export function related(p: Product, max = 3): Product[] {
   const same = products.filter((x) => x.category === p.category && x.id !== p.id);
   const others = products.filter((x) => x.category !== p.category && x.featured);
-  return [...same, ...others].slice(0, max);
+  // Pad with one item per other category, so the row stays full when a category is small.
+  const seen = new Set([...same, ...others].map((x) => x.category));
+  const fill: Product[] = [];
+  for (const x of products) {
+    if (x.id === p.id || seen.has(x.category)) continue;
+    seen.add(x.category);
+    fill.push(x);
+  }
+  return [...same, ...others, ...fill].slice(0, max);
 }
 
 /** Screenshot paths for a language: "{lang}" in a path is replaced, so apps can ship localized screens. */

@@ -13,7 +13,7 @@ test('site works under the production Content-Security-Policy', async ({ page })
     await route.fulfill({ response: res, headers });
   });
   await page.route('https://formspree.io/**', (r) => r.fulfill({ status: 200, body: '{}' }));
-  for (const path of ['/', '/de/', '/en/catalogue/', '/tr/uygulamalar/quittr/']) {
+  for (const path of ['/', '/de/', '/en/catalogue/', '/tr/uygulamalar/spritie/']) {
     await page.goto(path, { waitUntil: 'networkidle' });
   }
   await page.goto('/de/', { waitUntil: 'networkidle' });

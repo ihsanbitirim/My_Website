@@ -63,6 +63,7 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
 }
 
 const APP_CATEGORY: Record<string, string> = {
+  spritie: 'TravelApplication',
   quittr: 'FinanceApplication',
   vokabo: 'EducationalApplication',
   tagwerk: 'ProductivityApplication',

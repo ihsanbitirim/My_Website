@@ -47,7 +47,7 @@ test('every internal link and anchor resolves', async ({ page, request }) => {
 });
 
 test('every button does something (has type, name and is enabled)', async ({ page }) => {
-  for (const path of ['/de/', '/en/catalogue/', '/tr/uygulamalar/quittr/']) {
+  for (const path of ['/de/', '/en/catalogue/', '/tr/uygulamalar/spritie/']) {
     await page.goto(path);
     const buttons = page.locator('button:visible');
     for (let i = 0; i < (await buttons.count()); i++) {

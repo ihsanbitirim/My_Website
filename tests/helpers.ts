@@ -13,7 +13,7 @@ export function sitemapPaths(): string[] {
 export const PAGES: Record<string, Record<Lang, string>> = {
   home: { de: '/de/', en: '/en/', tr: '/tr/' },
   catalog: { de: '/de/katalog/', en: '/en/catalogue/', tr: '/tr/katalog/' },
-  app: { de: '/de/apps/quittr/', en: '/en/apps/quittr/', tr: '/tr/uygulamalar/quittr/' },
+  app: { de: '/de/apps/spritie/', en: '/en/apps/spritie/', tr: '/tr/uygulamalar/spritie/' },
   service: { de: '/de/leistungen/workflow-automation/', en: '/en/services/workflow-automation/', tr: '/tr/hizmetler/workflow-automation/' },
   package: { de: '/de/leistungen/website-business/', en: '/en/services/website-business/', tr: '/tr/hizmetler/website-business/' },
   imprint: { de: '/de/impressum/', en: '/en/legal-notice/', tr: '/tr/kunye/' },

@@ -12,7 +12,10 @@ const { lang } = Astro.props;
 const { d, f } = createI18n(lang);
 const a = d.apps;
 const apps = byCategory('apps');
-const options = [{ value: 'all', label: a.all }, ...PLATFORMS.map((p) => ({ value: p, label: d.platform[p] }))];
+// Only offer platforms that at least one app supports; with a single app the filter is pointless.
+const usedPlatforms = PLATFORMS.filter((pl) => apps.some((p) => p.platforms.includes(pl)));
+const showFilter = apps.length > 1 && usedPlatforms.length > 1;
+const options = [{ value: 'all', label: a.all }, ...usedPlatforms.map((p) => ({ value: p, label: d.platform[p] }))];
 const countText = (n: number) => (n === 1 ? a.countOne : f(a.count, { count: n }));
 ---
 
@@ -33,6 +36,7 @@ const countText = (n: number) => (n === 1 ? a.countOne : f(a.count, { count: n }
       </ul>
     </SectionHead>
 
+    {showFilter && (
     <div class="toolbar">
       <fieldset class="chips" data-filter-group="platform">
         <legend class="sr-only">{a.filterLabel}</legend>
@@ -57,6 +61,7 @@ const countText = (n: number) => (n === 1 ? a.countOne : f(a.count, { count: n }
         {countText(apps.length)}
       </p>
     </div>
+    )}
 
     <div class="apps-grid">
       {apps.map((p, i) => <ProductCard product={p} lang={lang} variant="app" featured={i === 0 && p.featured} />)}

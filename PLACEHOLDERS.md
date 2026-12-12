@@ -27,11 +27,7 @@ Not: Yan iş olarak ticari faaliyet için Gewerbeanmeldung ve vergi durumu (Klei
 | Ürün | Placeholder |
 |---|---|
 | Spritie | ✅ Gerçek — Play Store bağlantısı, ikon ve ekran görüntüleri (`public/images/apps/spritie/`) spritie reposundan. Tek kontrol: Play sayfası herkese açık mı |
-| Quittr, Vokabo, Tagwerk, Voltlog | ⚠ **Kurgusal örnek app'ler** — gerçek app'lerin geldikçe değiştir ya da sil |
-| Quittr | `links.googlePlay`, `links.appStore` = `#`; fiyat `Pro 2,99 €` |
-| Vokabo | `links.googlePlay`, `links.appStore`, `links.web` = `#` (Beta) |
-| Tagwerk | `links.web` = `#` |
-| Voltlog | Bağlantı yok (Demnächst → "Vormerken" iletişim formuna gider) |
+| Quittr, Vokabo, Tagwerk, Voltlog | Kurgusal örnek app'ler **siteden kaldırıldı**, `src/data/archive/example-apps.json` içinde arşivde (görselleri `public/images/apps/` içinde duruyor). Geri almak için ilgili girdiyi `products.json`'a kopyala |
 | n8n-Vorlagen | `links.shop` = `#` (Gumroad, Lemon Squeezy, Digistore24 …) |
 | Tüm hizmetler | Fiyatlar örnek: Starter ab 1.490 €, Business ab 3.900 €, Workflow ab 900 €, Dokumente ab 1.200 €, Reporting ab 900 €, Kundenassistent ab 1.900 €, Assistenten-Setup ab 690 €, Workshop ab 890 €, Potenzialcheck 490 €, Prompt-Bibliothek 29 €, n8n-Vorlagen 49 € |
 | Tüm app'ler/hizmetler | Metinler gerçekçi örneklerdir — kendi ürünlerine göre düzenle, istemediğini sil |

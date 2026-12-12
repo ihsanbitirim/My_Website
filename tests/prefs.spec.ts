@@ -47,7 +47,7 @@ test('effects toggle turns the decorative layers off and on, and is remembered',
   await expect(page.locator('html')).toHaveClass(/motion-ready/, { timeout: 5000 });
 });
 
-for (const path of ['/de/', '/en/catalogue/', '/tr/uygulamalar/quittr/']) {
+for (const path of ['/de/', '/en/catalogue/', '/tr/uygulamalar/spritie/']) {
   test(`axe in dark mode: ${path}`, async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem('site.theme', 'dark');

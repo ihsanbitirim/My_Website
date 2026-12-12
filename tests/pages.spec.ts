@@ -1,10 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { sitemapPaths, watchErrors, rememberLang, type Lang } from './helpers';
+import products from '../src/data/products.json' with { type: 'json' };
 
 const paths = sitemapPaths();
 
 test('sitemap lists every page in all three languages', () => {
-  expect(paths.length).toBeGreaterThanOrEqual(3 * 22);
+  // per language: home + catalogue + imprint + privacy + one page per product (thank-you page is noindex)
+  expect(paths.length).toBeGreaterThanOrEqual(3 * (4 + products.length));
   for (const l of ['de', 'en', 'tr']) expect(paths.filter((p) => p.startsWith(`/${l}/`)).length).toBe(paths.length / 3);
 });
 
@@ -72,7 +74,7 @@ test('structured data is valid JSON with the expected types', async ({ page }) =
   const home = await types('/de/');
   for (const t of ['ProfessionalService', 'WebSite', 'FAQPage']) expect(home).toContain(`"@type":"${t}"`);
   expect(home).not.toContain('"@type":"Person"');
-  expect(await types('/en/apps/quittr/')).toContain('"@type":"MobileApplication"');
+  expect(await types('/en/apps/spritie/')).toContain('"@type":"MobileApplication"');
   expect(await types('/tr/hizmetler/reporting/')).toContain('"@type":"Service"');
   expect(await types('/de/katalog/')).toContain('"@type":"BreadcrumbList"');
 });

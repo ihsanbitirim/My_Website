@@ -66,7 +66,13 @@ test('home: app platform filter', async ({ page }) => {
   const apps = products.filter((p) => p.category === 'apps');
   const cards = page.locator('.apps-grid [data-card]:visible');
   await expect(cards).toHaveCount(apps.length);
-  for (const pf of ['android', 'ios', 'web']) {
+  const used = ['android', 'ios', 'web'].filter((pf) => apps.some((a) => (a.platforms ?? []).includes(pf)));
+  // The filter is only rendered when it can actually narrow the list.
+  if (apps.length < 2 || used.length < 2) {
+    await expect(page.locator('#pf-all')).toHaveCount(0);
+    return;
+  }
+  for (const pf of used) {
     await page.locator(`label[for="pf-${pf}"]`).click();
     await expect(cards).toHaveCount(apps.filter((a) => (a.platforms ?? []).includes(pf)).length);
     for (const c of await cards.all()) expect((await c.getAttribute('data-platforms'))!.split(' ')).toContain(pf);

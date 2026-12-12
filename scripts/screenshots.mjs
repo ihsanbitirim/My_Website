@@ -18,7 +18,7 @@ const motion = args.motion === 'on' ? 'no-preference' : 'reduce';
 const PAGES = {
   home: { de: '/de/', en: '/en/', tr: '/tr/' },
   catalog: { de: '/de/katalog/', en: '/en/catalogue/', tr: '/tr/katalog/' },
-  app: { de: '/de/apps/quittr/', en: '/en/apps/quittr/', tr: '/tr/uygulamalar/quittr/' },
+  app: { de: '/de/apps/spritie/', en: '/en/apps/spritie/', tr: '/tr/uygulamalar/spritie/' },
   service: { de: '/de/leistungen/website-business/', en: '/en/services/website-business/', tr: '/tr/hizmetler/website-business/' },
   automation: { de: '/de/leistungen/document-processing/', en: '/en/services/document-processing/', tr: '/tr/hizmetler/document-processing/' },
   imprint: { de: '/de/impressum/', en: '/en/legal-notice/', tr: '/tr/kunye/' },

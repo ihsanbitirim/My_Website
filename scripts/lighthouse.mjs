@@ -18,7 +18,7 @@ const base = args.base ?? 'http://127.0.0.1:4321';
 const MIN = Number(args.min ?? 90);
 const pages = args.only
   ? args.only.split(',')
-  : ['/de/', '/en/', '/tr/', '/de/katalog/', '/en/apps/quittr/', '/tr/hizmetler/website-business/', '/de/impressum/'];
+  : ['/de/', '/en/', '/tr/', '/de/katalog/', '/en/apps/spritie/', '/tr/hizmetler/website-business/', '/de/impressum/'];
 const forms = (args.form ?? 'mobile,desktop').split(',');
 const out = join(process.cwd(), 'qa', 'artifacts', 'lighthouse');
 mkdirSync(out, { recursive: true });
