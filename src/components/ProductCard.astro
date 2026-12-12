@@ -33,7 +33,7 @@ const screens = screensFor(p, lang);
 >
   {
     variant === 'app' && p.media && (
-      <div class="pcard-media" aria-hidden="true">
+      <div class="pcard-media app-stage" aria-hidden="true" style={p.media.accent ? `--accent:${p.media.accent}` : undefined}>
         {screens[0] && (
           <img class="pcard-screen" src={screens[0]} alt="" width="360" height="640" loading="lazy" decoding="async" />
         )}
@@ -206,10 +206,6 @@ const screens = screensFor(p, lang);
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    background:
-      linear-gradient(var(--c-line) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(90deg, var(--c-line) 1px, transparent 1px) 0 0 / 24px 24px,
-      var(--c-paper-deep);
     border-bottom: 1px solid var(--c-line);
   }
   .pcard-screen {
@@ -219,7 +215,7 @@ const screens = screensFor(p, lang);
     width: 46%;
     transform: translateX(-50%);
     border-radius: 14px;
-    box-shadow: 0 0 0 1px var(--c-ink), 0 30px 40px -24px rgba(18, 18, 17, 0.45);
+    box-shadow: var(--stage-device-shadow);
     transition: transform 0.8s var(--ease-out);
   }
   .pcard-icon {
@@ -229,7 +225,7 @@ const screens = screensFor(p, lang);
     width: 56px;
     height: 56px;
     border-radius: 14px;
-    box-shadow: 0 0 0 1px var(--c-ink);
+    box-shadow: var(--stage-icon-shadow);
   }
   .pcard:hover .pcard-screen {
     transform: translate(-50%, -7%);

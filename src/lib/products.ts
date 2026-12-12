@@ -63,7 +63,12 @@ const productSchema = z
       })
       .default({}),
     media: z
-      .object({ icon: z.string(), screens: z.array(z.string()).default([]) })
+      .object({
+        icon: z.string(),
+        screens: z.array(z.string()).default([]),
+        /** Brand colour of the app — tints the stage behind its screenshots. */
+        accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+      })
       .optional(),
     price: z.object({
       type: z.enum(['from', 'fixed', 'quote', 'free', 'freemium', 'perMonth']),

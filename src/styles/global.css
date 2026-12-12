@@ -532,3 +532,21 @@ html.lenis body {
 .chip-count {
   opacity: 0.7;
 }
+
+/* ── App stage: the frame behind app screenshots (cards + detail page) ──
+   A light surface tinted with the app's own brand colour (--accent, set per
+   app in products.json → media.accent). Stays light in dark mode so the
+   screenshots stand out from the page. */
+html .app-stage.app-stage {
+  --accent: #6f94c6;
+  --stage-device-shadow: 0 0 0 1px rgba(17, 19, 24, 0.1),
+    0 28px 48px -22px color-mix(in oklab, var(--accent) 55%, rgba(17, 19, 24, 0.6)),
+    0 10px 18px -10px rgba(17, 19, 24, 0.3);
+  --stage-icon-shadow: 0 0 0 1px rgba(17, 19, 24, 0.08), 0 12px 24px -10px rgba(17, 19, 24, 0.4);
+  background:
+    radial-gradient(75% 65% at 50% 108%, color-mix(in oklab, var(--accent) 50%, transparent), transparent 72%),
+    radial-gradient(55% 55% at 0% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 100% 10%, rgba(255, 255, 255, 0.7), transparent 70%),
+    radial-gradient(circle, color-mix(in oklab, var(--accent) 22%, transparent) 1px, transparent 1.6px) 0 0 / 16px 16px,
+    linear-gradient(165deg, color-mix(in oklab, var(--accent) 7%, #ffffff), var(--c-stage));
+}

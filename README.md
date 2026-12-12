@@ -85,7 +85,7 @@ veya hatalı değer varsa build **anlaşılır bir hata mesajıyla** durur.
   "cta": "download",                // download | open | beta | notify | quote | book | buy | contact
   "platforms": ["android", "ios"],  // sadece app'ler: android | ios | web
   "links": { "googlePlay": "https://play.google.com/…", "appStore": "https://apps.apple.com/…", "web": "", "shop": "" },
-  "media": { "icon": "/images/apps/mein-neues-tool-icon.svg", "screens": ["/images/apps/…/{lang}-1.webp"] },  // {lang} → de/en/tr (dile göre ekran görüntüsü)
+  "media": { "icon": "/images/apps/mein-neues-tool-icon.svg", "screens": ["/images/apps/…/{lang}-1.webp"], "accent": "#14A86C" },  // accent = app rengi, ekran görüntüsü arka planını renklendirir  // {lang} → de/en/tr (dile göre ekran görüntüsü)
   "price": { "type": "freemium", "amount": 2.99 },   // from | fixed | quote | free | freemium | perMonth
   "i18n": {
     "de": { "name": "…", "tagline": "…", "description": "…", "features": ["…"], "audience": "…" },

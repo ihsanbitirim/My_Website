@@ -78,7 +78,7 @@ const rel = related(p, 3);
 
       {
         isApp && p.media ? (
-          <div class="d-visual d-visual--app" aria-hidden="true">
+          <div class="d-visual d-visual--app app-stage" aria-hidden="true" style={p.media.accent ? `--accent:${p.media.accent}` : undefined}>
             <img class="d-icon" src={p.media.icon} alt="" width="96" height="96" />
             {screens.map((s, i) => (
               <img class:list={['d-screen', `d-screen-${i + 1}`]} src={s} alt="" width="360" height="640" fetchpriority={i === 0 ? 'high' : undefined} />
@@ -292,7 +292,7 @@ const rel = related(p, 3);
     position: absolute;
     width: 42%;
     border-radius: 16px;
-    box-shadow: 0 0 0 1px var(--c-ink), 0 30px 50px -30px rgba(18, 18, 17, 0.5);
+    box-shadow: var(--stage-device-shadow);
   }
   .d-screen-1 {
     left: 12%;
@@ -311,7 +311,7 @@ const rel = related(p, 3);
     width: 22%;
     z-index: 2;
     border-radius: 22%;
-    box-shadow: 0 0 0 1px var(--c-ink);
+    box-shadow: var(--stage-icon-shadow);
   }
   .d-visual--service {
     display: grid;

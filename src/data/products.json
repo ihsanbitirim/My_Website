@@ -10,6 +10,7 @@
     "links": { "googlePlay": "https://play.google.com/store/apps/details?id=de.spritie.app" },
     "media": {
       "icon": "/images/apps/spritie/icon.webp",
+      "accent": "#14A86C",
       "screens": ["/images/apps/spritie/{lang}-1.webp", "/images/apps/spritie/{lang}-2.webp"]
     },
     "price": { "type": "free" },
@@ -48,6 +49,7 @@
     "links": { "googlePlay": "#", "appStore": "#" },
     "media": {
       "icon": "/images/apps/quittr-icon.svg",
+      "accent": "#FF6A26",
       "screens": ["/images/apps/quittr-screen-1.svg", "/images/apps/quittr-screen-2.svg"]
     },
     "price": { "type": "freemium", "amount": 2.99 },
@@ -85,6 +87,7 @@
     "links": { "googlePlay": "#", "appStore": "#", "web": "#" },
     "media": {
       "icon": "/images/apps/vokabo-icon.svg",
+      "accent": "#6475E0",
       "screens": ["/images/apps/vokabo-screen-1.svg", "/images/apps/vokabo-screen-2.svg"]
     },
     "price": { "type": "free" },
@@ -122,6 +125,7 @@
     "links": { "web": "#" },
     "media": {
       "icon": "/images/apps/tagwerk-icon.svg",
+      "accent": "#E3A53A",
       "screens": ["/images/apps/tagwerk-screen-1.svg", "/images/apps/tagwerk-screen-2.svg"]
     },
     "price": { "type": "free" },
@@ -159,6 +163,7 @@
     "links": {},
     "media": {
       "icon": "/images/apps/voltlog-icon.svg",
+      "accent": "#22A3A0",
       "screens": ["/images/apps/voltlog-screen-1.svg", "/images/apps/voltlog-screen-2.svg"]
     },
     "price": { "type": "free" },
